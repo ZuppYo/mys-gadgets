@@ -18,7 +18,8 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 - [x] Intake + stack research (Tauri v2 over Wails for always-on; CSS 3D for flip)
 - [x] Scaffold repo + git-flow (`develop`)
 - [x] HTML prototypes P1–P4 (`prototypes/flip-clock/`)
-- [ ] ZuppYo picks prototype style
+- [x] ZuppYo direction **P2** + revise: full-frame, thick flap, AM/PM + date
+- [ ] ZuppYo confirms revised P2 (or another pass)
 - [ ] Spec finalize + Design+DoD (`go`)
 - [ ] MVP host + flip-clock module (`go`)
 - [ ] POC on 3-monitor PC-home

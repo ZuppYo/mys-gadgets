@@ -242,6 +242,22 @@ main {
   transform-style: preserve-3d;
   backface-visibility: hidden;
   z-index: 3;
+  overflow: visible;
+}
+
+.digit .face-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.digit .thickness {
+  display: none;
+}
+
+.digit .hinge-pin {
+  display: none;
 }
 
 .digit .flap.top {
@@ -264,6 +280,16 @@ main {
 
 .digit .flap.top .face {
   top: 0;
+}
+
+.clock-row {
+  display: flex;
+  align-items: center;
+  gap: var(--clock-gap, 10px);
+}
+
+.clock-meta {
+  display: none;
 }
 
 .digit.is-flipping .flap.top {

@@ -1,43 +1,195 @@
-/* P2 — Soft Mechanical (richer finish) */
+/* P2 — Soft Mechanical (full-frame + thick flap + meta) */
 .stage-p2 {
-  background:
-    radial-gradient(800px 340px at 50% 20%, #2a3348 0%, transparent 65%),
-    linear-gradient(180deg, #12161f, #0e1118);
+  position: relative;
+  min-height: min(72vh, 620px);
+  padding: clamp(28px, 5vh, 56px) clamp(16px, 3vw, 40px);
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #12151b;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1.1px, transparent 1.2px),
+    radial-gradient(900px 420px at 50% 35%, rgba(50, 58, 78, 0.55), transparent 70%),
+    linear-gradient(180deg, #171b24, #0e1016);
+  background-size:
+    7px 7px,
+    auto,
+    auto;
+  background-position: center, center, center;
+}
+
+.stage-p2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+.stage-p2 .clock {
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  gap: clamp(14px, 2.2vh, 22px);
+  width: min(100%, 1100px);
+}
+
+.stage-p2 .clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--clock-gap, 18px);
+  perspective: 1400px;
+  width: 100%;
+}
+
+.stage-p2 .clock-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(220, 228, 240, 0.72);
+  font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+  user-select: none;
+}
+
+.stage-p2 .ampm {
+  color: #f2f5fb;
+  font-weight: 600;
+  min-width: 2.2em;
+  text-align: center;
+}
+
+.stage-p2 .meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(200, 210, 230, 0.35);
+}
+
+.stage-p2 .date {
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  color: rgba(190, 200, 218, 0.7);
 }
 
 [data-theme="p2"] {
-  --digit-w: 84px;
-  --digit-h: 120px;
-  --digit-size: 72px;
-  --digit-radius: 12px;
+  --digit-w: clamp(72px, 11vw, 148px);
+  --digit-h: clamp(108px, 16.5vw, 220px);
+  --digit-size: clamp(64px, 10.2vw, 148px);
+  --digit-radius: clamp(8px, 1vw, 14px);
   --digit-color: #f8fafc;
-  --hinge: #07090d;
-  --sep-color: #dce7ff;
-  --sep-size: 10px;
-  --sep-glow: 0 0 12px rgba(140, 180, 255, 0.45);
-  --clock-gap: 16px;
-  --digit-gap: 10px;
-  --flip-ms: 680ms;
-  --flip-ease: cubic-bezier(0.33, 0.1, 0.15, 1);
+  --hinge: #05070b;
+  --sep-color: #f0f3f8;
+  --sep-size: clamp(8px, 1.1vw, 14px);
+  --sep-glow: none;
+  --clock-gap: clamp(12px, 2vw, 28px);
+  --digit-gap: clamp(8px, 1.2vw, 16px);
+  --flip-ms: 720ms;
+  --flip-ease: cubic-bezier(0.28, 0.08, 0.12, 1);
+  --card-thickness: clamp(10px, 1.4vw, 18px);
+}
+
+[data-theme="p2"] .sep {
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+[data-theme="p2"] .sep span {
+  border-radius: 2px;
+  width: var(--sep-size);
+  height: var(--sep-size);
+  background: #eef2f8;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="p2"] .digit {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 14px 36px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(90, 130, 200, 0.12);
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 [data-theme="p2"] .digit .card,
 [data-theme="p2"] .digit .flap {
+  background-color: #2c313c;
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 35%),
-    linear-gradient(180deg, #4a5366 0%, #343b4b 46%, #262c38 54%, #1a1f29 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 38%),
+    linear-gradient(180deg, #3f4656 0%, #323846 46%, #252b36 54%, #1b2029 100%);
+}
+
+[data-theme="p2"] .digit .card {
+  overflow: hidden;
+}
+
+[data-theme="p2"] .digit .flap {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+[data-theme="p2"] .digit .thickness {
+  display: block;
+}
+
+[data-theme="p2"] .digit .hinge-pin {
+  display: block;
 }
 
 [data-theme="p2"] .digit .card.bottom,
 [data-theme="p2"] .digit .flap.bottom {
-  filter: brightness(0.88) saturate(1.05);
+  filter: brightness(0.9);
+}
+
+/* Visible card edge (thickness) — key to reference mid-flip look */
+[data-theme="p2"] .digit .thickness {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--card-thickness);
+  background:
+    linear-gradient(180deg, #5a6273 0%, #2a303c 35%, #12151c 70%, #07090d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+[data-theme="p2"] .digit .flap.top .thickness {
+  bottom: 0;
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+}
+
+[data-theme="p2"] .digit .flap.bottom .thickness {
+  top: 0;
+  transform-origin: center bottom;
+  transform: rotateX(90deg);
+  background:
+    linear-gradient(0deg, #5a6273 0%, #2a303c 35%, #12151c 70%, #07090d 100%);
+}
+
+[data-theme="p2"] .digit .hinge-pin {
+  position: absolute;
+  top: 50%;
+  width: clamp(5px, 0.55vw, 8px);
+  height: clamp(10px, 1.1vw, 16px);
+  margin-top: calc(clamp(10px, 1.1vw, 16px) / -2);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #8a93a5, #3a4150 45%, #1a1e26);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  z-index: 8;
+}
+
+[data-theme="p2"] .digit .hinge-pin.left {
+  left: -3px;
+}
+
+[data-theme="p2"] .digit .hinge-pin.right {
+  right: -3px;
 }
 
 [data-theme="p2"] .digit::before {
@@ -53,20 +205,59 @@
 [data-theme="p2"] .digit::after {
   content: "";
   position: absolute;
-  left: 4%;
-  right: 4%;
+  left: 3%;
+  right: 3%;
   top: 50%;
   height: 3px;
   margin-top: -1.5px;
-  background: linear-gradient(90deg, transparent, #05070b 12%, #05070b 88%, transparent);
-  z-index: 5;
+  background: linear-gradient(90deg, transparent, #05070b 10%, #05070b 90%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+  z-index: 7;
   pointer-events: none;
 }
 
 [data-theme="p2"] .digit.is-flipping .flap.top {
-  filter: blur(0.35px);
+  filter: none;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.42);
 }
 
 [data-theme="p2"] .digit.is-flipping .flap.bottom {
-  filter: blur(0.25px) brightness(1.05);
+  filter: brightness(1.04);
+}
+
+/* Stronger mid-flip presence */
+[data-theme="p2"] .digit.is-flipping .flap.top {
+  animation-name: flap-top-thick;
+}
+
+[data-theme="p2"] .digit.is-flipping .flap.bottom {
+  animation-name: flap-bottom-thick;
+}
+
+@keyframes flap-top-thick {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 4;
+  }
+  45% {
+    z-index: 5;
+  }
+  100% {
+    transform: rotateX(-90deg);
+    z-index: 1;
+  }
+}
+
+@keyframes flap-bottom-thick {
+  0% {
+    transform: rotateX(90deg);
+    z-index: 2;
+  }
+  55% {
+    z-index: 4;
+  }
+  100% {
+    transform: rotateX(0deg);
+    z-index: 3;
+  }
 }

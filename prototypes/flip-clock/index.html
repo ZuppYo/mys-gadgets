@@ -17,20 +17,20 @@
   <header class="site-header">
     <div class="brand">
       <span class="brand-mark">mys-gadgets</span>
-      <span class="brand-sub">Flip clock prototypes — pick one for v1</span>
+      <span class="brand-sub">Direction: <strong>P2</strong> — refining thick flap + full frame</span>
     </div>
-    <p class="hint">Live clocks · HH:MM:SS · local time · click a card or press 1–4</p>
+    <p class="hint">P2 = candidate · 12h + AM/PM + date · press 1–4 to compare</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Prototype styles">
-    <button type="button" class="tab is-active" data-proto="p1" role="tab" aria-selected="true">P1 Classic</button>
-    <button type="button" class="tab" data-proto="p2" role="tab" aria-selected="false">P2 Soft Mechanical</button>
+    <button type="button" class="tab" data-proto="p1" role="tab" aria-selected="false">P1 Classic</button>
+    <button type="button" class="tab is-active" data-proto="p2" role="tab" aria-selected="true">P2 Soft Mechanical</button>
     <button type="button" class="tab" data-proto="p3" role="tab" aria-selected="false">P3 Crisp Minimal</button>
     <button type="button" class="tab" data-proto="p4" role="tab" aria-selected="false">P4 Smooth Morph</button>
   </nav>
 
   <main>
-    <section id="panel-p1" class="proto-panel is-active" data-proto="p1" role="tabpanel">
+    <section id="panel-p1" class="proto-panel" data-proto="p1" role="tabpanel" hidden>
       <div class="proto-meta">
         <h1>P1 — Classic Split-Flap</h1>
         <p>Airport / mechanical flap · 4-layer <code>rotateX</code> · hinge shadow · ~0.55s. Closest to piliapp flip reference.</p>
@@ -40,13 +40,13 @@
       </div>
     </section>
 
-    <section id="panel-p2" class="proto-panel" data-proto="p2" role="tabpanel" hidden>
+    <section id="panel-p2" class="proto-panel is-active" data-proto="p2" role="tabpanel">
       <div class="proto-meta">
-        <h1>P2 — Soft Mechanical</h1>
-        <p>Same flap engine, richer finish · softer easing · mid-flip blur · thicker bevel · ambient glow.</p>
+        <h1>P2 — Soft Mechanical (revised)</h1>
+        <p>Full-frame stage · larger cards · <strong>thick 3D flap edge</strong> + side hinges · mesh backdrop · 12h with small AM/PM + date under time.</p>
       </div>
       <div class="stage stage-p2">
-        <div class="clock" data-theme="p2" data-mode="flap" aria-live="polite"></div>
+        <div class="clock" data-theme="p2" data-mode="flap" data-hour12="true" data-meta="true" aria-live="polite"></div>
       </div>
     </section>
 
@@ -72,7 +72,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Tell Mys which ID you want: <strong>P1</strong> · <strong>P2</strong> · <strong>P3</strong> · <strong>P4</strong></p>
+    <p>Direction <strong>P2</strong> — tell Mys if thick-flap / size / meta look right, or request another pass.</p>
     <p class="path">File: <code>prototypes/flip-clock/index.html</code></p>
   </footer>
 

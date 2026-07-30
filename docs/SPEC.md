@@ -22,10 +22,11 @@ Windows desktop **gadget host** with first module **digital flip clock**, sittin
 | Placement | Overlay on user-reserved top strip (app does not claim OS work-area) |
 | Monitors | Selectable (ZuppYo has 3) |
 | Interaction | Draggable; remember last position |
-| Time | Local · 24h · show seconds · smooth flip |
+| Time | Local · **12h** on digits · seconds · smooth thick flip |
+| Meta | Small **AM/PM** + **date** under clock (time stays hero) |
 | Autostart | Yes · restore last position |
 | Priority | Ahead of mys-lab resume |
-| Style | **Pending** — ZuppYo picks from HTML prototypes P1–P4 |
+| Style | **P2 Soft Mechanical** (revising) — full-frame cards · thick flap edge like physical reference · mesh stage |
 
 ## Non-goals (v1)
 

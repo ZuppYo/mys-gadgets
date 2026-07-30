@@ -1,12 +1,24 @@
 (() => {
   const PAD = (n) => String(n).padStart(2, "0");
 
-  function nowParts() {
+  const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function nowParts(hour12) {
     const d = new Date();
+    let h = d.getHours();
+    let ampm = "AM";
+    if (hour12) {
+      ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12;
+      if (h === 0) h = 12;
+    }
     return {
-      h: PAD(d.getHours()),
+      h: PAD(h),
       m: PAD(d.getMinutes()),
       s: PAD(d.getSeconds()),
+      ampm,
+      date: `${WEEKDAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()} ${d.getFullYear()}`,
     };
   }
 
@@ -18,8 +30,16 @@
     root.innerHTML = `
       <div class="card top"><div class="face" data-role="static-top">${initial}</div></div>
       <div class="card bottom"><div class="face" data-role="static-bottom">${initial}</div></div>
-      <div class="flap top"><div class="face" data-role="flap-top">${initial}</div></div>
-      <div class="flap bottom"><div class="face" data-role="flap-bottom">${initial}</div></div>
+      <div class="flap top">
+        <div class="face-clip"><div class="face" data-role="flap-top">${initial}</div></div>
+        <div class="thickness" aria-hidden="true"></div>
+      </div>
+      <div class="flap bottom">
+        <div class="face-clip"><div class="face" data-role="flap-bottom">${initial}</div></div>
+        <div class="thickness" aria-hidden="true"></div>
+      </div>
+      <span class="hinge-pin left" aria-hidden="true"></span>
+      <span class="hinge-pin right" aria-hidden="true"></span>
     `;
     return root;
   }
@@ -53,27 +73,48 @@
     return group;
   }
 
+  function makeMeta() {
+    const meta = document.createElement("div");
+    meta.className = "clock-meta";
+    meta.innerHTML = `
+      <span class="ampm" data-role="ampm">AM</span>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="date" data-role="date"></span>
+    `;
+    return meta;
+  }
+
   function buildClock(el) {
     const mode = el.dataset.mode || "flap";
-    const t = nowParts();
-    el.replaceChildren(
+    const hour12 = el.dataset.hour12 === "true";
+    const showMeta = el.dataset.meta === "true";
+    const t = nowParts(hour12);
+
+    const row = document.createElement("div");
+    row.className = "clock-row";
+    row.append(
       makeGroup(mode, t.h),
       makeSep(),
       makeGroup(mode, t.m),
       makeSep(),
       makeGroup(mode, t.s)
     );
+
+    el.replaceChildren(row);
+    if (showMeta) el.appendChild(makeMeta());
+
     el._mode = mode;
+    el._hour12 = hour12;
+    el._showMeta = showMeta;
     el._digits = [...el.querySelectorAll(".digit, .morph-digit")];
+    el._ampm = el.querySelector('[data-role="ampm"]');
+    el._date = el.querySelector('[data-role="date"]');
   }
 
   function flipDigit(digit, next) {
     const prev = digit.dataset.value;
     if (prev === next || digit.classList.contains("is-flipping")) {
-      if (prev !== next) {
-        // queue latest value after current animation
-        digit.dataset.queued = next;
-      }
+      if (prev !== next) digit.dataset.queued = next;
       return;
     }
 
@@ -88,7 +129,6 @@
     staticBottom.textContent = prev;
 
     digit.classList.remove("is-flipping");
-    // force reflow so animation restarts
     void digit.offsetWidth;
     digit.classList.add("is-flipping");
 
@@ -136,11 +176,14 @@
       if (el._mode === "morph") morphDigit(digit, next);
       else flipDigit(digit, next);
     });
+    if (el._ampm) el._ampm.textContent = parts.ampm;
+    if (el._date) el._date.textContent = parts.date;
   }
 
   function tick() {
-    const parts = nowParts();
-    document.querySelectorAll(".clock").forEach((el) => setClock(el, parts));
+    document.querySelectorAll(".clock").forEach((el) => {
+      setClock(el, nowParts(el._hour12));
+    });
   }
 
   function selectProto(id) {
@@ -169,9 +212,9 @@
 
   const fromHash = (location.hash || "").replace("#", "").toLowerCase();
   if (/^p[1-4]$/.test(fromHash)) selectProto(fromHash);
+  else selectProto("p2");
 
   tick();
-  // Align to next second boundary for cleaner flips
   const delay = 1000 - (Date.now() % 1000);
   window.setTimeout(() => {
     tick();
