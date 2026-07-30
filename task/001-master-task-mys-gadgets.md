@@ -38,7 +38,10 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 
 ## Next
 
-1. ~~Promote UI → `gadgets/flip-clock/`~~ done
-2. ~~Rust + Tauri scaffold + `tauri:dev`~~ done (first run OK)
-3. Finish DoD host features: persist · autostart · monitor tray
-4. POC on 3 monitors
+1. **Font pass** (ZuppYo) — then host DoD leftovers
+2. Persist position/size · autostart · multi-monitor tray
+3. POC on top strip / 3 monitors
+4. Optional: create/push GitHub `ZuppYo/mys-gadgets`
+
+Handoff: `task/session.handoff-close.md` (2026-07-30 11:51)
+
