@@ -26,6 +26,7 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 - [x] Autostart enabled by default (`tauri-plugin-autostart`)
 - [x] System tray · skipTaskbar · new app icon · dblclick exclusive fullscreen
 - [x] Production Vite bundle fix · release **`v0.3.0`**
+- [x] Soft Hang CSS glass · tray opacity menu → **`v0.4.0`**
 - [~] Multi-monitor tray picker — **skipped** (ZuppYo)
 - [~] POC on 3-monitor PC-home — **skipped** (ZuppYo)
 
@@ -38,8 +39,8 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 | Prototype | **approved** F4 Soft Hang |
 | Design+DoD | **locked** `docs/DESIGN-DoD.md` |
 | MVP | host core done · monitor POC skipped |
-| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** |
-| Release | **`v0.3.0`** on `master` |
+| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** → **v0.4.0** |
+| Release | **`v0.4.0`** on `master` |
 
 ## Next
 

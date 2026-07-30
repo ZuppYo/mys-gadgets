@@ -1,5 +1,14 @@
 # Changelog — mys-gadgets
 
+## [0.4.0] — 2026-07-30
+
+Glass mode — Soft Hang translucent stage.
+
+- Tray **Toggle glass** + **Glass opacity** (20–85%)
+- CSS-only glass (no OS acrylic) — stays translucent when window loses focus
+- Soft Hang charcoal + creamy-blue ambient (same tone as pre-toggle stage)
+- Default opacity 30% for clearer wallpaper see-through
+
 ## [0.3.0] — 2026-07-30
 
 Host shell — tray, fullscreen, permanent release build.

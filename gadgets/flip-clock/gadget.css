@@ -5,13 +5,14 @@ body.gadget {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: transparent;
+  background: transparent !important;
 }
 
 body.gadget {
   display: block;
   padding: 0;
   min-height: 100%;
+  --glass-pct: 30;
 }
 
 body.gadget .stage-ref {
@@ -35,4 +36,71 @@ body.gadget.is-fullscreen .stage-ref {
   border-radius: 0;
   --stage-pad-x: clamp(32px, 4vw, 64px);
   --stage-pad-y: clamp(28px, 5vh, 56px);
+}
+
+/*
+ * Soft Hang glass — same charcoal + creamy-blue tone as pre-toggle stage,
+ * but translucent so wallpaper shows through.
+ * CSS-only (no OS acrylic) so opacity stays stable when window loses focus.
+ * --glass-pct 20–85 = tint density (kept intentionally light).
+ */
+body.gadget.is-glass .stage-ref {
+  --g: calc(var(--glass-pct, 30) * 0.01);
+  /* Soft Hang base #0c1018 / #121820 — low alpha */
+  background-color: rgba(12, 16, 24, calc(0.1 + var(--g) * 0.28)) !important;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1.15px),
+    linear-gradient(
+      180deg,
+      rgba(18, 24, 32, calc(0.12 + var(--g) * 0.3)),
+      rgba(10, 13, 18, calc(0.1 + var(--g) * 0.28))
+    ) !important;
+  background-size: 7px 7px, auto !important;
+  border-radius: 14px;
+  overflow: hidden;
+  clip-path: inset(0 round 14px);
+  border: 1px solid rgba(120, 160, 210, calc(0.12 + var(--g) * 0.18));
+  box-shadow:
+    inset 0 1px 0 rgba(186, 214, 255, calc(0.12 + var(--g) * 0.15)),
+    inset 0 0 0 1px rgba(80, 110, 150, 0.12);
+}
+
+body.gadget.is-glass.is-fullscreen .stage-ref {
+  border-radius: 0;
+  clip-path: none;
+}
+
+/* creamy-blue ambient — same family as Soft Hang ::before, softer for glass */
+body.gadget.is-glass .stage-ref::before {
+  opacity: calc(0.45 + var(--glass-pct, 30) * 0.004);
+  filter: blur(36px);
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 48% 48%,
+      rgba(186, 214, 255, calc(0.22 + var(--glass-pct, 30) * 0.002)),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 28% 55%,
+      rgba(210, 228, 255, 0.14),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 50% 42% at 74% 40%,
+      rgba(150, 190, 245, 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 90% 70% at 50% 60%,
+      rgba(120, 160, 220, 0.08),
+      transparent 70%
+    );
+}
+
+body.gadget.is-glass .stage-ref::after {
+  background: radial-gradient(
+    70% 55% at 50% 45%,
+    transparent 42%,
+    rgba(0, 0, 0, calc(0.1 + var(--glass-pct, 30) * 0.0015)) 100%
+  );
 }

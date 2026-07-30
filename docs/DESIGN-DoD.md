@@ -15,8 +15,9 @@ status: locked
 | Window | Frameless · transparent background · always-on-top · skip taskbar optional |
 | Drag | Drag from clock chrome / digit area (`data-tauri-drag-region` or startDragging) |
 | Monitors | List via Tauri API · tray/settings to move to monitor N |
-| Tray | System tray icon · Show/Hide/Quit · no taskbar button (`skipTaskbar`) |
+| Tray | System tray icon · Show/Hide/Quit · Toggle glass · Glass opacity · no taskbar button (`skipTaskbar`) |
 | Fullscreen | Double-click window toggles exclusive fullscreen (covers taskbar); again restores |
+| Glass | Soft Hang CSS translucent stage (no OS acrylic — stable when unfocused) |
 | Persist | `tauri-plugin-store` or JSON file · restore position on launch |
 | Autostart | `tauri-plugin-autostart` |
 | Monitors | *(skipped)* tray monitor picker deferred |

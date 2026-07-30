@@ -1,40 +1,35 @@
 ---
-updated: 2026-07-30 16:00
+updated: 2026-07-30 17:15
 project: mys-gadgets
 branch: master
-phase: released-v0.3.0
+phase: released-v0.4.0
 ---
 
 # Session handoff — mys-gadgets
 
 ## Done
 
-- **Released `v0.3.0`** — tray · skipTaskbar · new icon · dblclick exclusive fullscreen · persist + autostart · Vite production fix
-- Prior: F4 Soft Hang · Barlow · Hierarchy meta · T1–T6 · seconds wheel · crease fix (`v0.1.0` / `v0.2.0`)
-- Multi-monitor tray picker + 3-monitor POC — skipped by ZuppYo
+- **Released `v0.4.0`** — Soft Hang CSS glass · tray Toggle + Glass opacity (20–85%) · no OS acrylic (stable when unfocused)
+- Prior: `v0.3.0` tray/fullscreen/icon/persist/autostart · `v0.2.0` seconds wheel · `v0.1.0` F4 Soft Hang
 
 ## Next (resume here)
 
-1. Optional: digit font pass (if ZuppYo wants another look)
+1. Optional: digit font pass
 2. Optional: multi-monitor tray picker (deferred)
-3. Day-to-day: run release exe or Desktop shortcut (not `tauri:dev` unless developing)
+3. Day-to-day: Desktop shortcut / release `app.exe` (not debug)
 
 ## Reload
 
-1. `CHANGELOG.md` · `VERSION` (`0.3.0`)
+1. `CHANGELOG.md` · `VERSION` (`0.4.0`)
 2. `docs/SPEC.md` · `docs/DESIGN-DoD.md`
-3. `task/001-master-task-mys-gadgets.md` (status: done)
-4. `gadgets/flip-clock/` · `src-tauri/src/lib.rs` · `gadgets/flip-clock/host.js`
+3. `gadgets/flip-clock/host.js` · `gadget.css` · `src-tauri/src/lib.rs`
 
 ## Commands
 
 ```powershell
 cd E:\SRC\ai\my\mys-gadgets
-# daily use (no Vite needed):
 & .\src-tauri\target\release\app.exe
-# or Desktop shortcut: mys-gadgets.lnk
-
-# develop:
+# Desktop: mys-gadgets.lnk
 npm run tauri:dev
 npm run tauri:build
 ```
@@ -44,13 +39,13 @@ npm run tauri:build
 | Item | Path |
 | --- | --- |
 | Release EXE | `src-tauri\target\release\app.exe` |
-| NSIS setup | `src-tauri\target\release\bundle\nsis\mys-gadgets_0.3.0_x64-setup.exe` |
-| Desktop shortcut | `%USERPROFILE%\OneDrive\Desktop\mys-gadgets.lnk` → release exe |
+| NSIS setup | `src-tauri\target\release\bundle\nsis\mys-gadgets_0.4.0_x64-setup.exe` |
+| Desktop shortcut | `%USERPROFILE%\OneDrive\Desktop\mys-gadgets.lnk` |
 | Remote | `https://github.com/ZuppYo/mys-gadgets.git` |
-| Tags | `v0.1.0` · `v0.2.0` · `v0.3.0` |
+| Tags | `v0.1.0` · `v0.2.0` · `v0.3.0` · `v0.4.0` |
 
 ## Notes
 
-- Debug `target\debug\app.exe` needs Vite — do not use for daily shortcut
-- Fullscreen is session-only (not persisted by window-state)
+- Glass is CSS-only — wallpaper shows through Soft Hang tint; no desktop blur (Acrylic would solidify on unfocus)
+- Fullscreen is session-only (not persisted)
 - Commit prefix: `mys: … [USUF-PC-GAMES/pc-home]`
