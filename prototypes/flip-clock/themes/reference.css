@@ -1,8 +1,8 @@
 /* Framed mesh stage — clock row fills frame edge-to-edge */
 .stage-ref {
-  --stage-pad-x: 0px;
-  --stage-pad-y: clamp(20px, 3.5vh, 36px);
-  --edge-pad: 6px; /* clearance for hinge pins */
+  --stage-pad-x: clamp(22px, 3.2cqi, 40px);
+  --stage-pad-y: clamp(22px, 4.5vh, 40px);
+  --edge-pad: clamp(8px, 1.2cqi, 16px); /* inset from app frame */
   position: relative;
   min-height: min(72vh, 640px);
   padding: var(--stage-pad-y) var(--stage-pad-x);
@@ -99,11 +99,10 @@
   --row-gaps: calc(2 * var(--clock-gap) + 2 * var(--digit-gap) + var(--sec-gap));
   --digit-w-major: calc((100cqi - 2 * var(--edge-pad) - var(--row-gaps)) / 5);
   --digit-h-major: calc(var(--digit-w-major) * 1.48);
-  /* Larger glyph → thinner inner card margin */
-  --digit-size-major: calc(var(--digit-h-major) * 0.82);
+  --digit-size-major: calc(var(--digit-h-major) * 0.78);
   --digit-w-sec: calc(var(--digit-w-major) * 0.5);
   --digit-h-sec: calc(var(--digit-h-major) * 0.5);
-  --digit-size-sec: calc(var(--digit-h-sec) * 0.82);
+  --digit-size-sec: calc(var(--digit-h-sec) * 0.78);
 
   --digit-w: var(--digit-w-major);
   --digit-h: var(--digit-h-major);
@@ -163,7 +162,7 @@
 }
 
 [data-theme="ref"] .digit .face {
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 [data-theme="ref"] .digit .card.top,

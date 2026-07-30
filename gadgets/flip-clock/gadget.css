@@ -20,6 +20,10 @@ body.gadget .stage-ref {
   min-height: 100%;
   border-radius: 14px;
   place-items: center;
+  /* breathing room from app window chrome */
+  --stage-pad-x: clamp(24px, 3.5vw, 44px);
+  --stage-pad-y: clamp(24px, 5vh, 44px);
+  --edge-pad: clamp(10px, 1.4vw, 18px);
 }
 
 body.gadget .stage-ref .clock {

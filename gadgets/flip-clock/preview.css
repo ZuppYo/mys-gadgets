@@ -5,7 +5,7 @@
   --muted: #8b93a7;
   --accent: #6ec8ff;
   --font-ui: "Outfit", system-ui, sans-serif;
-  --font-digit: "JetBrains Mono", ui-monospace, monospace;
+  --font-digit: "Sora", "Outfit", system-ui, sans-serif;
 }
 
 * {
@@ -170,7 +170,7 @@ main {
   width: var(--digit-w, 80px);
   height: var(--digit-h, var(--cell-h));
   font-family: var(--font-digit);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--digit-size, 70px);
   line-height: 1;
   color: var(--digit-color, #f5f7fb);
@@ -179,6 +179,10 @@ main {
   perspective: var(--digit-perspective, 560px);
   box-shadow: var(--digit-shadow, 0 14px 32px rgba(0, 0, 0, 0.45));
   flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.02em;
 }
 
 .digit .card,
