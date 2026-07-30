@@ -1,9 +1,20 @@
-/*
-  Soft Hang family (locked from F4).
-  S1 baseline · S2 heavy edge · S3 slam bounce · S4 long drift
-*/
+/* F4 Soft Hang only */
+[data-flip="f4"] .digit {
+  --flip-ms: 780;
+}
 
-/* Shared Soft Hang stagger skeleton */
+[data-flip="f4"] .digit.is-flipping .flap.top {
+  animation: soft-top 780ms linear forwards;
+}
+
+[data-flip="f4"] .digit.is-flipping .flap.bottom {
+  animation: soft-bottom 780ms linear forwards;
+}
+
+[data-flip="f4"] .digit.is-flipping .card.bottom .cast {
+  animation: cast-soft 780ms ease-in-out forwards;
+}
+
 @keyframes soft-top {
   0% { transform: rotateX(0deg); z-index: 6; }
   10% { transform: rotateX(-6deg); }
@@ -23,131 +34,4 @@
   40% { opacity: 0.85; }
   70% { opacity: 0.35; }
   100% { opacity: 0; }
-}
-
-/* ── S1 Soft Hang (F4 baseline) ── */
-[data-flip="s1"] .digit { --flip-ms: 780; }
-
-[data-flip="s1"] .digit.is-flipping .flap.top {
-  animation: soft-top 780ms linear forwards;
-}
-
-[data-flip="s1"] .digit.is-flipping .flap.bottom {
-  animation: soft-bottom 780ms linear forwards;
-}
-
-[data-flip="s1"] .digit.is-flipping .card.bottom .cast {
-  animation: cast-soft 780ms ease-in-out forwards;
-}
-
-/* ── S2 Heavy Edge — same hang + visible card thickness mid-flip ── */
-[data-flip="s2"] .digit { --flip-ms: 820; --card-thickness: clamp(16px, 2.2cqi, 28px); }
-
-[data-flip="s2"] .digit .edge {
-  display: block;
-}
-
-[data-flip="s2"] .digit .flap {
-  overflow: visible;
-}
-
-[data-flip="s2"] .digit .flap .face {
-  /* keep digit clipped while edge extrudes in 3D */
-}
-
-[data-flip="s2"] .digit.is-flipping .flap.top {
-  animation: soft-top 820ms linear forwards;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
-}
-
-[data-flip="s2"] .digit.is-flipping .flap.bottom {
-  animation: soft-bottom 820ms linear forwards;
-}
-
-[data-flip="s2"] .digit.is-flipping .card.bottom .cast {
-  animation: cast-soft 820ms ease-in-out forwards;
-}
-
-/* ── S3 Slam Bounce — Soft Hang entry, harder landing ── */
-[data-flip="s3"] .digit { --flip-ms: 860; }
-
-[data-flip="s3"] .digit.is-flipping .flap.top {
-  animation: s3-top 860ms linear forwards;
-}
-
-[data-flip="s3"] .digit.is-flipping .flap.bottom {
-  animation: s3-bottom 860ms linear forwards;
-}
-
-[data-flip="s3"] .digit.is-flipping .card.bottom .cast {
-  animation: cast-soft 860ms ease-in-out forwards;
-}
-
-[data-flip="s3"] .digit.is-flipping {
-  animation: s3-impact 860ms ease-out forwards;
-}
-
-@keyframes s3-top {
-  0% { transform: rotateX(0deg); z-index: 6; }
-  8% { transform: rotateX(-5deg); }
-  40% { transform: rotateX(-90deg); z-index: 6; }
-  100% { transform: rotateX(-90deg); z-index: 1; }
-}
-
-@keyframes s3-bottom {
-  0%, 40% { transform: rotateX(90deg); z-index: 2; }
-  62% { transform: rotateX(-16deg); z-index: 5; }
-  74% { transform: rotateX(8deg); }
-  84% { transform: rotateX(-6deg); }
-  92% { transform: rotateX(2deg); }
-  100% { transform: rotateX(0deg); z-index: 3; }
-}
-
-@keyframes s3-impact {
-  0%, 55% { box-shadow: var(--digit-shadow); }
-  62% {
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.06),
-      0 18px 36px rgba(0, 0, 0, 0.55),
-      0 32px 64px rgba(0, 0, 0, 0.42);
-  }
-  100% { box-shadow: var(--digit-shadow); }
-}
-
-/* ── S4 Long Drift — longer edge-on dwell ── */
-[data-flip="s4"] .digit { --flip-ms: 980; }
-
-[data-flip="s4"] .digit .edge {
-  display: block;
-}
-
-[data-flip="s4"] .digit .flap {
-  overflow: visible;
-}
-
-[data-flip="s4"] .digit.is-flipping .flap.top {
-  animation: s4-top 980ms linear forwards;
-}
-
-[data-flip="s4"] .digit.is-flipping .flap.bottom {
-  animation: s4-bottom 980ms linear forwards;
-}
-
-[data-flip="s4"] .digit.is-flipping .card.bottom .cast {
-  animation: cast-soft 980ms ease-in-out forwards;
-}
-
-@keyframes s4-top {
-  0% { transform: rotateX(0deg); z-index: 6; }
-  8% { transform: rotateX(-4deg); }
-  35% { transform: rotateX(-90deg); z-index: 6; }
-  58% { transform: rotateX(-90deg); z-index: 6; } /* hang */
-  100% { transform: rotateX(-90deg); z-index: 1; }
-}
-
-@keyframes s4-bottom {
-  0%, 58% { transform: rotateX(90deg); z-index: 2; }
-  82% { transform: rotateX(-9deg); z-index: 5; }
-  92% { transform: rotateX(3deg); }
-  100% { transform: rotateX(0deg); z-index: 3; }
 }

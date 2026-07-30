@@ -1,32 +1,18 @@
-/* Reference chrome — larger, more physical cards */
+/* Full-frame stage — cards fill width like reference */
 .stage-ref {
-  --stage-pad-x: clamp(8px, 1.5vw, 20px);
   position: relative;
-  min-height: min(82vh, 760px);
-  padding: clamp(20px, 3.5vh, 40px) var(--stage-pad-x);
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(12px, 2vh, 28px) clamp(10px, 1.8vw, 28px);
   border: none;
-  border-radius: 16px;
+  border-radius: 0;
   overflow: visible;
   display: grid;
   place-items: center;
-  width: 100%;
   container-type: inline-size;
   container-name: clock-stage;
-  background-color: #0e1117;
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1.15px),
-    radial-gradient(1000px 480px at 50% 42%, rgba(45, 54, 72, 0.4), transparent 70%),
-    linear-gradient(180deg, #141820, #0a0c10);
-  background-size: 6px 6px, auto, auto;
-}
-
-.stage-ref::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(70% 55% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
-  pointer-events: none;
+  background: #000;
 }
 
 .stage-ref .clock {
@@ -34,74 +20,71 @@
   z-index: 1;
   width: 100%;
   max-width: 100%;
-  padding-inline: 10px;
-}
-
-.stage-ref .clock-row {
-  width: 100%;
+  padding-inline: 6px;
 }
 
 [data-theme="ref"] {
-  --digit-color: #f7f9fc;
+  --digit-color: #f5f7fb;
   --sep-color: #f0f3f8;
   --meta-color: #ff9a3c;
   --meta-glow:
     0 0 6px rgba(255, 150, 50, 0.7),
     0 0 16px rgba(255, 120, 30, 0.35);
 
-  /* Larger cards — still fit 6 in stage */
-  --digit-w: clamp(64px, 11.2vw, 176px);
-  --digit-h: calc(var(--digit-w) * 1.52);
-  --digit-size: calc(var(--digit-w) * 0.94);
-  --digit-radius: clamp(8px, 0.85vw, 16px);
-  --digit-perspective: 720px;
+  /*
+    Full-frame sizing:
+    6 digits + 3 inner gaps + 2 colon gaps ≈ 100cqi
+    target digit ≈ 14–15% of stage width (much larger than before)
+  */
+  --digit-w: clamp(72px, 14.8vw, 220px);
+  --digit-h: calc(var(--digit-w) * 1.55);
+  --digit-size: calc(var(--digit-w) * 0.96);
+  --digit-radius: clamp(12px, 1.2vw, 22px);
+  --digit-perspective: 900px;
   --crease: 3px;
-  --clock-gap: clamp(10px, 1.6vw, 28px);
-  --digit-gap: clamp(6px, 1vw, 16px);
-  --sep-size: clamp(7px, 1vw, 14px);
-  --sep-gap: calc(var(--digit-h) * 0.17);
-  --meta-gap: clamp(16px, 2.4vh, 28px);
-  --pin-w: clamp(6px, 0.55vw, 10px);
-  --pin-h: clamp(12px, 1.1vw, 18px);
-  --card-thickness: clamp(12px, 1.5vw, 22px);
+  --clock-gap: clamp(12px, 2vw, 36px);
+  --digit-gap: clamp(8px, 1.2vw, 20px);
+  --sep-size: clamp(8px, 1.1vw, 16px);
+  --sep-gap: calc(var(--digit-h) * 0.16);
+  --meta-gap: clamp(18px, 3vh, 32px);
+  --pin-w: clamp(6px, 0.55vw, 11px);
+  --pin-h: clamp(12px, 1.15vw, 20px);
   --digit-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06),
-    0 14px 28px rgba(0, 0, 0, 0.45),
-    0 28px 56px rgba(0, 0, 0, 0.35);
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 32px rgba(0, 0, 0, 0.5),
+    0 32px 64px rgba(0, 0, 0, 0.35);
 }
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    --digit-w: clamp(68px, 14.5cqi, 176px);
-    --digit-radius: clamp(8px, 1.05cqi, 16px);
-    --clock-gap: clamp(10px, 2.1cqi, 28px);
-    --digit-gap: clamp(6px, 1.3cqi, 16px);
-    --sep-size: clamp(7px, 1.15cqi, 14px);
-    --pin-w: clamp(6px, 0.7cqi, 10px);
-    --pin-h: clamp(12px, 1.35cqi, 18px);
-    --card-thickness: clamp(12px, 1.8cqi, 22px);
+    /* ~6*w + 3*0.12w + 2*0.18w ≈ 6.72w → w ≈ 14.8cqi of usable width */
+    --digit-w: clamp(80px, 14.6cqi, 240px);
+    --digit-radius: clamp(12px, 1.4cqi, 24px);
+    --clock-gap: clamp(14px, 2.4cqi, 40px);
+    --digit-gap: clamp(8px, 1.4cqi, 22px);
+    --sep-size: clamp(8px, 1.25cqi, 16px);
   }
 }
 
-/* Physical card faces */
+@media (min-aspect-ratio: 16/10) {
+  [data-theme="ref"] {
+    --digit-h: calc(var(--digit-w) * 1.48);
+  }
+}
+
 [data-theme="ref"] .digit .card.top,
 [data-theme="ref"] .digit .flap.top {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 38%),
-    linear-gradient(180deg, #454e60 0%, #343c4c 55%, #2a313f 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -8px 14px rgba(0, 0, 0, 0.18);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 40%),
+    linear-gradient(180deg, #3f4758 0%, #303847 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 [data-theme="ref"] .digit .card.bottom,
 [data-theme="ref"] .digit .flap.bottom {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
-    linear-gradient(180deg, #262d3a 0%, #1c222e 55%, #141920 100%);
-  box-shadow:
-    inset 0 10px 16px rgba(0, 0, 0, 0.28),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    linear-gradient(180deg, #262d3a 0%, #1a1f29 100%);
+  box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme="ref"] .digit::before {
@@ -109,9 +92,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   pointer-events: none;
   z-index: 7;
 }

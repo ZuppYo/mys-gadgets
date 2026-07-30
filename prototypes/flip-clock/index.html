@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>mys-gadgets — Soft Hang variants (S1–S4)</title>
+  <title>mys-gadgets — F4 Soft Hang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -11,44 +11,27 @@
   <link rel="stylesheet" href="themes/reference.css" />
   <link rel="stylesheet" href="themes/flips.css" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="brand">
-      <span class="brand-mark">mys-gadgets</span>
-      <span class="brand-sub">Locked base: <strong>F4 Soft Hang</strong> · pick variant S1–S4</span>
-    </div>
-    <p class="hint">Larger realistic cards · white digits · amber meta · press 1–4</p>
+<body class="focus-clock">
+  <header class="site-header compact">
+    <span class="brand-mark">mys-gadgets</span>
+    <span class="brand-sub">F4 Soft Hang · full-frame cards</span>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Soft Hang variants">
-    <button type="button" class="tab is-active" data-flip="s1" role="tab" aria-selected="true">S1 Soft Hang</button>
-    <button type="button" class="tab" data-flip="s2" role="tab" aria-selected="false">S2 Heavy Edge</button>
-    <button type="button" class="tab" data-flip="s3" role="tab" aria-selected="false">S3 Slam Bounce</button>
-    <button type="button" class="tab" data-flip="s4" role="tab" aria-selected="false">S4 Long Drift</button>
-  </nav>
-
   <main>
-    <section class="proto-panel is-active">
-      <div class="proto-meta" id="flip-desc">
-        <h1>S1 — Soft Hang</h1>
-        <p>F4 baseline: staggered dual-flap with edge-on hang. Control case.</p>
-      </div>
-      <div class="stage stage-ref">
-        <div
-          class="clock"
-          data-theme="ref"
-          data-flip="s1"
-          data-hour12="true"
-          data-meta="true"
-          aria-live="polite"
-        ></div>
-      </div>
-    </section>
+    <div class="stage stage-ref">
+      <div
+        class="clock"
+        data-theme="ref"
+        data-flip="f4"
+        data-hour12="true"
+        data-meta="true"
+        aria-live="polite"
+      ></div>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <p>Tell Mys: <strong>S1</strong> · <strong>S2</strong> · <strong>S3</strong> · <strong>S4</strong></p>
-    <p class="path">File: <code>prototypes/flip-clock/index.html</code></p>
+  <footer class="site-footer compact">
+    <p>Locked: <strong>F4 Soft Hang</strong> · tell Mys if size is OK</p>
   </footer>
 
   <script src="flip.js"></script>
