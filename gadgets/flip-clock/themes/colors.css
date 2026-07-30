@@ -1,4 +1,4 @@
-/* Color themes T1–T4 + Hierarchy meta — selectable via data-color */
+/* Color themes T1–T6 + Hierarchy meta — selectable via data-color */
 
 :root {
   --accent-orange: #e67e22;
@@ -205,3 +205,224 @@
   background: #e67e22;
   box-shadow: 0 0 6px rgba(243, 156, 18, 0.6);
 }
+
+/* Seconds wheel — follow each color theme */
+[data-color="t1"] .seconds-wheel {
+  --tick-minor: rgba(40, 22, 8, 0.45);
+  --tick-major: rgba(26, 18, 8, 0.85);
+  --wheel-num: rgba(26, 26, 27, 0.42);
+  --wheel-num-active: #1a1a1b;
+}
+
+[data-color="t1"] .wheel-window {
+  background: linear-gradient(180deg, #f0a040 0%, #d35400 55%, #a8480e 100%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.22),
+    inset 0 18px 28px rgba(0, 0, 0, 0.22),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.28);
+}
+
+[data-color="t1"] .wheel-window::before {
+  background: linear-gradient(180deg, rgba(120, 50, 10, 0.55), transparent);
+}
+
+[data-color="t1"] .wheel-window::after {
+  background: linear-gradient(0deg, rgba(80, 30, 5, 0.65), transparent);
+}
+
+[data-color="t1"] .wheel-scale-rail .tick-major.is-active::after {
+  background: #1a1a1b;
+  box-shadow: none;
+}
+
+[data-color="t2"] .seconds-wheel {
+  --tick-minor: rgba(255, 200, 100, 0.4);
+  --tick-major: rgba(255, 210, 120, 0.88);
+  --wheel-num: rgba(243, 156, 18, 0.4);
+  --wheel-num-active: #f39c12;
+}
+
+[data-color="t2"] .wheel-window {
+  background: linear-gradient(180deg, #2a2a2c 0%, #1a1a1b 50%, #121213 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(243, 156, 18, 0.28),
+    inset 0 18px 28px rgba(0, 0, 0, 0.5),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.5);
+}
+
+[data-color="t3"] .seconds-wheel {
+  --tick-minor: rgba(255, 220, 180, 0.4);
+  --tick-major: rgba(255, 230, 200, 0.85);
+  --wheel-num: rgba(243, 235, 224, 0.4);
+  --wheel-num-active: #f3ebe0;
+}
+
+[data-color="t3"] .wheel-window {
+  background: linear-gradient(180deg, #353028 0%, #241f1a 50%, #1a1612 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 200, 140, 0.12),
+    inset 0 18px 28px rgba(0, 0, 0, 0.45),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-color="t4"] .seconds-wheel {
+  --tick-minor: rgba(255, 210, 150, 0.4);
+  --tick-major: rgba(255, 220, 170, 0.88);
+  --wheel-num: rgba(239, 232, 222, 0.4);
+  --wheel-num-active: #efe8de;
+}
+
+[data-color="t4"] .wheel-window {
+  background: linear-gradient(180deg, #2c2c2e 0%, #1c1c1e 50%, #141416 100%);
+  box-shadow:
+    0 0 0 1px rgba(230, 126, 34, 0.4),
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    inset 0 18px 28px rgba(0, 0, 0, 0.45),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* ═══════════════════════════════════════════
+   T5 — Midnight (cool navy dark)
+   ═══════════════════════════════════════════ */
+[data-color="t5"] {
+  --digit-color: #d7e6f5;
+  --meta-color: #6ec8ff;
+  --meta-glow:
+    0 0 8px rgba(110, 200, 255, 0.65),
+    0 0 18px rgba(60, 140, 220, 0.4);
+  --meta-date-color: rgba(160, 210, 255, 0.88);
+  --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.stage-ref[data-color="t5"] {
+  background-color: #070a10;
+  background-image:
+    radial-gradient(circle, rgba(140, 190, 255, 0.04) 1px, transparent 1.15px),
+    linear-gradient(180deg, #0e1520, #06080c);
+  background-size: 7px 7px, auto;
+}
+
+.stage-ref[data-color="t5"]::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(80, 140, 220, 0.32), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(120, 180, 255, 0.16), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(50, 100, 180, 0.2), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(30, 60, 110, 0.12), transparent 70%);
+}
+
+[data-color="t5"] .digit .card.top,
+[data-color="t5"] .digit .flap.top {
+  background: #1c2736;
+  background-image:
+    linear-gradient(180deg, rgba(160, 200, 255, 0.1), transparent 42%),
+    linear-gradient(180deg, #243142, #17202c);
+}
+
+[data-color="t5"] .digit .card.bottom,
+[data-color="t5"] .digit .flap.bottom {
+  background: #121820;
+  background-image: linear-gradient(180deg, #151d28, #0c1118);
+}
+
+[data-color="t5"] .digit .crease {
+  background: #06090e;
+  box-shadow: 0 0 0 1px rgba(110, 200, 255, 0.25);
+}
+
+[data-color="t5"] .seconds-wheel {
+  --tick-minor: rgba(170, 210, 255, 0.38);
+  --tick-major: rgba(200, 230, 255, 0.85);
+  --wheel-num: rgba(215, 230, 245, 0.38);
+  --wheel-num-active: #d7e6f5;
+}
+
+[data-color="t5"] .wheel-window {
+  background: linear-gradient(180deg, #1c2736 0%, #121820 50%, #0c1118 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(110, 200, 255, 0.22),
+    inset 0 18px 28px rgba(0, 0, 0, 0.5),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.5);
+}
+
+[data-color="t5"] .wheel-scale-rail .tick-major.is-active::after {
+  background: var(--meta-color, #6ec8ff);
+  box-shadow: 0 0 6px rgba(110, 200, 255, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   T6 — Obsidian (graphite / near-black)
+   ═══════════════════════════════════════════ */
+[data-color="t6"] {
+  --digit-color: #e8eaed;
+  --meta-color: #a8b0bd;
+  --meta-glow:
+    0 0 8px rgba(200, 210, 220, 0.35),
+    0 0 16px rgba(120, 130, 145, 0.25);
+  --meta-date-color: rgba(190, 198, 210, 0.85);
+  --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+.stage-ref[data-color="t6"] {
+  background-color: #050506;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1.15px),
+    linear-gradient(180deg, #101114, #050506);
+  background-size: 7px 7px, auto;
+}
+
+.stage-ref[data-color="t6"]::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(160, 170, 185, 0.14), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(120, 130, 145, 0.1), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(90, 100, 115, 0.1), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(40, 45, 55, 0.12), transparent 70%);
+}
+
+[data-color="t6"] .digit .card.top,
+[data-color="t6"] .digit .flap.top {
+  background: #1a1b1e;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 42%),
+    linear-gradient(180deg, #222428, #16171a);
+}
+
+[data-color="t6"] .digit .card.bottom,
+[data-color="t6"] .digit .flap.bottom {
+  background: #0e0f11;
+  background-image: linear-gradient(180deg, #121316, #0a0b0d);
+}
+
+[data-color="t6"] .digit .crease {
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-color="t6"] .digit .hinge-pin {
+  background: linear-gradient(180deg, #9aa3b0, #3a404a 50%, #15181c);
+}
+
+[data-color="t6"] .seconds-wheel {
+  --tick-minor: rgba(220, 225, 235, 0.35);
+  --tick-major: rgba(235, 240, 245, 0.8);
+  --wheel-num: rgba(232, 234, 237, 0.36);
+  --wheel-num-active: #e8eaed;
+}
+
+[data-color="t6"] .wheel-window {
+  background: linear-gradient(180deg, #1a1b1e 0%, #0e0f11 50%, #08090a 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 18px 28px rgba(0, 0, 0, 0.55),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.55);
+}
+
+[data-color="t6"] .wheel-scale-rail .tick-major.is-active::after {
+  background: #c5ccd6;
+  box-shadow: 0 0 6px rgba(200, 210, 220, 0.35);
+}
+

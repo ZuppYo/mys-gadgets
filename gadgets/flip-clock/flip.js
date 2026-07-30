@@ -2,12 +2,14 @@
   const PAD = (n) => String(n).padStart(2, "0");
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const COLOR_THEMES = ["t1", "t2", "t3", "t4"];
+  const COLOR_THEMES = ["t1", "t2", "t3", "t4", "t5", "t6"];
   const COLOR_LABELS = {
     t1: "T1 Reference invert",
     t2: "T2 Ember digits",
     t3: "T3 Warm Soft Hang",
     t4: "T4 Orange rim",
+    t5: "T5 Midnight",
+    t6: "T6 Obsidian",
   };
   const STORAGE_KEY = "mys-gadgets.flip-color";
   const DEFAULT_COLOR = "t3";
@@ -123,22 +125,150 @@
     return cluster;
   }
 
+  function makeSecondsWheel(sec) {
+    const root = document.createElement("div");
+    root.className = "seconds-wheel";
+    root.setAttribute("aria-hidden", "true");
+    root.innerHTML = `
+      <div class="wheel-window">
+        <span class="wheel-marker" aria-hidden="true"></span>
+        <span class="wheel-center-line" aria-hidden="true"></span>
+        <div class="wheel-track">
+          <div class="wheel-strip" data-role="wheel-strip">
+            <div class="wheel-scale-rail" data-role="wheel-scale"></div>
+            <div class="wheel-num-rail" data-role="wheel-nums"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    const strip = root.querySelector('[data-role="wheel-strip"]');
+    const scaleRail = root.querySelector('[data-role="wheel-scale"]');
+    const numRail = root.querySelector('[data-role="wheel-nums"]');
+
+    const LOOP = 60;
+    const COPIES = 3;
+    const ticksPerSec = 4;
+    /* Triple strip so 59→00 stays continuous (peek below/above always filled) */
+    for (let copy = 0; copy < COPIES; copy += 1) {
+      for (let i = 0; i < LOOP * ticksPerSec; i += 1) {
+        const tick = document.createElement("span");
+        const isMajor = i % ticksPerSec === 0;
+        tick.className = isMajor ? "tick tick-major" : "tick tick-minor";
+        if (isMajor) tick.dataset.sec = String(i / ticksPerSec);
+        scaleRail.appendChild(tick);
+      }
+      for (let i = 0; i < LOOP; i += 1) {
+        const item = document.createElement("div");
+        item.className = "wheel-item";
+        item.dataset.sec = String(i);
+        item.textContent = PAD(i);
+        numRail.appendChild(item);
+      }
+    }
+
+    root._strip = strip;
+    root._items = [...numRail.children];
+    root._majors = [...scaleRail.querySelectorAll(".tick-major")];
+    root._loop = LOOP;
+    root._base = LOOP; /* middle copy */
+    root._sec = -1;
+    root._index = root._base;
+    setWheelSecond(root, sec, true);
+    return root;
+  }
+
+  function wheelMetrics(wheel) {
+    const sample = wheel._items?.[0];
+    const itemH = sample?.getBoundingClientRect().height || wheel.clientHeight / 7 || 24;
+    const viewH = wheel.clientHeight || itemH * 7;
+    return { itemH, viewH };
+  }
+
+  function setWheelActive(wheel, index) {
+    if (wheel._items) {
+      wheel._items.forEach((el, i) => {
+        el.classList.toggle("is-active", i === index);
+      });
+    }
+    if (wheel._majors) {
+      wheel._majors.forEach((el, i) => {
+        el.classList.toggle("is-active", i === index);
+      });
+    }
+  }
+
+  function applyWheelTransform(wheel, index, instant) {
+    const strip = wheel._strip;
+    const { itemH, viewH } = wheelMetrics(wheel);
+    const y = viewH / 2 - index * itemH;
+    if (instant) {
+      strip.classList.add("is-jumping");
+      strip.style.transform = `translate3d(0, ${y}px, 0)`;
+      void strip.offsetWidth;
+      strip.classList.remove("is-jumping");
+    } else {
+      strip.classList.remove("is-jumping");
+      strip.style.transform = `translate3d(0, ${y}px, 0)`;
+    }
+    wheel._index = index;
+  }
+
+  function setWheelSecond(wheel, sec, instant) {
+    const s = ((Number(sec) % 60) + 60) % 60;
+    const strip = wheel._strip;
+    if (!strip) return;
+
+    const LOOP = wheel._loop || 60;
+    const BASE = wheel._base || LOOP;
+    const prev = wheel._sec;
+    const wrappedFwd = prev === 59 && s === 0 && !instant;
+
+    if (wheel._onWrapEnd) {
+      strip.removeEventListener("transitionend", wheel._onWrapEnd);
+      wheel._onWrapEnd = null;
+    }
+
+    if (wrappedFwd) {
+      /* Animate into the copy of 00 that sits just below 59, then snap to middle 00 */
+      const animIndex = BASE + LOOP;
+      applyWheelTransform(wheel, animIndex, false);
+      setWheelActive(wheel, animIndex);
+      const onEnd = (e) => {
+        if (e.target !== strip || e.propertyName !== "transform") return;
+        strip.removeEventListener("transitionend", onEnd);
+        wheel._onWrapEnd = null;
+        applyWheelTransform(wheel, BASE, true);
+        setWheelActive(wheel, BASE);
+      };
+      wheel._onWrapEnd = onEnd;
+      strip.addEventListener("transitionend", onEnd);
+    } else {
+      applyWheelTransform(wheel, BASE + s, instant);
+      setWheelActive(wheel, BASE + s);
+    }
+
+    wheel._sec = s;
+  }
+
   function buildClock(el) {
     const hour12 = el.dataset.hour12 === "true";
     const showMeta = el.dataset.meta === "true";
     const t = nowParts(hour12);
+    const secNum = parseInt(t.s, 10);
     const row = document.createElement("div");
     row.className = "clock-row";
     row.append(
       makeGroup(t.h, "group-major"),
       makeGroup(t.m, "group-major"),
-      makeSecondsCluster(t.s, showMeta)
+      makeSecondsCluster(t.s, showMeta),
+      makeSecondsWheel(secNum)
     );
     el.replaceChildren(row);
     el._hour12 = hour12;
     el._digits = [...el.querySelectorAll(".digit")];
     el._ampm = el.querySelector('[data-role="ampm"]');
     el._date = el.querySelector('[data-role="date"]');
+    el._wheel = el.querySelector(".seconds-wheel");
   }
 
   function flipMs(digit) {
@@ -179,6 +309,7 @@
     el._digits.forEach((digit, i) => flipDual(digit, text[i]));
     if (el._ampm) el._ampm.textContent = parts.ampm;
     if (el._date) el._date.textContent = parts.date;
+    if (el._wheel) setWheelSecond(el._wheel, parseInt(parts.s, 10), false);
   }
 
   function tick() {
@@ -191,6 +322,13 @@
   buildClock(clock);
   applyColorTheme(readStoredColor());
   tick();
+  /* Re-measure wheel after layout/fonts settle */
+  requestAnimationFrame(() => {
+    if (clock._wheel) setWheelSecond(clock._wheel, parseInt(nowParts(clock._hour12).s, 10), true);
+  });
+  window.addEventListener("resize", () => {
+    if (clock._wheel) setWheelSecond(clock._wheel, clock._wheel._sec, true);
+  });
   const delay = 1000 - (Date.now() % 1000);
   window.setTimeout(() => {
     tick();

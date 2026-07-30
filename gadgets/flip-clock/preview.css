@@ -287,3 +287,183 @@ main {
   pointer-events: none;
   z-index: 1;
 }
+
+/* ── Braun-style seconds wheel (option A — additive) ── */
+.seconds-wheel {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: var(--wheel-w, 48px);
+  height: var(--digit-h-major, 120px);
+  user-select: none;
+  --tick-minor: rgba(255, 236, 210, 0.42);
+  --tick-major: rgba(255, 244, 230, 0.82);
+  --wheel-num: rgba(245, 236, 220, 0.38);
+  --wheel-num-active: var(--digit-color, #f3ebe0);
+}
+
+.wheel-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(6px, 0.7cqi, 12px);
+  background:
+    linear-gradient(180deg, #1a1c22 0%, #12141a 45%, #0e1014 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 18px 28px rgba(0, 0, 0, 0.45),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.45);
+}
+
+.wheel-window::before,
+.wheel-window::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wheel-window::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 14, 0.88), transparent);
+}
+
+.wheel-window::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(8, 10, 14, 0.88), transparent);
+}
+
+.wheel-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wheel-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(14px, 42%) 1fr;
+  column-gap: 3px;
+  padding-inline: 6px 4px;
+  box-sizing: border-box;
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.wheel-strip.is-jumping {
+  transition: none;
+}
+
+/* Continuous vertical scale rail — full drum height, scrolls with numbers */
+.wheel-scale-rail {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(var(--wheel-item-h, 24px) * 180);
+}
+
+.wheel-scale-rail .tick {
+  box-sizing: border-box;
+  height: calc(var(--wheel-item-h, 24px) / 4);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.wheel-scale-rail .tick::after {
+  content: "";
+  display: block;
+  height: 1px;
+  border-radius: 1px;
+  background: var(--tick-minor);
+}
+
+.wheel-scale-rail .tick-minor::after {
+  width: 55%;
+}
+
+.wheel-scale-rail .tick-major::after {
+  width: 100%;
+  height: 2px;
+  background: var(--tick-major);
+}
+
+.wheel-scale-rail .tick-major.is-active::after {
+  height: 2px;
+  background: var(--meta-color, #ff9a3c);
+  box-shadow: 0 0 6px rgba(255, 154, 60, 0.55);
+}
+
+.wheel-num-rail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: calc(var(--wheel-item-h, 24px) * 180);
+}
+
+.wheel-item {
+  height: var(--wheel-item-h, 24px);
+  flex: 0 0 var(--wheel-item-h, 24px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-digit);
+  font-weight: 700;
+  font-size: calc(var(--wheel-item-h, 24px) * 0.62);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--wheel-num);
+  /* translate so glyph optically sits on the major tick at cell top */
+  transform: translateY(-0.05em);
+}
+
+.wheel-item.is-active {
+  color: var(--wheel-num-active);
+  font-weight: 800;
+  text-shadow: none;
+}
+
+.wheel-marker {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  margin-top: -4px;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--meta-color, #e74c3c);
+  filter: drop-shadow(0 0 4px rgba(255, 154, 60, 0.55));
+  pointer-events: none;
+}
+
+/* Thin hairline at pointer — not a tall box that covers two numbers */
+.wheel-center-line {
+  position: absolute;
+  left: 12%;
+  right: 6%;
+  top: 50%;
+  height: 0;
+  margin-top: 0;
+  border: none;
+  border-top: 1.5px solid var(--meta-color, #ff9a3c);
+  background: none;
+  opacity: 0.85;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(255, 154, 60, 0.35);
+}
+

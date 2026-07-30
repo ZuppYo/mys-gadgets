@@ -79,6 +79,11 @@
   height: var(--digit-h-major);
 }
 
+.stage-ref .seconds-wheel {
+  width: var(--wheel-w);
+  height: var(--digit-h-major);
+}
+
 [data-theme="ref"] {
   --digit-color: #d0d0d0;
   --sep-color: #f0f3f8;
@@ -92,17 +97,20 @@
   --sec-gap: clamp(4px, 0.7cqi, 10px);
 
   /*
-    Fill frame width:
-    4*major + 2*(major/2) + 2*clock-gap + 2*digit-gap + 1*sec-gap = 100%
-    → 5*major + gaps = available
+    Fill frame width with option A seconds wheel:
+    4*major + 2*(major/2) + wheel(0.42*major) + gaps
+    → 5.42*major + gaps = available
   */
-  --row-gaps: calc(2 * var(--clock-gap) + 2 * var(--digit-gap) + var(--sec-gap));
-  --digit-w-major: calc((100cqi - 2 * var(--edge-pad) - var(--row-gaps)) / 5);
+  --wheel-ratio: 0.48;
+  --row-gaps: calc(3 * var(--clock-gap) + 2 * var(--digit-gap) + var(--sec-gap));
+  --digit-w-major: calc((100cqi - 2 * var(--edge-pad) - var(--row-gaps)) / 5.48);
   --digit-h-major: calc(var(--digit-w-major) * 1.48);
   --digit-size-major: calc(var(--digit-h-major) * 0.78);
   --digit-w-sec: calc(var(--digit-w-major) * 0.5);
   --digit-h-sec: calc(var(--digit-h-major) * 0.5);
   --digit-size-sec: calc(var(--digit-h-sec) * 0.78);
+  --wheel-w: calc(var(--digit-w-major) * var(--wheel-ratio));
+  --wheel-item-h: calc(var(--digit-h-major) / 7);
 
   --digit-w: var(--digit-w-major);
   --digit-h: var(--digit-h-major);
