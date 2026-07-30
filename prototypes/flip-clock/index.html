@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mys-gadgets — Flip Clock Prototypes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="preview.css" />
+  <link rel="stylesheet" href="themes/p1-classic.css" />
+  <link rel="stylesheet" href="themes/p2-soft.css" />
+  <link rel="stylesheet" href="themes/p3-minimal.css" />
+  <link rel="stylesheet" href="themes/p4-morph.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">mys-gadgets</span>
+      <span class="brand-sub">Flip clock prototypes — pick one for v1</span>
+    </div>
+    <p class="hint">Live clocks · HH:MM:SS · local time · click a card or press 1–4</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Prototype styles">
+    <button type="button" class="tab is-active" data-proto="p1" role="tab" aria-selected="true">P1 Classic</button>
+    <button type="button" class="tab" data-proto="p2" role="tab" aria-selected="false">P2 Soft Mechanical</button>
+    <button type="button" class="tab" data-proto="p3" role="tab" aria-selected="false">P3 Crisp Minimal</button>
+    <button type="button" class="tab" data-proto="p4" role="tab" aria-selected="false">P4 Smooth Morph</button>
+  </nav>
+
+  <main>
+    <section id="panel-p1" class="proto-panel is-active" data-proto="p1" role="tabpanel">
+      <div class="proto-meta">
+        <h1>P1 — Classic Split-Flap</h1>
+        <p>Airport / mechanical flap · 4-layer <code>rotateX</code> · hinge shadow · ~0.55s. Closest to piliapp flip reference.</p>
+      </div>
+      <div class="stage stage-p1">
+        <div class="clock" data-theme="p1" data-mode="flap" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-p2" class="proto-panel" data-proto="p2" role="tabpanel" hidden>
+      <div class="proto-meta">
+        <h1>P2 — Soft Mechanical</h1>
+        <p>Same flap engine, richer finish · softer easing · mid-flip blur · thicker bevel · ambient glow.</p>
+      </div>
+      <div class="stage stage-p2">
+        <div class="clock" data-theme="p2" data-mode="flap" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-p3" class="proto-panel" data-proto="p3" role="tabpanel" hidden>
+      <div class="proto-meta">
+        <h1>P3 — Crisp Minimal</h1>
+        <p>Thinner cards · less depth · faster snap (~0.35s) · quieter shadows. Modern desk strip.</p>
+      </div>
+      <div class="stage stage-p3">
+        <div class="clock" data-theme="p3" data-mode="flap" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-p4" class="proto-panel" data-proto="p4" role="tabpanel" hidden>
+      <div class="proto-meta">
+        <h1>P4 — Smooth Morph</h1>
+        <p>Not a true flap · digit crossfade + light tilt. Smoothest feel; less “mechanical clock.”</p>
+      </div>
+      <div class="stage stage-p4">
+        <div class="clock" data-theme="p4" data-mode="morph" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Tell Mys which ID you want: <strong>P1</strong> · <strong>P2</strong> · <strong>P3</strong> · <strong>P4</strong></p>
+    <p class="path">File: <code>prototypes/flip-clock/index.html</code></p>
+  </footer>
+
+  <script src="flip.js"></script>
+</body>
+</html>

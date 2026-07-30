@@ -1,0 +1,28 @@
+/* P4 — Smooth Morph (not true flap) */
+.stage-p4 {
+  background:
+    radial-gradient(600px 260px at 50% 40%, #1c2435 0%, transparent 70%),
+    #10141c;
+}
+
+[data-theme="p4"] {
+  --digit-w: 76px;
+  --digit-h: 110px;
+  --digit-size: 66px;
+  --digit-radius: 16px;
+  --digit-color: #f3f6ff;
+  --card-bg: linear-gradient(160deg, #2b3344, #1a2030 55%, #151a26);
+  --card-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sep-color: #9eb6ff;
+  --sep-size: 8px;
+  --sep-glow: 0 0 10px rgba(120, 150, 255, 0.35);
+  --clock-gap: 14px;
+  --digit-gap: 8px;
+  --morph-ms: 480ms;
+}
+
+[data-theme="p4"] .morph-digit {
+  background: linear-gradient(160deg, #2b3344, #1a2030 55%, #151a26);
+}

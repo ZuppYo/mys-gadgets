@@ -1,0 +1,46 @@
+/* P3 — Crisp Minimal */
+.stage-p3 {
+  background: #0f1115;
+}
+
+[data-theme="p3"] {
+  --digit-w: 64px;
+  --digit-h: 92px;
+  --digit-size: 56px;
+  --digit-radius: 6px;
+  --digit-weight: 600;
+  --digit-color: #eef1f6;
+  --hinge: #1a1d24;
+  --sep-color: #9aa3b5;
+  --sep-size: 6px;
+  --clock-gap: 10px;
+  --digit-gap: 5px;
+  --flip-ms: 340ms;
+  --flip-ease: cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+[data-theme="p3"] .digit {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="p3"] .digit .card,
+[data-theme="p3"] .digit .flap {
+  background: #232833;
+}
+
+[data-theme="p3"] .digit .card.bottom,
+[data-theme="p3"] .digit .flap.bottom {
+  background: #1c2029;
+}
+
+[data-theme="p3"] .digit::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #14171e;
+  z-index: 5;
+  pointer-events: none;
+}
