@@ -1,13 +1,17 @@
 /* Visual chrome matching ZuppYo reference screenshot */
 .stage-ref {
+  --stage-pad-x: clamp(16px, 2.5vw, 36px);
   position: relative;
   min-height: min(78vh, 700px);
-  padding: clamp(28px, 5vh, 56px) clamp(12px, 2.5vw, 36px);
+  padding: clamp(28px, 5vh, 56px) var(--stage-pad-x);
   border: none;
   border-radius: 18px;
-  overflow: hidden;
+  overflow: visible;
   display: grid;
   place-items: center;
+  width: 100%;
+  container-type: inline-size;
+  container-name: clock-stage;
   background-color: #101318;
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.15px),
@@ -27,7 +31,16 @@
 .stage-ref .clock {
   position: relative;
   z-index: 1;
-  width: min(100%, 1200px);
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 8px; /* room for hinge pins */
+  box-sizing: border-box;
+}
+
+.stage-ref .clock-row {
+  width: 100%;
+  flex-wrap: nowrap;
+  justify-content: center;
 }
 
 [data-theme="ref"] {
@@ -43,21 +56,35 @@
     0 0 6px rgba(255, 150, 50, 0.7),
     0 0 16px rgba(255, 120, 30, 0.35);
 
-  --digit-w: clamp(92px, 14vw, 184px);
-  --digit-h: clamp(138px, 21vw, 274px);
-  --digit-size: clamp(82px, 12.8vw, 184px);
-  --digit-radius: clamp(8px, 1vw, 14px);
+  /*
+   Fit 6 cards + gaps inside stage (container query).
+   Fallback uses vw if cqi unsupported.
+  */
+  --digit-w: clamp(48px, 9vw, 148px);
+  --digit-h: calc(var(--digit-w) * 1.5);
+  --digit-size: calc(var(--digit-w) * 0.92);
+  --digit-radius: clamp(6px, 0.8vw, 12px);
   --digit-perspective: 560px;
   --crease: 3px;
-  --clock-gap: clamp(14px, 2.3vw, 34px);
-  --digit-gap: clamp(9px, 1.4vw, 18px);
-  --sep-size: clamp(9px, 1.2vw, 15px);
-  --sep-gap: clamp(20px, 2.8vw, 34px);
-  --meta-gap: clamp(16px, 2.4vh, 26px);
+  --clock-gap: clamp(8px, 1.4vw, 24px);
+  --digit-gap: clamp(5px, 0.9vw, 14px);
+  --sep-size: clamp(6px, 0.9vw, 12px);
+  --sep-gap: calc(var(--digit-h) * 0.18);
+  --meta-gap: clamp(14px, 2.2vh, 24px);
   --digit-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   --card-top: linear-gradient(180deg, #3a4150 0%, #2c323f 100%);
   --card-bottom: linear-gradient(180deg, #262c38 0%, #1a1f29 100%);
   --card-bg: #2c323f;
+}
+
+@supports (width: 1cqi) {
+  [data-theme="ref"] {
+    --digit-w: clamp(48px, 12.2cqi, 148px);
+    --digit-radius: clamp(6px, 0.9cqi, 12px);
+    --clock-gap: clamp(8px, 1.8cqi, 24px);
+    --digit-gap: clamp(5px, 1.1cqi, 14px);
+    --sep-size: clamp(6px, 1cqi, 12px);
+  }
 }
 
 [data-theme="ref"] .digit .card.top,
