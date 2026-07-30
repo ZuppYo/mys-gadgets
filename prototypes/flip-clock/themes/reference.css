@@ -1,7 +1,8 @@
-/* Same framed mesh stage as approved F4 look — only card scale increased */
+/* Framed mesh stage — clock row fills frame edge-to-edge (red border) */
 .stage-ref {
-  --stage-pad-x: clamp(28px, 4vw, 48px);
-  --stage-pad-y: clamp(18px, 3vh, 32px);
+  --stage-pad-x: 0px;
+  --stage-pad-y: clamp(20px, 3.5vh, 36px);
+  --edge-pad: 6px; /* clearance for hinge pins */
   position: relative;
   min-height: min(72vh, 640px);
   padding: var(--stage-pad-y) var(--stage-pad-x);
@@ -35,8 +36,14 @@
   z-index: 1;
   width: 100%;
   max-width: 100%;
-  padding-inline: 0;
+  padding-inline: var(--edge-pad);
   box-sizing: border-box;
+}
+
+.stage-ref .clock-row {
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 [data-theme="ref"] {
@@ -47,11 +54,17 @@
     0 0 6px rgba(255, 150, 50, 0.7),
     0 0 16px rgba(255, 120, 30, 0.35);
 
+  --clock-gap: clamp(10px, 1.6cqi, 24px);
+  --digit-gap: clamp(6px, 1.1cqi, 16px);
+  --sec-gap: clamp(4px, 0.7cqi, 10px);
+
   /*
-    HH/MM = major. Seconds = exactly 50% width AND 50% height of major.
-    Space budget ≈ 4*major + 1*major = 5*major (+ gaps).
+    Fill frame width:
+    4*major + 2*(major/2) + 2*clock-gap + 2*digit-gap + 1*sec-gap = 100%
+    → 5*major + gaps = available
   */
-  --digit-w-major: clamp(100px, 15.5vw, 240px);
+  --row-gaps: calc(2 * var(--clock-gap) + 2 * var(--digit-gap) + var(--sec-gap));
+  --digit-w-major: calc((100cqi - 2 * var(--edge-pad) - var(--row-gaps)) / 5);
   --digit-h-major: calc(var(--digit-w-major) * 1.55);
   --digit-size-major: calc(var(--digit-w-major) * 0.95);
   --digit-w-sec: calc(var(--digit-w-major) * 0.5);
@@ -61,23 +74,22 @@
   --digit-w: var(--digit-w-major);
   --digit-h: var(--digit-h-major);
   --digit-size: var(--digit-size-major);
-  --digit-radius: clamp(8px, 0.95vw, 16px);
-  --digit-perspective: 560px;
+  --digit-radius: clamp(8px, 1.05cqi, 18px);
+  --digit-perspective: 640px;
   --crease: 3px;
-  --clock-gap: clamp(12px, 1.8vw, 32px);
-  --digit-gap: clamp(8px, 1.1vw, 18px);
   --meta-gap: clamp(14px, 2.2vh, 24px);
-  --pin-w: clamp(5px, 0.5vw, 9px);
-  --pin-h: clamp(10px, 1vw, 16px);
+  --pin-w: clamp(5px, 0.55cqi, 10px);
+  --pin-h: clamp(10px, 1.1cqi, 18px);
   --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
-@supports (width: 1cqi) {
+/* Fallback when container queries unavailable */
+@supports not (width: 1cqi) {
   [data-theme="ref"] {
-    --digit-w-major: clamp(104px, 17.2cqi, 240px);
-    --digit-radius: clamp(8px, 1.1cqi, 16px);
-    --clock-gap: clamp(12px, 2.4cqi, 32px);
-    --digit-gap: clamp(8px, 1.4cqi, 18px);
+    --digit-w-major: clamp(100px, 15vw, 240px);
+    --clock-gap: clamp(10px, 1.5vw, 24px);
+    --digit-gap: clamp(6px, 1vw, 16px);
+    --sec-gap: clamp(4px, 0.7vw, 10px);
   }
 }
 
@@ -85,29 +97,25 @@
   --digit-w: var(--digit-w-major);
   --digit-h: var(--digit-h-major);
   --digit-size: var(--digit-size-major);
+  gap: var(--digit-gap);
 }
 
 [data-theme="ref"] .group-seconds {
   --digit-w: var(--digit-w-sec);
   --digit-h: var(--digit-h-sec);
   --digit-size: var(--digit-size-sec);
-  --digit-gap: clamp(4px, 0.7vw, 10px);
-  --digit-radius: clamp(5px, 0.55vw, 9px);
-  --pin-w: clamp(3px, 0.3vw, 5px);
-  --pin-h: clamp(6px, 0.55vw, 10px);
+  --digit-gap: var(--sec-gap);
+  --digit-radius: clamp(5px, 0.7cqi, 10px);
+  --pin-w: clamp(3px, 0.35cqi, 6px);
+  --pin-h: clamp(6px, 0.65cqi, 11px);
   --crease: 2px;
   --digit-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  gap: var(--sec-gap);
   align-self: flex-start;
+  margin-top: 0;
+  padding-top: 0;
 }
 
-@supports (width: 1cqi) {
-  [data-theme="ref"] .group-seconds {
-    --digit-gap: clamp(4px, 0.9cqi, 10px);
-    --digit-radius: clamp(5px, 0.7cqi, 9px);
-  }
-}
-
-/* Force half-size on seconds digits (width + height + type) */
 [data-theme="ref"] .group-seconds .digit {
   width: var(--digit-w-sec);
   height: var(--digit-h-sec);
