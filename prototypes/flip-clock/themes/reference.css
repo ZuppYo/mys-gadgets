@@ -1,30 +1,31 @@
-/* Visual chrome matching ZuppYo reference screenshot */
+/* Reference chrome — larger, more physical cards */
 .stage-ref {
-  --stage-pad-x: clamp(16px, 2.5vw, 36px);
+  --stage-pad-x: clamp(8px, 1.5vw, 20px);
   position: relative;
-  min-height: min(78vh, 700px);
-  padding: clamp(28px, 5vh, 56px) var(--stage-pad-x);
+  min-height: min(82vh, 760px);
+  padding: clamp(20px, 3.5vh, 40px) var(--stage-pad-x);
   border: none;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: visible;
   display: grid;
   place-items: center;
   width: 100%;
   container-type: inline-size;
   container-name: clock-stage;
-  background-color: #101318;
+  background-color: #0e1117;
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.15px),
-    radial-gradient(900px 420px at 50% 40%, rgba(40, 48, 64, 0.45), transparent 70%),
-    linear-gradient(180deg, #161a22, #0c0e13);
-  background-size: 7px 7px, auto, auto;
+    radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1.15px),
+    radial-gradient(1000px 480px at 50% 42%, rgba(45, 54, 72, 0.4), transparent 70%),
+    linear-gradient(180deg, #141820, #0a0c10);
+  background-size: 6px 6px, auto, auto;
 }
 
 .stage-ref::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(70% 55% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.48) 100%);
+  border-radius: inherit;
+  background: radial-gradient(70% 55% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
   pointer-events: none;
 }
 
@@ -33,72 +34,86 @@
   z-index: 1;
   width: 100%;
   max-width: 100%;
-  padding-inline: 8px; /* room for hinge pins */
-  box-sizing: border-box;
+  padding-inline: 10px;
 }
 
 .stage-ref .clock-row {
   width: 100%;
-  flex-wrap: nowrap;
-  justify-content: center;
 }
 
 [data-theme="ref"] {
-  /* Digits: reference white */
-  --digit-color: #f5f7fb;
-  --digit-glow: none;
+  --digit-color: #f7f9fc;
   --sep-color: #f0f3f8;
-  --sep-glow: none;
-
-  /* Meta only: amber-orange bloom */
   --meta-color: #ff9a3c;
   --meta-glow:
     0 0 6px rgba(255, 150, 50, 0.7),
     0 0 16px rgba(255, 120, 30, 0.35);
 
-  /*
-   Fit 6 cards + gaps inside stage (container query).
-   Fallback uses vw if cqi unsupported.
-  */
-  --digit-w: clamp(48px, 9vw, 148px);
-  --digit-h: calc(var(--digit-w) * 1.5);
-  --digit-size: calc(var(--digit-w) * 0.92);
-  --digit-radius: clamp(6px, 0.8vw, 12px);
-  --digit-perspective: 560px;
+  /* Larger cards — still fit 6 in stage */
+  --digit-w: clamp(64px, 11.2vw, 176px);
+  --digit-h: calc(var(--digit-w) * 1.52);
+  --digit-size: calc(var(--digit-w) * 0.94);
+  --digit-radius: clamp(8px, 0.85vw, 16px);
+  --digit-perspective: 720px;
   --crease: 3px;
-  --clock-gap: clamp(8px, 1.4vw, 24px);
-  --digit-gap: clamp(5px, 0.9vw, 14px);
-  --sep-size: clamp(6px, 0.9vw, 12px);
-  --sep-gap: calc(var(--digit-h) * 0.18);
-  --meta-gap: clamp(14px, 2.2vh, 24px);
-  --digit-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  --card-top: linear-gradient(180deg, #3a4150 0%, #2c323f 100%);
-  --card-bottom: linear-gradient(180deg, #262c38 0%, #1a1f29 100%);
-  --card-bg: #2c323f;
+  --clock-gap: clamp(10px, 1.6vw, 28px);
+  --digit-gap: clamp(6px, 1vw, 16px);
+  --sep-size: clamp(7px, 1vw, 14px);
+  --sep-gap: calc(var(--digit-h) * 0.17);
+  --meta-gap: clamp(16px, 2.4vh, 28px);
+  --pin-w: clamp(6px, 0.55vw, 10px);
+  --pin-h: clamp(12px, 1.1vw, 18px);
+  --card-thickness: clamp(12px, 1.5vw, 22px);
+  --digit-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    0 28px 56px rgba(0, 0, 0, 0.35);
 }
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    --digit-w: clamp(48px, 12.2cqi, 148px);
-    --digit-radius: clamp(6px, 0.9cqi, 12px);
-    --clock-gap: clamp(8px, 1.8cqi, 24px);
-    --digit-gap: clamp(5px, 1.1cqi, 14px);
-    --sep-size: clamp(6px, 1cqi, 12px);
+    --digit-w: clamp(68px, 14.5cqi, 176px);
+    --digit-radius: clamp(8px, 1.05cqi, 16px);
+    --clock-gap: clamp(10px, 2.1cqi, 28px);
+    --digit-gap: clamp(6px, 1.3cqi, 16px);
+    --sep-size: clamp(7px, 1.15cqi, 14px);
+    --pin-w: clamp(6px, 0.7cqi, 10px);
+    --pin-h: clamp(12px, 1.35cqi, 18px);
+    --card-thickness: clamp(12px, 1.8cqi, 22px);
   }
 }
 
+/* Physical card faces */
 [data-theme="ref"] .digit .card.top,
-[data-theme="ref"] .digit .flap.top,
-[data-theme="ref"] .digit .flap180-face.front {
-  background: #303744;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 42%), linear-gradient(180deg, #3c4454, #2c323f);
+[data-theme="ref"] .digit .flap.top {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 38%),
+    linear-gradient(180deg, #454e60 0%, #343c4c 55%, #2a313f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.18);
 }
 
 [data-theme="ref"] .digit .card.bottom,
-[data-theme="ref"] .digit .flap.bottom,
-[data-theme="ref"] .digit .flap180-face.back {
-  background: #222833;
-  background-image: linear-gradient(180deg, #262c38, #1a1f29);
+[data-theme="ref"] .digit .flap.bottom {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
+    linear-gradient(180deg, #262d3a 0%, #1c222e 55%, #141920 100%);
+  box-shadow:
+    inset 0 10px 16px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="ref"] .digit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 7;
 }
 
 [data-theme="ref"] .meta-dot {

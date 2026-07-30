@@ -1,7 +1,6 @@
 :root {
   color-scheme: dark;
-  --bg: #0c0e12;
-  --panel: #141820;
+  --bg: #0a0c10;
   --text: #e8ecf4;
   --muted: #8b93a7;
   --accent: #6ec8ff;
@@ -19,7 +18,7 @@ body {
   margin: 0;
   min-height: 100%;
   background:
-    radial-gradient(1200px 600px at 50% -10%, #1a2233 0%, transparent 55%),
+    radial-gradient(1200px 600px at 50% -10%, #151b28 0%, transparent 55%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -29,13 +28,13 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 28px 24px 40px;
+  padding: 16px 12px 28px;
 }
 
 .site-header {
-  max-width: 1100px;
+  max-width: 1600px;
   width: 100%;
-  margin: 0 auto 18px;
+  margin: 0 auto 12px;
 }
 
 .brand-mark {
@@ -43,27 +42,27 @@ body {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: lowercase;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--accent);
 }
 
 .brand-sub {
   display: block;
   margin-top: 4px;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 500;
 }
 
 .hint {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .tabs {
-  max-width: 1100px;
+  max-width: 1600px;
   width: 100%;
-  margin: 0 auto 22px;
+  margin: 0 auto 14px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -74,11 +73,10 @@ body {
   border: 1px solid var(--line);
   background: #12161e;
   color: var(--text);
-  font: 500 0.9rem/1 var(--font-ui);
-  padding: 10px 14px;
+  font: 500 0.88rem/1 var(--font-ui);
+  padding: 9px 13px;
   border-radius: 999px;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
 .tab:hover {
@@ -93,30 +91,31 @@ body {
 
 main {
   flex: 1;
-  max-width: min(1400px, 100%);
+  max-width: 1600px;
   width: 100%;
   margin: 0 auto;
 }
 
 .proto-meta h1 {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
 .proto-meta p {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   color: var(--muted);
-  max-width: 70ch;
+  max-width: 75ch;
   line-height: 1.45;
+  font-size: 0.92rem;
 }
 
 .site-footer {
-  max-width: 1100px;
+  max-width: 1600px;
   width: 100%;
-  margin: 28px auto 0;
+  margin: 18px auto 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .site-footer p {
@@ -144,6 +143,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: var(--clock-gap, 14px);
+  flex-wrap: nowrap;
 }
 
 .group {
@@ -165,7 +165,6 @@ main {
   height: var(--sep-size, 8px);
   border-radius: 2px;
   background: var(--sep-color, #f0f3f8);
-  box-shadow: var(--sep-glow, none);
 }
 
 .clock-meta {
@@ -177,7 +176,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
   user-select: none;
   color: var(--meta-color, #c8ceda);
   text-shadow: var(--meta-glow, none);
@@ -196,10 +195,10 @@ main {
   box-shadow: var(--meta-glow, none);
 }
 
-/* Shared digit shell — Tock-style half height + crease gap */
+/* Digit shell */
 .digit {
   --cell-h: var(--digit-h, 120px);
-  --half-h: calc((var(--cell-h) - var(--crease, 2px)) / 2);
+  --half-h: calc((var(--cell-h) - var(--crease, 3px)) / 2);
   position: relative;
   width: var(--digit-w, 80px);
   height: var(--cell-h);
@@ -208,37 +207,33 @@ main {
   font-size: var(--digit-size, 70px);
   line-height: 1;
   color: var(--digit-color, #f5f7fb);
-  border-radius: var(--digit-radius, 10px);
+  border-radius: var(--digit-radius, 12px);
   user-select: none;
-  perspective: var(--digit-perspective, 480px);
-  box-shadow: var(--digit-shadow, 0 12px 28px rgba(0, 0, 0, 0.45));
+  perspective: var(--digit-perspective, 640px);
+  box-shadow: var(--digit-shadow);
+  transform-style: preserve-3d;
 }
 
 .digit .card,
-.digit .flap,
-.digit .flap180-face {
+.digit .flap {
   position: absolute;
   left: 0;
   width: 100%;
   height: var(--half-h);
   overflow: hidden;
-  background: var(--card-bg, #2a2f3a);
+  transform-style: preserve-3d;
 }
 
 .digit .card.top,
-.digit .flap.top,
-.digit .flap180-face.front {
+.digit .flap.top {
   top: 0;
-  border-radius: var(--digit-radius, 10px) var(--digit-radius, 10px) 2px 2px;
-  background: var(--card-top, var(--card-bg, #2a2f3a));
+  border-radius: var(--digit-radius) var(--digit-radius) 1px 1px;
 }
 
 .digit .card.bottom,
-.digit .flap.bottom,
-.digit .flap180-face.back-visual {
+.digit .flap.bottom {
   bottom: 0;
-  border-radius: 2px 2px var(--digit-radius, 10px) var(--digit-radius, 10px);
-  background: var(--card-bottom, #222733);
+  border-radius: 1px 1px var(--digit-radius) var(--digit-radius);
 }
 
 .digit .face {
@@ -249,12 +244,10 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  text-shadow: var(--digit-glow, none);
 }
 
 .digit .card.top .face,
-.digit .flap.top .face,
-.digit .flap180-face.front .face {
+.digit .flap.top .face {
   top: 0;
 }
 
@@ -267,7 +260,6 @@ main {
   z-index: 3;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
 }
 
 .digit .flap.top {
@@ -285,9 +277,12 @@ main {
   left: 0;
   right: 0;
   top: 50%;
-  height: var(--crease, 2px);
-  margin-top: calc(var(--crease, 2px) / -2);
-  background: #000;
+  height: var(--crease, 3px);
+  margin-top: calc(var(--crease, 3px) / -2);
+  background: #050608;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(0, 0, 0, 0.8);
   z-index: 8;
   pointer-events: none;
 }
@@ -295,64 +290,64 @@ main {
 .digit .hinge-pin {
   position: absolute;
   top: 50%;
-  width: clamp(4px, 0.5vw, 7px);
-  height: clamp(9px, 1vw, 14px);
-  margin-top: calc(clamp(9px, 1vw, 14px) / -2);
-  border-radius: 2px;
-  background: linear-gradient(180deg, #8b93a3, #3a4150 50%, #1a1e26);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  width: var(--pin-w, 7px);
+  height: var(--pin-h, 14px);
+  margin-top: calc(var(--pin-h, 14px) / -2);
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 40%, transparent 60%, rgba(0, 0, 0, 0.25)),
+    linear-gradient(180deg, #a8b0c0, #5a6272 42%, #2a303a 58%, #12161c);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
   z-index: 9;
 }
 
 .digit .hinge-pin.left {
-  left: -2px;
+  left: -3px;
 }
 
 .digit .hinge-pin.right {
-  right: -2px;
+  right: -3px;
 }
 
 .digit .cast {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   pointer-events: none;
   z-index: 1;
 }
 
-.digit .card.bottom .cast {
-  display: block;
-}
-
-/* Single 180° flap shell */
-.digit .flap180 {
+.digit .edge {
+  display: none;
   position: absolute;
-  top: 0;
   left: 0;
-  width: 100%;
-  height: var(--half-h);
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  z-index: 4;
+  right: 0;
+  height: var(--card-thickness, 16px);
+  pointer-events: none;
+  background: linear-gradient(180deg, #6d7688 0%, #3a4252 30%, #161b24 70%, #07090d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.55);
 }
 
-.digit .flap180-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
-}
-
-.digit .flap180-face.back {
-  top: 0;
-  transform: rotateX(180deg);
-  border-radius: 2px 2px var(--digit-radius, 10px) var(--digit-radius, 10px);
-  background: var(--card-bottom, #222733);
-}
-
-.digit .flap180-face.back .face {
-  /* after 180 on flap, this paints the new bottom half */
-  top: auto;
+.digit .flap.top .edge {
   bottom: 0;
-  transform: rotateX(180deg);
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+}
+
+.digit .flap.bottom .edge {
+  top: 0;
+  transform-origin: center bottom;
+  transform: rotateX(90deg);
+  background: linear-gradient(0deg, #6d7688 0%, #3a4252 30%, #161b24 70%, #07090d 100%);
+}
+
+/* F3 leftover hidden */
+.digit .flap180 {
+  display: none;
 }

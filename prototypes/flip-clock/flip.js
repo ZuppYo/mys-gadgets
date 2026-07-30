@@ -4,21 +4,21 @@
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   const FLIP_COPY = {
-    f1: {
-      title: "F1 — Classic sync",
-      body: "Dual half-flaps move together (FlipClock-style baseline). Simple; less “mechanical weight.”",
+    s1: {
+      title: "S1 — Soft Hang",
+      body: "F4 baseline: top falls to edge-on, hangs, then bottom settles with light overshoot.",
     },
-    f2: {
-      title: "F2 — Tock Gravity",
-      body: "Solari dual-flap with real Tock timings: top falls 300ms ease-in, bottom lands after 130ms with tiny bounce. Usually the most believable.",
+    s2: {
+      title: "S2 — Heavy Edge",
+      body: "Same Soft Hang timing + visible 3D card thickness mid-flip (closer to freeze-frame photos).",
     },
-    f3: {
-      title: "F3 — Single 180°",
-      body: "One hinged card rotates a full −180° (front = old top, back = new bottom). Continuous cardboard fold.",
+    s3: {
+      title: "S3 — Slam Bounce",
+      body: "Soft Hang entry, then harder landing: double bounce + impact shadow on the cell.",
     },
-    f4: {
-      title: "F4 — Soft Hang",
-      body: "Staggered dual-flap with longer edge-on hang so the mid-flip fold reads clearly (closer to freeze-frame photos).",
+    s4: {
+      title: "S4 — Long Drift",
+      body: "Longer edge-on dwell before the bottom flap rises — easiest to “read” the fold.",
     },
   };
 
@@ -40,7 +40,7 @@
     };
   }
 
-  function makeDualDigit(initial) {
+  function makeDigit(initial) {
     const root = document.createElement("div");
     root.className = "digit";
     root.dataset.value = initial;
@@ -50,42 +50,19 @@
         <div class="cast" aria-hidden="true"></div>
         <span class="face" data-role="static-bottom">${initial}</span>
       </div>
-      <div class="flap top"><span class="face" data-role="flap-top">${initial}</span></div>
-      <div class="flap bottom"><span class="face" data-role="flap-bottom">${initial}</span></div>
-      <span class="crease" aria-hidden="true"></span>
-      <span class="hinge-pin left" aria-hidden="true"></span>
-      <span class="hinge-pin right" aria-hidden="true"></span>
-    `;
-    return root;
-  }
-
-  function makeSingle180Digit(initial) {
-    const root = document.createElement("div");
-    root.className = "digit";
-    root.dataset.value = initial;
-    root.innerHTML = `
-      <div class="card top"><span class="face" data-role="static-top">${initial}</span></div>
-      <div class="card bottom">
-        <div class="cast" aria-hidden="true"></div>
-        <span class="face" data-role="static-bottom">${initial}</span>
+      <div class="flap top">
+        <span class="face" data-role="flap-top">${initial}</span>
+        <div class="edge" aria-hidden="true"></div>
       </div>
-      <div class="flap180">
-        <div class="flap180-face front">
-          <span class="face" data-role="flap-front">${initial}</span>
-        </div>
-        <div class="flap180-face back">
-          <span class="face" data-role="flap-back">${initial}</span>
-        </div>
+      <div class="flap bottom">
+        <span class="face" data-role="flap-bottom">${initial}</span>
+        <div class="edge" aria-hidden="true"></div>
       </div>
       <span class="crease" aria-hidden="true"></span>
       <span class="hinge-pin left" aria-hidden="true"></span>
       <span class="hinge-pin right" aria-hidden="true"></span>
     `;
     return root;
-  }
-
-  function makeDigit(initial, flip) {
-    return flip === "f3" ? makeSingle180Digit(initial) : makeDualDigit(initial);
   }
 
   function makeSep() {
@@ -96,10 +73,10 @@
     return sep;
   }
 
-  function makeGroup(chars, flip) {
+  function makeGroup(chars) {
     const group = document.createElement("div");
     group.className = "group";
-    for (const ch of chars) group.appendChild(makeDigit(ch, flip));
+    for (const ch of chars) group.appendChild(makeDigit(ch));
     return group;
   }
 
@@ -115,7 +92,6 @@
   }
 
   function buildClock(el) {
-    const flip = el.dataset.flip || "f1";
     const hour12 = el.dataset.hour12 === "true";
     const showMeta = el.dataset.meta === "true";
     const t = nowParts(hour12);
@@ -123,17 +99,17 @@
     const row = document.createElement("div");
     row.className = "clock-row";
     row.append(
-      makeGroup(t.h, flip),
+      makeGroup(t.h),
       makeSep(),
-      makeGroup(t.m, flip),
+      makeGroup(t.m),
       makeSep(),
-      makeGroup(t.s, flip)
+      makeGroup(t.s)
     );
 
     el.replaceChildren(row);
     if (showMeta) el.appendChild(makeMeta());
 
-    el._flip = flip;
+    el._flip = el.dataset.flip || "s1";
     el._hour12 = hour12;
     el._digits = [...el.querySelectorAll(".digit")];
     el._ampm = el.querySelector('[data-role="ampm"]');
@@ -141,10 +117,9 @@
   }
 
   function flipMs(digit, clock) {
-    const fromDigit = parseFloat(getComputedStyle(digit).getPropertyValue("--flip-ms"));
-    if (Number.isFinite(fromDigit)) return fromDigit;
-    const map = { f1: 520, f2: 430, f3: 640, f4: 780 };
-    return map[clock._flip] || 520;
+    const n = parseFloat(getComputedStyle(digit).getPropertyValue("--flip-ms"));
+    if (Number.isFinite(n)) return n;
+    return { s1: 780, s2: 820, s3: 860, s4: 980 }[clock._flip] || 780;
   }
 
   function flipDual(digit, next, clock) {
@@ -178,44 +153,9 @@
     }, flipMs(digit, clock) + 20);
   }
 
-  function flip180(digit, next, clock) {
-    const prev = digit.dataset.value;
-    if (prev === next) return;
-    if (digit.classList.contains("is-flipping")) {
-      digit.dataset.queued = next;
-      return;
-    }
-
-    digit.querySelector('[data-role="flap-front"]').textContent = prev;
-    digit.querySelector('[data-role="static-top"]').textContent = next;
-    digit.querySelector('[data-role="flap-back"]').textContent = next;
-    digit.querySelector('[data-role="static-bottom"]').textContent = prev;
-
-    digit.classList.remove("is-flipping");
-    void digit.offsetWidth;
-    digit.classList.add("is-flipping");
-
-    window.setTimeout(() => {
-      digit.querySelector('[data-role="static-bottom"]').textContent = next;
-      digit.querySelector('[data-role="flap-front"]').textContent = next;
-      digit.querySelector('[data-role="flap-back"]').textContent = next;
-      digit.dataset.value = next;
-      digit.classList.remove("is-flipping");
-      const queued = digit.dataset.queued;
-      if (queued && queued !== next) {
-        delete digit.dataset.queued;
-        flip180(digit, queued, clock);
-      } else delete digit.dataset.queued;
-    }, flipMs(digit, clock) + 20);
-  }
-
   function setClock(el, parts) {
     const text = `${parts.h}${parts.m}${parts.s}`;
-    el._digits.forEach((digit, i) => {
-      const next = text[i];
-      if (el._flip === "f3") flip180(digit, next, el);
-      else flipDual(digit, next, el);
-    });
+    el._digits.forEach((digit, i) => flipDual(digit, text[i], el));
     if (el._ampm) el._ampm.textContent = parts.ampm;
     if (el._date) el._date.textContent = parts.date;
   }
@@ -229,7 +169,7 @@
   function selectFlip(id) {
     const clock = document.querySelector(".clock");
     const desc = document.getElementById("flip-desc");
-    const copy = FLIP_COPY[id] || FLIP_COPY.f1;
+    const copy = FLIP_COPY[id] || FLIP_COPY.s1;
 
     document.querySelectorAll(".tab").forEach((tab) => {
       const on = tab.dataset.flip === id;
@@ -237,9 +177,7 @@
       tab.setAttribute("aria-selected", on ? "true" : "false");
     });
 
-    if (desc) {
-      desc.innerHTML = `<h1>${copy.title}</h1><p>${copy.body}</p>`;
-    }
+    if (desc) desc.innerHTML = `<h1>${copy.title}</h1><p>${copy.body}</p>`;
 
     clock.dataset.flip = id;
     buildClock(clock);
@@ -255,12 +193,12 @@
   });
 
   window.addEventListener("keydown", (e) => {
-    if (e.key >= "1" && e.key <= "4") selectFlip(`f${e.key}`);
+    if (e.key >= "1" && e.key <= "4") selectFlip(`s${e.key}`);
   });
 
   const fromHash = (location.hash || "").replace("#", "").toLowerCase();
-  if (/^f[1-4]$/.test(fromHash)) selectFlip(fromHash);
-  else selectFlip("f2");
+  if (/^s[1-4]$/.test(fromHash)) selectFlip(fromHash);
+  else selectFlip("s1");
 
   tick();
   const delay = 1000 - (Date.now() % 1000);

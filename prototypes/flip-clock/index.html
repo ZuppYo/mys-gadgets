@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>mys-gadgets — Flip animation picker</title>
+  <title>mys-gadgets — Soft Hang variants (S1–S4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -15,29 +15,29 @@
   <header class="site-header">
     <div class="brand">
       <span class="brand-mark">mys-gadgets</span>
-      <span class="brand-sub">Reference look · pick a <strong>flip</strong> (F1–F4)</span>
+      <span class="brand-sub">Locked base: <strong>F4 Soft Hang</strong> · pick variant S1–S4</span>
     </div>
-    <p class="hint">Digits stay white · only AM/PM + date are amber · press 1–4</p>
+    <p class="hint">Larger realistic cards · white digits · amber meta · press 1–4</p>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Flip animation variants">
-    <button type="button" class="tab is-active" data-flip="f1" role="tab" aria-selected="true">F1 Classic</button>
-    <button type="button" class="tab" data-flip="f2" role="tab" aria-selected="false">F2 Tock Gravity</button>
-    <button type="button" class="tab" data-flip="f3" role="tab" aria-selected="false">F3 Single 180°</button>
-    <button type="button" class="tab" data-flip="f4" role="tab" aria-selected="false">F4 Soft Hang</button>
+  <nav class="tabs" role="tablist" aria-label="Soft Hang variants">
+    <button type="button" class="tab is-active" data-flip="s1" role="tab" aria-selected="true">S1 Soft Hang</button>
+    <button type="button" class="tab" data-flip="s2" role="tab" aria-selected="false">S2 Heavy Edge</button>
+    <button type="button" class="tab" data-flip="s3" role="tab" aria-selected="false">S3 Slam Bounce</button>
+    <button type="button" class="tab" data-flip="s4" role="tab" aria-selected="false">S4 Long Drift</button>
   </nav>
 
   <main>
     <section class="proto-panel is-active">
       <div class="proto-meta" id="flip-desc">
-        <h1>F1 — Classic sync</h1>
-        <p>Dual half-flaps move together (simple FlipClock baseline). Good control case.</p>
+        <h1>S1 — Soft Hang</h1>
+        <p>F4 baseline: staggered dual-flap with edge-on hang. Control case.</p>
       </div>
       <div class="stage stage-ref">
         <div
           class="clock"
           data-theme="ref"
-          data-flip="f1"
+          data-flip="s1"
           data-hour12="true"
           data-meta="true"
           aria-live="polite"
@@ -47,7 +47,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Tell Mys: <strong>F1</strong> · <strong>F2</strong> · <strong>F3</strong> · <strong>F4</strong></p>
+    <p>Tell Mys: <strong>S1</strong> · <strong>S2</strong> · <strong>S3</strong> · <strong>S4</strong></p>
     <p class="path">File: <code>prototypes/flip-clock/index.html</code></p>
   </footer>
 
