@@ -1,0 +1,37 @@
+/* F4 Soft Hang — unchanged motion */
+[data-flip="f4"] .digit {
+  --flip-ms: 780;
+}
+
+[data-flip="f4"] .digit.is-flipping .flap.top {
+  animation: soft-top 780ms linear forwards;
+}
+
+[data-flip="f4"] .digit.is-flipping .flap.bottom {
+  animation: soft-bottom 780ms linear forwards;
+}
+
+[data-flip="f4"] .digit.is-flipping .card.bottom .cast {
+  animation: cast-soft 780ms ease-in-out forwards;
+}
+
+@keyframes soft-top {
+  0% { transform: rotateX(0deg); z-index: 6; }
+  10% { transform: rotateX(-6deg); }
+  45% { transform: rotateX(-90deg); z-index: 6; }
+  100% { transform: rotateX(-90deg); z-index: 1; }
+}
+
+@keyframes soft-bottom {
+  0%, 45% { transform: rotateX(90deg); z-index: 2; }
+  78% { transform: rotateX(-10deg); z-index: 5; }
+  90% { transform: rotateX(4deg); }
+  100% { transform: rotateX(0deg); z-index: 3; }
+}
+
+@keyframes cast-soft {
+  0% { opacity: 0; }
+  40% { opacity: 0.85; }
+  70% { opacity: 0.35; }
+  100% { opacity: 0; }
+}

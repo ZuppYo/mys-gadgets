@@ -1,0 +1,27 @@
+/* Production gadget shell — no preview chrome */
+html,
+body.gadget {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body.gadget {
+  display: block;
+  padding: 0;
+  min-height: 100%;
+}
+
+body.gadget .stage-ref {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 14px;
+  place-items: center;
+}
+
+body.gadget .stage-ref .clock {
+  width: 100%;
+}

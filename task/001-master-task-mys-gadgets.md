@@ -11,32 +11,34 @@ owner: mys
 
 ## Task Requirement
 
-Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (overlay on user-reserved top strip, multi-monitor, drag, autostart + last position). Style chosen from HTML prototypes before MVP.
+Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (overlay on user-reserved top strip, multi-monitor, drag, autostart + last position). UI locked to approved **F4 Soft Hang** prototype.
 
 ## Progress
 
-- [x] Intake + stack research (Tauri v2 over Wails for always-on; CSS 3D for flip)
+- [x] Intake + stack research (Tauri v2)
 - [x] Scaffold repo + git-flow (`develop`)
-- [x] HTML prototypes P1–P4 (`prototypes/flip-clock/`)
-- [x] ZuppYo direction **P2** + revise: full-frame, thick flap, AM/PM + date
-- [ ] ZuppYo confirms revised P2 (or another pass)
-- [ ] Spec finalize + Design+DoD (`go`)
-- [ ] MVP host + flip-clock module (`go`)
+- [x] HTML prototypes · lock **F4 Soft Hang** (+ layout/meta rules)
+- [x] Spec finalize + Design+DoD
+- [x] MVP scaffold: Tauri v2 + `gadgets/flip-clock` (dev window runs)
+- [ ] Persist position/size + autostart + monitor picker
 - [ ] POC on 3-monitor PC-home
 - [ ] Improve / release (ZuppYo tags)
 
 ## Phase map
 
-| Phase | Sub-task | Status |
-| --- | --- | --- |
-| Spec | in master + `docs/SPEC.md` | draft — style pending |
-| Research | stack + animation | done 2026-07-30 |
-| Prototype | P1–P4 HTML | **waiting pick** |
-| MVP | TBD after pick | pending |
-| POC | TBD | pending |
-| Improve | TBD | pending |
-| Release | ZuppYo tag | pending |
+| Phase | Status |
+| --- | --- |
+| Spec | **locked** `docs/SPEC.md` |
+| Research | done |
+| Prototype | **approved** F4 Soft Hang |
+| Design+DoD | **locked** `docs/DESIGN-DoD.md` |
+| MVP | in progress |
+| POC | pending |
+| Release | pending |
 
 ## Next
 
-ZuppYo opens `prototypes/flip-clock/index.html` → reply **P1 / P2 / P3 / P4** → Mys locks style + Design+DoD.
+1. ~~Promote UI → `gadgets/flip-clock/`~~ done
+2. ~~Rust + Tauri scaffold + `tauri:dev`~~ done (first run OK)
+3. Finish DoD host features: persist · autostart · monitor tray
+4. POC on 3 monitors
