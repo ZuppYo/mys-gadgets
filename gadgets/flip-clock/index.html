@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mys-gadgets — Flip Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="preview.css" />
+  <link rel="stylesheet" href="themes/reference.css" />
+  <link rel="stylesheet" href="themes/colors.css" />
+  <link rel="stylesheet" href="themes/flips.css" />
+  <link rel="stylesheet" href="gadget.css" />
+</head>
+<body class="gadget">
+  <div class="stage stage-ref" data-tauri-drag-region data-color="t3">
+    <div
+      class="clock"
+      data-theme="ref"
+      data-color="t3"
+      data-flip="f4"
+      data-hour12="true"
+      data-meta="true"
+      aria-live="polite"
+    ></div>
+  </div>
+  <script src="flip.js"></script>
+</body>
+</html>

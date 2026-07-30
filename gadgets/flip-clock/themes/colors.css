@@ -1,0 +1,207 @@
+/* Color themes T1–T4 + Hierarchy meta — selectable via data-color */
+
+:root {
+  --accent-orange: #e67e22;
+  --accent-orange-bright: #f39c12;
+  --accent-orange-soft: #ff9a3c;
+}
+
+/* ── Hierarchy meta (locked layout) ── */
+.clock-meta.meta-b {
+  gap: 6px;
+  overflow: visible;
+}
+
+.clock-meta.meta-b .ampm {
+  font-family: "Barlow Condensed", "Arial Black", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.15rem, 3.2cqi, 2.1rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--meta-color, #ff9a3c);
+  text-shadow: var(--meta-glow, none);
+}
+
+.clock-meta.meta-b .date {
+  font-size: clamp(0.62rem, 1.35cqi, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--meta-date-color, rgba(255, 180, 100, 0.9));
+  text-shadow: var(--meta-date-glow, 0 0 6px rgba(255, 140, 40, 0.25));
+  overflow: visible;
+  text-overflow: unset;
+  max-width: none;
+}
+
+.clock-meta.meta-b {
+  cursor: pointer;
+}
+
+/* ── Shared warm stage when a color theme is active ── */
+.stage-ref[data-color] {
+  background-color: #0e0c0a;
+  background-image:
+    radial-gradient(circle, rgba(255, 200, 120, 0.035) 1px, transparent 1.15px),
+    linear-gradient(180deg, #16120e, #0a0908);
+  background-size: 7px 7px, auto;
+}
+
+.stage-ref[data-color]::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(230, 126, 34, 0.28), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(243, 156, 18, 0.16), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(200, 100, 30, 0.18), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(120, 60, 20, 0.12), transparent 70%);
+}
+
+/* ═══════════════════════════════════════════
+   T1 — Reference invert (orange tiles / dark digits)
+   ═══════════════════════════════════════════ */
+[data-color="t1"] {
+  --digit-color: #1a1a1b;
+  --meta-color: #f39c12;
+  --meta-glow:
+    0 0 8px rgba(243, 156, 18, 0.7),
+    0 0 18px rgba(230, 126, 34, 0.4);
+  --meta-date-color: rgba(243, 156, 18, 0.85);
+  --digit-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+[data-color="t1"] .digit .card.top,
+[data-color="t1"] .digit .flap.top {
+  background: #e67e22;
+  background-image:
+    linear-gradient(180deg, rgba(255, 220, 160, 0.35), transparent 45%),
+    linear-gradient(180deg, #f0a040, #d35400);
+}
+
+[data-color="t1"] .digit .card.bottom,
+[data-color="t1"] .digit .flap.bottom {
+  background: #c45f12;
+  background-image: linear-gradient(180deg, #d6751a, #a8480e);
+}
+
+[data-color="t1"] .digit .crease {
+  background: #1a1208;
+  box-shadow: none;
+}
+
+.stage-ref[data-color="t1"]::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(230, 126, 34, 0.38), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(243, 156, 18, 0.22), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(200, 90, 20, 0.2), transparent 55%);
+}
+
+/* ═══════════════════════════════════════════
+   T2 — Ember digits (dark tiles / bright orange digits)
+   ═══════════════════════════════════════════ */
+[data-color="t2"] {
+  --digit-color: #f39c12;
+  --meta-color: #f39c12;
+  --meta-glow:
+    0 0 8px rgba(243, 156, 18, 0.75),
+    0 0 20px rgba(230, 126, 34, 0.45);
+  --meta-date-color: rgba(243, 156, 18, 0.88);
+  --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+[data-color="t2"] .digit .card.top,
+[data-color="t2"] .digit .flap.top {
+  background: #2a2a2c;
+  background-image:
+    linear-gradient(180deg, rgba(255, 180, 80, 0.06), transparent 42%),
+    linear-gradient(180deg, #323234, #222224);
+}
+
+[data-color="t2"] .digit .card.bottom,
+[data-color="t2"] .digit .flap.bottom {
+  background: #1a1a1b;
+  background-image: linear-gradient(180deg, #1e1e20, #121213);
+}
+
+[data-color="t2"] .digit .crease {
+  background: #12110f;
+  box-shadow: inset 0 0 0 1px rgba(243, 156, 18, 0.45);
+}
+
+[data-color="t2"] .digit {
+  text-shadow: 0 0 12px rgba(243, 156, 18, 0.35);
+}
+
+/* ═══════════════════════════════════════════
+   T3 — Warm Soft Hang (warm ambient · cream digits)
+   ═══════════════════════════════════════════ */
+[data-color="t3"] {
+  --digit-color: #f3ebe0;
+  --meta-color: #e67e22;
+  --meta-glow:
+    0 0 8px rgba(230, 126, 34, 0.7),
+    0 0 18px rgba(200, 100, 30, 0.4);
+  --meta-date-color: rgba(230, 150, 80, 0.9);
+  --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+[data-color="t3"] .digit .card.top,
+[data-color="t3"] .digit .flap.top {
+  background: #353028;
+  background-image:
+    linear-gradient(180deg, rgba(255, 220, 180, 0.1), transparent 42%),
+    linear-gradient(180deg, #40382e, #2e2820);
+}
+
+[data-color="t3"] .digit .card.bottom,
+[data-color="t3"] .digit .flap.bottom {
+  background: #241f1a;
+  background-image: linear-gradient(180deg, #2a241e, #1a1612);
+}
+
+.stage-ref[data-color="t3"]::before {
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(255, 186, 120, 0.32), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(230, 140, 70, 0.2), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(200, 110, 50, 0.18), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(140, 80, 40, 0.1), transparent 70%);
+}
+
+/* ═══════════════════════════════════════════
+   T4 — Orange rim (dark tiles · cream digits · orange crease/glow)
+   ═══════════════════════════════════════════ */
+[data-color="t4"] {
+  --digit-color: #efe8de;
+  --meta-color: #f39c12;
+  --meta-glow:
+    0 0 8px rgba(243, 156, 18, 0.75),
+    0 0 18px rgba(230, 126, 34, 0.4);
+  --meta-date-color: rgba(243, 170, 90, 0.9);
+  --digit-shadow:
+    0 0 0 1px rgba(230, 126, 34, 0.35),
+    0 0 18px rgba(230, 126, 34, 0.22),
+    0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+[data-color="t4"] .digit .card.top,
+[data-color="t4"] .digit .flap.top {
+  background: #2c2c2e;
+  background-image:
+    linear-gradient(180deg, rgba(255, 160, 60, 0.08), transparent 40%),
+    linear-gradient(180deg, #363638, #262628);
+}
+
+[data-color="t4"] .digit .card.bottom,
+[data-color="t4"] .digit .flap.bottom {
+  background: #1c1c1e;
+  background-image: linear-gradient(180deg, #222224, #141416);
+}
+
+[data-color="t4"] .digit .crease {
+  background: #0a0908;
+  box-shadow:
+    0 0 0 1px rgba(230, 126, 34, 0.55),
+    0 0 10px rgba(243, 156, 18, 0.45);
+}
+
+[data-color="t4"] .digit .hinge-pin {
+  background: #e67e22;
+  box-shadow: 0 0 6px rgba(243, 156, 18, 0.6);
+}

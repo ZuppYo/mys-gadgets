@@ -1,0 +1,185 @@
+/* Framed mesh stage — clock row fills frame edge-to-edge */
+.stage-ref {
+  --stage-pad-x: clamp(22px, 3.2cqi, 40px);
+  --stage-pad-y: clamp(22px, 4.5vh, 40px);
+  --edge-pad: clamp(8px, 1.2cqi, 16px); /* inset from app frame */
+  position: relative;
+  min-height: min(72vh, 640px);
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  container-type: inline-size;
+  container-name: clock-stage;
+  background-color: #0c1018;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1.15px),
+    linear-gradient(180deg, #121820, #0a0d12);
+  background-size: 7px 7px, auto;
+}
+
+/* Soft creamy-blue ambient flow behind the clock */
+.stage-ref::before {
+  content: "";
+  position: absolute;
+  inset: -10% -5%;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(186, 214, 255, 0.42), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(210, 228, 255, 0.26), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(150, 190, 245, 0.28), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(120, 160, 220, 0.14), transparent 70%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambience-flow 14s ease-in-out infinite alternate;
+}
+
+.stage-ref::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70% 55% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.32) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes ambience-flow {
+  0% {
+    transform: translate3d(-1.5%, 0.5%, 0) scale(1);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+.stage-ref .clock {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  padding-inline: var(--edge-pad);
+  box-sizing: border-box;
+}
+
+.stage-ref .clock-row {
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stage-ref .seconds-cluster {
+  width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+  height: var(--digit-h-major);
+}
+
+[data-theme="ref"] {
+  --digit-color: #d0d0d0;
+  --sep-color: #f0f3f8;
+  --meta-color: #ff9a3c;
+  --meta-glow:
+    0 0 6px rgba(255, 150, 50, 0.7),
+    0 0 16px rgba(255, 120, 30, 0.35);
+
+  --clock-gap: clamp(10px, 1.6cqi, 24px);
+  --digit-gap: clamp(6px, 1.1cqi, 16px);
+  --sec-gap: clamp(4px, 0.7cqi, 10px);
+
+  /*
+    Fill frame width:
+    4*major + 2*(major/2) + 2*clock-gap + 2*digit-gap + 1*sec-gap = 100%
+    → 5*major + gaps = available
+  */
+  --row-gaps: calc(2 * var(--clock-gap) + 2 * var(--digit-gap) + var(--sec-gap));
+  --digit-w-major: calc((100cqi - 2 * var(--edge-pad) - var(--row-gaps)) / 5);
+  --digit-h-major: calc(var(--digit-w-major) * 1.48);
+  --digit-size-major: calc(var(--digit-h-major) * 0.78);
+  --digit-w-sec: calc(var(--digit-w-major) * 0.5);
+  --digit-h-sec: calc(var(--digit-h-major) * 0.5);
+  --digit-size-sec: calc(var(--digit-h-sec) * 0.78);
+
+  --digit-w: var(--digit-w-major);
+  --digit-h: var(--digit-h-major);
+  --digit-size: var(--digit-size-major);
+  --digit-radius: clamp(8px, 1.05cqi, 18px);
+  --digit-perspective: 640px;
+  --crease: 3px;
+  --meta-gap: 0;
+  --pin-w: clamp(5px, 0.55cqi, 10px);
+  --pin-h: clamp(10px, 1.1cqi, 18px);
+  --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Fallback when container queries unavailable */
+@supports not (width: 1cqi) {
+  [data-theme="ref"] {
+    --digit-w-major: clamp(100px, 15vw, 240px);
+    --clock-gap: clamp(10px, 1.5vw, 24px);
+    --digit-gap: clamp(6px, 1vw, 16px);
+    --sec-gap: clamp(4px, 0.7vw, 10px);
+  }
+}
+
+[data-theme="ref"] .group-major {
+  --digit-w: var(--digit-w-major);
+  --digit-h: var(--digit-h-major);
+  --digit-size: var(--digit-size-major);
+  gap: var(--digit-gap);
+}
+
+[data-theme="ref"] .group-seconds {
+  --digit-w: var(--digit-w-sec);
+  --digit-h: var(--digit-h-sec);
+  --digit-size: var(--digit-size-sec);
+  --digit-gap: var(--sec-gap);
+  --digit-radius: clamp(5px, 0.7cqi, 10px);
+  --pin-w: clamp(3px, 0.35cqi, 6px);
+  --pin-h: clamp(6px, 0.65cqi, 11px);
+  --crease: 2px;
+  --digit-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  gap: var(--sec-gap);
+  align-self: flex-start;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+[data-theme="ref"] .group-seconds .digit {
+  width: var(--digit-w-sec);
+  height: var(--digit-h-sec);
+  font-size: var(--digit-size-sec);
+}
+
+[data-theme="ref"] .group-major .digit {
+  width: var(--digit-w-major);
+  height: var(--digit-h-major);
+  font-size: var(--digit-size-major);
+}
+
+[data-theme="ref"] .digit .face {
+  letter-spacing: -0.02em;
+}
+
+[data-theme="ref"] .digit .card.top,
+[data-theme="ref"] .digit .flap.top {
+  background: #303744;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 42%),
+    linear-gradient(180deg, #3c4454, #2c323f);
+}
+
+[data-theme="ref"] .digit .card.bottom,
+[data-theme="ref"] .digit .flap.bottom {
+  background: #222833;
+  background-image: linear-gradient(180deg, #262c38, #1a1f29);
+}
+
+[data-theme="ref"] .meta-dot {
+  background: var(--meta-color);
+  box-shadow: var(--meta-glow);
+}

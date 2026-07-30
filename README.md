@@ -1,39 +1,45 @@
 # mys-gadgets
 
-Mys-owned Windows desktop gadgets hub. **v1 target:** digital flip clock overlay (top strip).
+Mys-owned Windows desktop **gadget host**. v1 = digital **flip clock** (F4 Soft Hang).
 
 | | |
 | --- | --- |
 | Owner | Mys (ZuppYo gates + release tags) |
-| Stack (locked) | **Tauri v2** + WebView2 UI |
-| Remote | https://github.com/ZuppYo/mys-gadgets.git |
+| Stack | **Tauri v2** + WebView2 |
 | Path | `{root}/ai/my/mys-gadgets` |
+| Remote | https://github.com/ZuppYo/mys-gadgets.git |
 
-## Current phase
-
-**Prototype pick** — open the HTML previews and tell Mys `P1` / `P2` / `P3` / `P4`.
-
-```text
-prototypes/flip-clock/index.html
-```
-
-Or from this repo:
+## Run (dev)
 
 ```powershell
-Start-Process "prototypes\flip-clock\index.html"
+cd E:\SRC\ai\my\mys-gadgets
+npm run tauri:dev
 ```
 
-## Layout (planned)
+Requires: Node 20+, Rust stable (`rustup`), WebView2, MSVC linker.
+
+## Layout
 
 ```text
-host/           # Tauri shell: always-on-top, monitors, drag, autostart, position
-gadgets/
-  flip-clock/   # first module
-prototypes/     # HTML style previews (no shell)
-docs/           # SPEC · DESIGN-DoD
-task/           # iom-todo master + phase subs
+gadgets/flip-clock/   # production UI (approved prototype)
+prototypes/           # HTML previews kept for reference
+src-tauri/            # Tauri host
+docs/SPEC.md · DESIGN-DoD.md · SETUP.md
+task/
 ```
 
-## Git-flow
+## Locked UI (v1)
 
-`master` (stable) · `develop` (integration) · `feature/*` · release tags by ZuppYo only.
+- F4 Soft Hang animation
+- HH/MM large · SS half W+H · top-aligned · no colons
+- AM/PM + date under seconds (amber glow)
+- Frameless · always-on-top · transparent chrome
+
+## Next (DoD remaining)
+
+- Persist window position / size
+- Autostart
+- Multi-monitor picker (tray)
+- POC on 3 monitors
+
+See `docs/DESIGN-DoD.md`.

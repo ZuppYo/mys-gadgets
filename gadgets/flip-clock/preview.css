@@ -1,0 +1,289 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0e12;
+  --text: #e8ecf4;
+  --muted: #8b93a7;
+  --accent: #6ec8ff;
+  --font-ui: "Outfit", system-ui, sans-serif;
+  --font-digit: "Barlow Condensed", "Arial Black", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1a2233 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px 20px 32px;
+}
+
+.site-header {
+  max-width: min(1400px, 100%);
+  width: 100%;
+  margin: 0 auto 14px;
+}
+
+.brand-mark {
+  display: block;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.brand-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+main {
+  flex: 1;
+  max-width: min(1400px, 100%);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.site-footer {
+  max-width: min(1400px, 100%);
+  width: 100%;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer strong {
+  color: var(--text);
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+}
+
+.clock-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--clock-gap, 14px);
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--digit-gap, 8px);
+}
+
+.seconds-cluster {
+  /* Exact height of major cards — meta lives in the lower half pocket */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+  height: var(--digit-h-major);
+  max-height: var(--digit-h-major);
+  overflow: hidden;
+  gap: 0;
+}
+
+.seconds-cluster .group-seconds {
+  flex: 0 0 auto;
+  height: var(--digit-h-sec);
+}
+
+.clock-meta {
+  /* Pocket under seconds — Hierarchy styles in themes/colors.css */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 2px;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: calc(var(--digit-h-major) - var(--digit-h-sec));
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(0.55rem, 1.2cqi, 0.8rem);
+  line-height: 1.2;
+  text-align: center;
+  user-select: none;
+  color: var(--meta-color, #c8ceda);
+  text-shadow: var(--meta-glow, none);
+  overflow: hidden;
+}
+
+.clock-meta .ampm {
+  min-width: 0;
+  font-size: 1.05em;
+}
+
+.clock-meta .date {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digit {
+  --cell-h: var(--digit-h, 120px);
+  /* Overlap halves into the crease so sub-pixel gaps don't flash digit color */
+  --crease-overlap: 1px;
+  --half-h: calc((var(--cell-h) - var(--crease, 3px)) / 2 + var(--crease-overlap));
+  position: relative;
+  width: var(--digit-w, 80px);
+  height: var(--digit-h, var(--cell-h));
+  font-family: var(--font-digit);
+  font-weight: 800;
+  font-size: var(--digit-size, 70px);
+  line-height: 1;
+  color: var(--digit-color, #f5f7fb);
+  border-radius: var(--digit-radius, 10px);
+  user-select: none;
+  perspective: var(--digit-perspective, 560px);
+  box-shadow: var(--digit-shadow, 0 14px 32px rgba(0, 0, 0, 0.45));
+  flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.01em;
+}
+
+.digit .card,
+.digit .flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--half-h);
+  overflow: hidden;
+}
+
+.digit .card.top,
+.digit .flap.top {
+  top: 0;
+  border-radius: var(--digit-radius) var(--digit-radius) 1px 1px;
+}
+
+.digit .card.bottom,
+.digit .flap.bottom {
+  bottom: 0;
+  border-radius: 1px 1px var(--digit-radius) var(--digit-radius);
+}
+
+.digit .face {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--cell-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.digit .card.top .face,
+.digit .flap.top .face {
+  top: 0;
+}
+
+.digit .card.bottom .face,
+.digit .flap.bottom .face {
+  bottom: 0;
+}
+
+.digit .flap {
+  z-index: 3;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.digit .flap.top {
+  transform-origin: 50% 100%;
+}
+
+.digit .flap.bottom {
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  z-index: 2;
+}
+
+.digit .crease {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--crease, 3px);
+  margin-top: calc(var(--crease, 3px) / -2);
+  background: #050608;
+  /* no light highlight — was reading as a white hairline across digits */
+  box-shadow: none;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.digit .hinge-pin {
+  position: absolute;
+  top: 50%;
+  width: var(--pin-w, 7px);
+  height: var(--pin-h, 14px);
+  margin-top: calc(var(--pin-h, 14px) / -2);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #8b93a3, #3a4150 50%, #1a1e26);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  z-index: 9;
+}
+
+.digit .hinge-pin.left {
+  left: -2px;
+}
+
+.digit .hinge-pin.right {
+  right: -2px;
+}
+
+.digit .cast {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}

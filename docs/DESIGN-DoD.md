@@ -1,16 +1,55 @@
 ---
-title: DESIGN + DoD — mys-gadgets
+title: DESIGN + DoD — mys-gadgets v1
 updated: 2026-07-30
-status: blocked-on-prototype
+status: locked
 ---
 
-# DESIGN + DoD
+# DESIGN + DoD — v1 Flip Clock
 
-**Blocked** until ZuppYo selects flip prototype **P1 / P2 / P3 / P4**.
+## Design
 
-After pick:
+### Host (Tauri v2)
 
-1. Promote chosen theme CSS into `gadgets/flip-clock`
-2. Draft host window + config design
-3. Write DoD checklist into master task / this file
-4. Gate: ZuppYo `go` before MVP implement
+| Concern | Approach |
+| --- | --- |
+| Window | Frameless · transparent background · always-on-top · skip taskbar optional |
+| Drag | Drag from clock chrome / digit area (`data-tauri-drag-region` or startDragging) |
+| Monitors | List via Tauri API · tray/settings to move to monitor N |
+| Persist | `tauri-plugin-store` or JSON file · restore position on launch |
+| Autostart | `tauri-plugin-autostart` |
+| Tray | Show/hide · choose monitor · quit |
+
+### Flip-clock UI
+
+| Concern | Approach |
+| --- | --- |
+| Animation | F4 Soft Hang keyframes (top fall → hang → bottom settle) |
+| Digits | 4-layer flap cells; HH/MM major; SS half W+H |
+| Separators | None |
+| Meta | Hierarchy under SS (big AM/PM · short date); click meta to cycle color theme |
+| Colors | Selectable T1–T4 (`themes/colors.css`) · default T3 Warm Soft Hang · persist `localStorage` |
+
+### Module boundary
+
+- `gadgets/flip-clock/` = pure frontend (HTML/CSS/JS) loadable by Tauri `frontendDist` / Vite
+- Host owns OS integration only; no flip logic in Rust for v1
+
+## Definition of Done (MVP)
+
+- [ ] Tauri v2 app builds and runs on pc-home (Windows)
+- [ ] Flip clock matches approved prototype: F4 Soft Hang, HH/MM large, SS half + top-aligned, meta under SS, no colons, white digits, amber meta
+- [ ] Window frameless, always-on-top, draggable
+- [ ] Position (+ size) restored after restart
+- [ ] Autostart enabled (or tray toggle with default on)
+- [ ] Can place on a chosen monitor among ≥2 (ideally 3)
+- [ ] Docs: SPEC + this DESIGN-DoD committed; master task checkboxes updated
+
+## POC checks (after MVP)
+
+- [ ] Run overnight / full workday without high CPU
+- [ ] Verify on all 3 monitors
+- [ ] Soft Hang still readable at gadget strip height
+
+## Gate
+
+ZuppYo approved prototype look (2026-07-30) · **proceed to MVP** (`go` implied by “ดำเนินการต่อเลย”).
