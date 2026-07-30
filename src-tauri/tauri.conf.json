@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "mys-gadgets",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "identifier": "com.zuppyo.mysgadgets",
   "build": {
     "frontendDist": "../dist",
@@ -22,7 +22,7 @@
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,
-        "skipTaskbar": false,
+        "skipTaskbar": true,
         "center": false,
         "shadow": false
       }

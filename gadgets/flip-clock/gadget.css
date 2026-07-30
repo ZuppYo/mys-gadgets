@@ -29,3 +29,10 @@ body.gadget .stage-ref {
 body.gadget .stage-ref .clock {
   width: 100%;
 }
+
+/* Fullscreen (double-click) — edge-to-edge over taskbar */
+body.gadget.is-fullscreen .stage-ref {
+  border-radius: 0;
+  --stage-pad-x: clamp(32px, 4vw, 64px);
+  --stage-pad-y: clamp(28px, 5vh, 56px);
+}
