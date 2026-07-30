@@ -40,9 +40,9 @@
     return root;
   }
 
-  function makeGroup(chars) {
+  function makeGroup(chars, sizeClass) {
     const group = document.createElement("div");
-    group.className = "group";
+    group.className = sizeClass ? `group ${sizeClass}` : "group";
     for (const ch of chars) group.appendChild(makeDigit(ch));
     return group;
   }
@@ -65,9 +65,9 @@
     const row = document.createElement("div");
     row.className = "clock-row";
     row.append(
-      makeGroup(t.h),
-      makeGroup(t.m),
-      makeGroup(t.s)
+      makeGroup(t.h, "group-major"),
+      makeGroup(t.m, "group-major"),
+      makeGroup(t.s, "group-seconds")
     );
     el.replaceChildren(row);
     if (showMeta) el.appendChild(makeMeta());

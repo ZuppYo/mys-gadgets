@@ -47,17 +47,19 @@
     0 0 16px rgba(255, 120, 30, 0.35);
 
   /*
-    No colon separators — 6 cards only.
-    Was ~13.8cqi with colons; bump toward filling the frame.
+    HH/MM large · SS half size.
+    Budget ≈ 4*major + 2*(major/2) = 5*major (+ gaps)
   */
-  --digit-w: clamp(76px, 13vw, 210px);
+  --digit-w: var(--digit-w-major);
+  --digit-w-major: clamp(96px, 15.5vw, 240px);
+  --digit-w-sec: calc(var(--digit-w-major) * 0.5);
   --digit-h: calc(var(--digit-w) * 1.55);
   --digit-size: calc(var(--digit-w) * 0.95);
   --digit-radius: clamp(8px, 0.95vw, 16px);
   --digit-perspective: 560px;
   --crease: 3px;
-  --clock-gap: clamp(10px, 1.6vw, 28px);
-  --digit-gap: clamp(6px, 1vw, 16px);
+  --clock-gap: clamp(12px, 1.8vw, 32px);
+  --digit-gap: clamp(8px, 1.1vw, 18px);
   --meta-gap: clamp(14px, 2.2vh, 24px);
   --pin-w: clamp(5px, 0.5vw, 9px);
   --pin-h: clamp(10px, 1vw, 16px);
@@ -66,11 +68,31 @@
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    /* 6*w + 2*groupGaps + 2*pairGaps ≈ 100cqi → w ≈ 14.8–15.5cqi */
-    --digit-w: clamp(80px, 15.2cqi, 210px);
+    --digit-w-major: clamp(100px, 17.6cqi, 240px);
     --digit-radius: clamp(8px, 1.1cqi, 16px);
-    --clock-gap: clamp(10px, 2.2cqi, 28px);
-    --digit-gap: clamp(6px, 1.3cqi, 16px);
+    --clock-gap: clamp(12px, 2.4cqi, 32px);
+    --digit-gap: clamp(8px, 1.4cqi, 18px);
+  }
+}
+
+[data-theme="ref"] .group-major {
+  --digit-w: var(--digit-w-major);
+}
+
+[data-theme="ref"] .group-seconds {
+  --digit-w: var(--digit-w-sec);
+  --digit-gap: clamp(4px, 0.7vw, 10px);
+  --digit-radius: clamp(6px, 0.7vw, 10px);
+  --pin-w: clamp(4px, 0.35vw, 6px);
+  --pin-h: clamp(8px, 0.7vw, 12px);
+  --crease: 2px;
+  align-self: center;
+}
+
+@supports (width: 1cqi) {
+  [data-theme="ref"] .group-seconds {
+    --digit-gap: clamp(4px, 0.9cqi, 10px);
+    --digit-radius: clamp(6px, 0.85cqi, 10px);
   }
 }
 
