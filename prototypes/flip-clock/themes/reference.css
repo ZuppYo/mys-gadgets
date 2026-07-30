@@ -1,18 +1,33 @@
-/* Full-frame stage — cards fill width like reference */
+/* Same framed mesh stage as approved F4 look — only card scale increased */
 .stage-ref {
+  --stage-pad-x: clamp(10px, 1.6vw, 20px);
+  --stage-pad-y: clamp(18px, 3vh, 32px);
   position: relative;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  padding: clamp(12px, 2vh, 28px) clamp(10px, 1.8vw, 28px);
+  min-height: min(72vh, 640px);
+  padding: var(--stage-pad-y) var(--stage-pad-x);
   border: none;
-  border-radius: 0;
+  border-radius: 18px;
   overflow: visible;
   display: grid;
   place-items: center;
+  width: 100%;
   container-type: inline-size;
   container-name: clock-stage;
-  background: #000;
+  background-color: #101318;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.15px),
+    radial-gradient(900px 420px at 50% 40%, rgba(40, 48, 64, 0.45), transparent 70%),
+    linear-gradient(180deg, #161a22, #0c0e13);
+  background-size: 7px 7px, auto, auto;
+}
+
+.stage-ref::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70% 55% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.48) 100%);
+  pointer-events: none;
 }
 
 .stage-ref .clock {
@@ -32,69 +47,47 @@
     0 0 16px rgba(255, 120, 30, 0.35);
 
   /*
-    Full-frame sizing:
-    6 digits + 3 inner gaps + 2 colon gaps ≈ 100cqi
-    target digit ≈ 14–15% of stage width (much larger than before)
+    Previous OK size was ~12.2cqi / max 148.
+    Bump inside same frame: less pad + ~13.8cqi / max 188.
   */
-  --digit-w: clamp(72px, 14.8vw, 220px);
-  --digit-h: calc(var(--digit-w) * 1.55);
-  --digit-size: calc(var(--digit-w) * 0.96);
-  --digit-radius: clamp(12px, 1.2vw, 22px);
-  --digit-perspective: 900px;
+  --digit-w: clamp(64px, 11vw, 188px);
+  --digit-h: calc(var(--digit-w) * 1.5);
+  --digit-size: calc(var(--digit-w) * 0.93);
+  --digit-radius: clamp(8px, 0.9vw, 14px);
+  --digit-perspective: 560px;
   --crease: 3px;
-  --clock-gap: clamp(12px, 2vw, 36px);
-  --digit-gap: clamp(8px, 1.2vw, 20px);
-  --sep-size: clamp(8px, 1.1vw, 16px);
-  --sep-gap: calc(var(--digit-h) * 0.16);
-  --meta-gap: clamp(18px, 3vh, 32px);
-  --pin-w: clamp(6px, 0.55vw, 11px);
-  --pin-h: clamp(12px, 1.15vw, 20px);
-  --digit-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.05),
-    0 16px 32px rgba(0, 0, 0, 0.5),
-    0 32px 64px rgba(0, 0, 0, 0.35);
+  --clock-gap: clamp(8px, 1.3vw, 22px);
+  --digit-gap: clamp(5px, 0.9vw, 12px);
+  --sep-size: clamp(7px, 0.95vw, 13px);
+  --sep-gap: calc(var(--digit-h) * 0.17);
+  --meta-gap: clamp(14px, 2.2vh, 24px);
+  --pin-w: clamp(5px, 0.5vw, 8px);
+  --pin-h: clamp(10px, 1vw, 15px);
+  --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    /* ~6*w + 3*0.12w + 2*0.18w ≈ 6.72w → w ≈ 14.8cqi of usable width */
-    --digit-w: clamp(80px, 14.6cqi, 240px);
-    --digit-radius: clamp(12px, 1.4cqi, 24px);
-    --clock-gap: clamp(14px, 2.4cqi, 40px);
-    --digit-gap: clamp(8px, 1.4cqi, 22px);
-    --sep-size: clamp(8px, 1.25cqi, 16px);
-  }
-}
-
-@media (min-aspect-ratio: 16/10) {
-  [data-theme="ref"] {
-    --digit-h: calc(var(--digit-w) * 1.48);
+    --digit-w: clamp(68px, 13.8cqi, 188px);
+    --digit-radius: clamp(8px, 1cqi, 14px);
+    --clock-gap: clamp(8px, 1.7cqi, 22px);
+    --digit-gap: clamp(5px, 1cqi, 12px);
+    --sep-size: clamp(7px, 1.05cqi, 13px);
   }
 }
 
 [data-theme="ref"] .digit .card.top,
 [data-theme="ref"] .digit .flap.top {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 40%),
-    linear-gradient(180deg, #3f4758 0%, #303847 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: #303744;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 42%),
+    linear-gradient(180deg, #3c4454, #2c323f);
 }
 
 [data-theme="ref"] .digit .card.bottom,
 [data-theme="ref"] .digit .flap.bottom {
-  background:
-    linear-gradient(180deg, #262d3a 0%, #1a1f29 100%);
-  box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.25);
-}
-
-[data-theme="ref"] .digit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  pointer-events: none;
-  z-index: 7;
+  background: #222833;
+  background-image: linear-gradient(180deg, #262c38, #1a1f29);
 }
 
 [data-theme="ref"] .meta-dot {

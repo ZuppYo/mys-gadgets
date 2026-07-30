@@ -1,4 +1,4 @@
-/* F4 Soft Hang only */
+/* F4 Soft Hang — unchanged motion */
 [data-flip="f4"] .digit {
   --flip-ms: 780;
 }

@@ -70,7 +70,6 @@
     const hour12 = el.dataset.hour12 === "true";
     const showMeta = el.dataset.meta === "true";
     const t = nowParts(hour12);
-
     const row = document.createElement("div");
     row.className = "clock-row";
     row.append(
@@ -80,10 +79,8 @@
       makeSep(),
       makeGroup(t.s)
     );
-
     el.replaceChildren(row);
     if (showMeta) el.appendChild(makeMeta());
-
     el._hour12 = hour12;
     el._digits = [...el.querySelectorAll(".digit")];
     el._ampm = el.querySelector('[data-role="ampm"]');
@@ -102,16 +99,13 @@
       digit.dataset.queued = next;
       return;
     }
-
     digit.querySelector('[data-role="flap-top"]').textContent = prev;
     digit.querySelector('[data-role="static-top"]').textContent = next;
     digit.querySelector('[data-role="flap-bottom"]').textContent = next;
     digit.querySelector('[data-role="static-bottom"]').textContent = prev;
-
     digit.classList.remove("is-flipping");
     void digit.offsetWidth;
     digit.classList.add("is-flipping");
-
     window.setTimeout(() => {
       digit.querySelector('[data-role="static-bottom"]').textContent = next;
       digit.querySelector('[data-role="flap-top"]').textContent = next;
@@ -142,7 +136,6 @@
   const clock = document.querySelector(".clock");
   buildClock(clock);
   tick();
-
   const delay = 1000 - (Date.now() % 1000);
   window.setTimeout(() => {
     tick();
