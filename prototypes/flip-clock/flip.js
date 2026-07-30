@@ -58,6 +58,14 @@
     return meta;
   }
 
+  function makeSecondsCluster(chars, withMeta) {
+    const cluster = document.createElement("div");
+    cluster.className = "seconds-cluster";
+    cluster.appendChild(makeGroup(chars, "group-seconds"));
+    if (withMeta) cluster.appendChild(makeMeta());
+    return cluster;
+  }
+
   function buildClock(el) {
     const hour12 = el.dataset.hour12 === "true";
     const showMeta = el.dataset.meta === "true";
@@ -67,10 +75,9 @@
     row.append(
       makeGroup(t.h, "group-major"),
       makeGroup(t.m, "group-major"),
-      makeGroup(t.s, "group-seconds")
+      makeSecondsCluster(t.s, showMeta)
     );
     el.replaceChildren(row);
-    if (showMeta) el.appendChild(makeMeta());
     el._hour12 = hour12;
     el._digits = [...el.querySelectorAll(".digit")];
     el._ampm = el.querySelector('[data-role="ampm"]');

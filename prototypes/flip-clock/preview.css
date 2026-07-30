@@ -84,15 +84,15 @@ main {
 .clock {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--meta-gap, 18px);
+  align-items: stretch;
+  gap: 0;
   width: 100%;
 }
 
 .clock-row {
   display: flex;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: space-between;
   gap: var(--clock-gap, 14px);
   flex-wrap: nowrap;
   width: 100%;
@@ -104,36 +104,39 @@ main {
   gap: var(--digit-gap, 8px);
 }
 
-.sep {
+.seconds-cluster {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--sep-gap, 18px);
-  padding: 0 2px;
-  user-select: none;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.2vh, 14px);
   flex-shrink: 0;
+  align-self: stretch;
+  min-height: var(--digit-h-major, auto);
 }
 
-.sep span {
-  width: var(--sep-size, 8px);
-  height: var(--sep-size, 8px);
-  border-radius: 2px;
-  background: var(--sep-color, #f0f3f8);
+.seconds-cluster .group-seconds {
+  flex-shrink: 0;
 }
 
 .clock-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 6px 8px;
+  margin-top: auto;
   font-family: var(--font-ui);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+  font-size: clamp(0.62rem, 1.35cqi, 0.88rem);
+  line-height: 1.25;
+  text-align: center;
   user-select: none;
   color: var(--meta-color, #c8ceda);
   text-shadow: var(--meta-glow, none);
+  max-width: 100%;
 }
 
 .ampm {

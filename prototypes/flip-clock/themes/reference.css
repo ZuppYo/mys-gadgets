@@ -46,6 +46,11 @@
   align-items: flex-start;
 }
 
+.stage-ref .seconds-cluster {
+  /* occupy the empty pocket under seconds (red box) */
+  width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+}
+
 [data-theme="ref"] {
   --digit-color: #f5f7fb;
   --sep-color: #f0f3f8;
@@ -77,7 +82,7 @@
   --digit-radius: clamp(8px, 1.05cqi, 18px);
   --digit-perspective: 640px;
   --crease: 3px;
-  --meta-gap: clamp(14px, 2.2vh, 24px);
+  --meta-gap: 0;
   --pin-w: clamp(5px, 0.55cqi, 10px);
   --pin-h: clamp(10px, 1.1cqi, 18px);
   --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
