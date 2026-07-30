@@ -105,51 +105,62 @@ main {
 }
 
 .seconds-cluster {
+  /* Exact height of major cards — meta lives in the lower half pocket */
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  gap: clamp(8px, 1.2vh, 14px);
   flex-shrink: 0;
-  align-self: stretch;
-  min-height: var(--digit-h-major, auto);
+  align-self: flex-start;
+  width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+  height: var(--digit-h-major);
+  max-height: var(--digit-h-major);
+  overflow: hidden;
+  gap: 0;
 }
 
 .seconds-cluster .group-seconds {
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  height: var(--digit-h-sec);
 }
 
 .clock-meta {
+  /* Red-box pocket: remaining height under seconds */
+  flex: 1 1 auto;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px 8px;
-  margin-top: auto;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 2px;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: calc(var(--digit-h-major) - var(--digit-h-sec));
   font-family: var(--font-ui);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: clamp(0.62rem, 1.35cqi, 0.88rem);
-  line-height: 1.25;
+  font-size: clamp(0.55rem, 1.2cqi, 0.8rem);
+  line-height: 1.2;
   text-align: center;
   user-select: none;
   color: var(--meta-color, #c8ceda);
   text-shadow: var(--meta-glow, none);
+  overflow: hidden;
+}
+
+.clock-meta .ampm {
+  min-width: 0;
+  font-size: 1.05em;
+}
+
+.clock-meta .date {
+  display: block;
   max-width: 100%;
-}
-
-.ampm {
-  min-width: 2.2em;
-  text-align: center;
-}
-
-.meta-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: var(--meta-glow, none);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .digit {

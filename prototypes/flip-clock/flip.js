@@ -52,7 +52,6 @@
     meta.className = "clock-meta";
     meta.innerHTML = `
       <span class="ampm" data-role="ampm">AM</span>
-      <span class="meta-dot" aria-hidden="true"></span>
       <span class="date" data-role="date"></span>
     `;
     return meta;

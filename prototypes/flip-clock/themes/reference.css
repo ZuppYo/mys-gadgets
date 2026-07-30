@@ -47,8 +47,8 @@
 }
 
 .stage-ref .seconds-cluster {
-  /* occupy the empty pocket under seconds (red box) */
   width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+  height: var(--digit-h-major);
 }
 
 [data-theme="ref"] {
