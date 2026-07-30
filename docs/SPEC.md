@@ -26,7 +26,9 @@ Windows desktop **gadget host** with first module **digital flip clock**, sittin
 | Meta | Small **AM/PM** + **date** under clock (time stays hero) |
 | Autostart | Yes · restore last position |
 | Priority | Ahead of mys-lab resume |
-| Style | **P2 Soft Mechanical** (revising) — full-frame cards · thick flap edge like physical reference · mesh stage |
+| Style chrome | **Reference look** (white digits, mesh stage) — locked direction |
+| Meta color | Amber-orange bloom on **AM/PM + date only** |
+| Flip animation | **Pending** — ZuppYo picks F1–F4 in `prototypes/flip-clock/` |
 
 ## Non-goals (v1)
 

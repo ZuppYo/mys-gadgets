@@ -1,0 +1,80 @@
+/* Visual chrome matching ZuppYo reference screenshot */
+.stage-ref {
+  position: relative;
+  min-height: min(78vh, 700px);
+  padding: clamp(28px, 5vh, 56px) clamp(12px, 2.5vw, 36px);
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: #101318;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.15px),
+    radial-gradient(900px 420px at 50% 40%, rgba(40, 48, 64, 0.45), transparent 70%),
+    linear-gradient(180deg, #161a22, #0c0e13);
+  background-size: 7px 7px, auto, auto;
+}
+
+.stage-ref::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.48) 100%);
+  pointer-events: none;
+}
+
+.stage-ref .clock {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1200px);
+}
+
+[data-theme="ref"] {
+  /* Digits: reference white */
+  --digit-color: #f5f7fb;
+  --digit-glow: none;
+  --sep-color: #f0f3f8;
+  --sep-glow: none;
+
+  /* Meta only: amber-orange bloom */
+  --meta-color: #ff9a3c;
+  --meta-glow:
+    0 0 6px rgba(255, 150, 50, 0.7),
+    0 0 16px rgba(255, 120, 30, 0.35);
+
+  --digit-w: clamp(92px, 14vw, 184px);
+  --digit-h: clamp(138px, 21vw, 274px);
+  --digit-size: clamp(82px, 12.8vw, 184px);
+  --digit-radius: clamp(8px, 1vw, 14px);
+  --digit-perspective: 560px;
+  --crease: 3px;
+  --clock-gap: clamp(14px, 2.3vw, 34px);
+  --digit-gap: clamp(9px, 1.4vw, 18px);
+  --sep-size: clamp(9px, 1.2vw, 15px);
+  --sep-gap: clamp(20px, 2.8vw, 34px);
+  --meta-gap: clamp(16px, 2.4vh, 26px);
+  --digit-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --card-top: linear-gradient(180deg, #3a4150 0%, #2c323f 100%);
+  --card-bottom: linear-gradient(180deg, #262c38 0%, #1a1f29 100%);
+  --card-bg: #2c323f;
+}
+
+[data-theme="ref"] .digit .card.top,
+[data-theme="ref"] .digit .flap.top,
+[data-theme="ref"] .digit .flap180-face.front {
+  background: #303744;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 42%), linear-gradient(180deg, #3c4454, #2c323f);
+}
+
+[data-theme="ref"] .digit .card.bottom,
+[data-theme="ref"] .digit .flap.bottom,
+[data-theme="ref"] .digit .flap180-face.back {
+  background: #222833;
+  background-image: linear-gradient(180deg, #262c38, #1a1f29);
+}
+
+[data-theme="ref"] .meta-dot {
+  background: var(--meta-color);
+  box-shadow: var(--meta-glow);
+}

@@ -1,0 +1,120 @@
+/*
+  Four flip proposals on the same reference chrome.
+  Research sources: Tock (Solari stagger), FlipClock dual-half,
+  CodeFronts single 180° card, soft hang mid-flip dwell.
+*/
+
+/* ── F1 Classic sync ── both halves together */
+[data-flip="f1"] .digit.is-flipping .flap.top {
+  animation: f1-top 520ms ease-in-out forwards;
+}
+
+[data-flip="f1"] .digit.is-flipping .flap.bottom {
+  animation: f1-bottom 520ms ease-in-out forwards;
+}
+
+[data-flip="f1"] .digit.is-flipping .card.bottom .cast {
+  animation: cast-mid 520ms ease-in-out forwards;
+}
+
+@keyframes f1-top {
+  from { transform: rotateX(0deg); z-index: 5; }
+  to { transform: rotateX(-90deg); z-index: 1; }
+}
+
+@keyframes f1-bottom {
+  from { transform: rotateX(90deg); z-index: 2; }
+  to { transform: rotateX(0deg); z-index: 4; }
+}
+
+/* ── F2 Tock Gravity ── proven Solari timings (short + delayed bottom) */
+[data-flip="f2"] .digit.is-flipping .flap.top {
+  animation: f2-top 300ms ease-in forwards;
+}
+
+[data-flip="f2"] .digit.is-flipping .flap.bottom {
+  animation: f2-bottom 300ms ease-out 130ms forwards;
+}
+
+[data-flip="f2"] .digit.is-flipping .card.bottom .cast {
+  animation: cast-mid 430ms ease forwards;
+}
+
+@keyframes f2-top {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-90deg); }
+}
+
+@keyframes f2-bottom {
+  0% { transform: rotateX(90deg); }
+  70% { transform: rotateX(-3deg); }
+  85% { transform: rotateX(1.5deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* ── F3 Single 180° ── one cardboard piece, front+back faces */
+[data-flip="f3"] .digit .flap {
+  display: none;
+}
+
+[data-flip="f3"] .digit .flap180 {
+  display: block;
+}
+
+[data-flip="f3"] .digit.is-flipping .flap180 {
+  animation: f3-flip 640ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+[data-flip="f3"] .digit.is-flipping .card.bottom .cast {
+  animation: cast-mid 640ms ease-in-out forwards;
+}
+
+@keyframes f3-flip {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-180deg); }
+}
+
+/* hide 180 shell unless F3 */
+.digit .flap180 {
+  display: none;
+}
+
+/* ── F4 Soft Hang ── longer edge-on dwell so thickness/fold reads like photo */
+[data-flip="f4"] .digit.is-flipping .flap.top {
+  animation: f4-top 780ms linear forwards;
+}
+
+[data-flip="f4"] .digit.is-flipping .flap.bottom {
+  animation: f4-bottom 780ms linear forwards;
+}
+
+[data-flip="f4"] .digit.is-flipping .card.bottom .cast {
+  animation: cast-mid 780ms ease-in-out forwards;
+}
+
+@keyframes f4-top {
+  0% { transform: rotateX(0deg); z-index: 6; }
+  10% { transform: rotateX(-6deg); }
+  45% { transform: rotateX(-90deg); z-index: 6; }
+  100% { transform: rotateX(-90deg); z-index: 1; }
+}
+
+@keyframes f4-bottom {
+  0%,
+  45% { transform: rotateX(90deg); z-index: 2; }
+  78% { transform: rotateX(-10deg); z-index: 5; }
+  90% { transform: rotateX(4deg); }
+  100% { transform: rotateX(0deg); z-index: 3; }
+}
+
+@keyframes cast-mid {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Duration hints for JS cleanup */
+[data-flip="f1"] .digit { --flip-ms: 520; }
+[data-flip="f2"] .digit { --flip-ms: 430; } /* 300 + 130 */
+[data-flip="f3"] .digit { --flip-ms: 640; }
+[data-flip="f4"] .digit { --flip-ms: 780; }
