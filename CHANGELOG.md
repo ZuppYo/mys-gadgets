@@ -1,5 +1,14 @@
 # Changelog — mys-gadgets
 
+## [0.2.0] — 2026-07-30
+
+Improve — Braun seconds wheel + dark themes.
+
+- Additive Braun-style seconds wheel (scale rail + continuous 59→00 loop)
+- Color themes expanded: T1–T6 (added **T5 Midnight**, **T6 Obsidian**)
+- Wheel contrast / alignment polish per theme
+- Hierarchy meta + click-to-cycle themes unchanged
+
 ## [0.1.0] — 2026-07-30
 
 First tagged Improve snapshot (pre–seconds-wheel).
@@ -15,4 +24,3 @@ First tagged Improve snapshot (pre–seconds-wheel).
 
 - Persist window position/size · autostart · multi-monitor tray
 - POC on 3 monitors
-- Next feature candidate: Braun-style seconds wheel (option A)

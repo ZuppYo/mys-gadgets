@@ -26,8 +26,9 @@ status: locked
 | Animation | F4 Soft Hang keyframes (top fall → hang → bottom settle) |
 | Digits | 4-layer flap cells; HH/MM major; SS half W+H |
 | Separators | None |
+| Seconds wheel | Braun-style vertical reel on the right (option A · additive); tracks SS |
 | Meta | Hierarchy under SS (big AM/PM · short date); click meta to cycle color theme |
-| Colors | Selectable T1–T4 (`themes/colors.css`) · default T3 Warm Soft Hang · persist `localStorage` |
+| Colors | Selectable T1–T6 (`themes/colors.css`) · default T3 · persist `localStorage` |
 
 ### Module boundary
 
