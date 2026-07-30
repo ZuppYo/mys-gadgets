@@ -154,7 +154,7 @@ main {
   --half-h: calc((var(--cell-h) - var(--crease, 3px)) / 2);
   position: relative;
   width: var(--digit-w, 80px);
-  height: var(--cell-h);
+  height: var(--digit-h, var(--cell-h));
   font-family: var(--font-digit);
   font-weight: 800;
   font-size: var(--digit-size, 70px);

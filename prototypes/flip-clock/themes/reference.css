@@ -47,14 +47,19 @@
     0 0 16px rgba(255, 120, 30, 0.35);
 
   /*
-    HH/MM large · SS half size.
-    Budget ≈ 4*major + 2*(major/2) = 5*major (+ gaps)
+    HH/MM = major. Seconds = exactly 50% width AND 50% height of major.
+    Space budget ≈ 4*major + 1*major = 5*major (+ gaps).
   */
-  --digit-w: var(--digit-w-major);
-  --digit-w-major: clamp(96px, 15.5vw, 240px);
+  --digit-w-major: clamp(104px, 16.5vw, 260px);
+  --digit-h-major: calc(var(--digit-w-major) * 1.55);
+  --digit-size-major: calc(var(--digit-w-major) * 0.95);
   --digit-w-sec: calc(var(--digit-w-major) * 0.5);
-  --digit-h: calc(var(--digit-w) * 1.55);
-  --digit-size: calc(var(--digit-w) * 0.95);
+  --digit-h-sec: calc(var(--digit-h-major) * 0.5);
+  --digit-size-sec: calc(var(--digit-size-major) * 0.5);
+
+  --digit-w: var(--digit-w-major);
+  --digit-h: var(--digit-h-major);
+  --digit-size: var(--digit-size-major);
   --digit-radius: clamp(8px, 0.95vw, 16px);
   --digit-perspective: 560px;
   --crease: 3px;
@@ -68,7 +73,7 @@
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    --digit-w-major: clamp(100px, 17.6cqi, 240px);
+    --digit-w-major: clamp(110px, 18.5cqi, 260px);
     --digit-radius: clamp(8px, 1.1cqi, 16px);
     --clock-gap: clamp(12px, 2.4cqi, 32px);
     --digit-gap: clamp(8px, 1.4cqi, 18px);
@@ -77,23 +82,41 @@
 
 [data-theme="ref"] .group-major {
   --digit-w: var(--digit-w-major);
+  --digit-h: var(--digit-h-major);
+  --digit-size: var(--digit-size-major);
 }
 
 [data-theme="ref"] .group-seconds {
   --digit-w: var(--digit-w-sec);
+  --digit-h: var(--digit-h-sec);
+  --digit-size: var(--digit-size-sec);
   --digit-gap: clamp(4px, 0.7vw, 10px);
-  --digit-radius: clamp(6px, 0.7vw, 10px);
-  --pin-w: clamp(4px, 0.35vw, 6px);
-  --pin-h: clamp(8px, 0.7vw, 12px);
+  --digit-radius: clamp(5px, 0.55vw, 9px);
+  --pin-w: clamp(3px, 0.3vw, 5px);
+  --pin-h: clamp(6px, 0.55vw, 10px);
   --crease: 2px;
+  --digit-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
   align-self: center;
 }
 
 @supports (width: 1cqi) {
   [data-theme="ref"] .group-seconds {
     --digit-gap: clamp(4px, 0.9cqi, 10px);
-    --digit-radius: clamp(6px, 0.85cqi, 10px);
+    --digit-radius: clamp(5px, 0.7cqi, 9px);
   }
+}
+
+/* Force half-size on seconds digits (width + height + type) */
+[data-theme="ref"] .group-seconds .digit {
+  width: var(--digit-w-sec);
+  height: var(--digit-h-sec);
+  font-size: var(--digit-size-sec);
+}
+
+[data-theme="ref"] .group-major .digit {
+  width: var(--digit-w-major);
+  height: var(--digit-h-major);
+  font-size: var(--digit-size-major);
 }
 
 [data-theme="ref"] .digit .card.top,
