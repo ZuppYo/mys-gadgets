@@ -1,6 +1,7 @@
 import "./flip.js";
 import { getCurrentWindow, currentMonitor } from "@tauri-apps/api/window";
 import { PhysicalPosition, PhysicalSize } from "@tauri-apps/api/dpi";
+import { listen } from "@tauri-apps/api/event";
 
 function tauriWindow() {
   try {
@@ -8,6 +9,19 @@ function tauriWindow() {
   } catch {
     return null;
   }
+}
+
+function applyGlassSettings(payload) {
+  const on = typeof payload === "boolean" ? payload : Boolean(payload?.on);
+  const percent =
+    typeof payload === "object" && payload && "percent" in payload
+      ? Number(payload.percent)
+      : 30;
+  document.body.classList.toggle("is-glass", on);
+  document.body.style.setProperty(
+    "--glass-pct",
+    String(Number.isFinite(percent) ? percent : 30)
+  );
 }
 
 /** Saved outer bounds before exclusive / edge-to-edge cover. */
@@ -86,5 +100,15 @@ document.addEventListener("mousedown", (e) => {
     document.body.classList.toggle("is-fullscreen", await win.isFullscreen());
   } catch {
     /* ignore */
+  }
+
+  applyGlassSettings({ on: true, percent: 30 });
+  try {
+    await listen("glass-settings", (event) => applyGlassSettings(event.payload));
+    await listen("glass-mode", (event) =>
+      applyGlassSettings({ on: event.payload, percent: 30 })
+    );
+  } catch {
+    /* browser preview */
   }
 })();
