@@ -203,8 +203,11 @@ main {
   left: 0;
   width: 100%;
   height: 50%;
-  overflow: hidden;
   background: var(--card-bg, #2a2f3a);
+}
+
+.digit .card {
+  overflow: hidden;
 }
 
 .digit .card.top {
@@ -219,32 +222,6 @@ main {
   border-top: 1px solid var(--hinge, #11141a);
 }
 
-.digit .face {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 200%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.digit .card.top .face {
-  top: 0;
-}
-
-.digit .card.bottom .face {
-  bottom: 0;
-}
-
-.digit .flap {
-  transform-origin: center bottom;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  z-index: 3;
-  overflow: visible;
-}
-
 .digit .face-clip {
   position: absolute;
   inset: 0;
@@ -252,11 +229,38 @@ main {
   border-radius: inherit;
 }
 
-.digit .thickness {
-  display: none;
+.digit .face {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: grid;
+  place-items: center;
+  text-shadow: var(--digit-glow, none);
 }
 
-.digit .hinge-pin {
+.digit .card.top .face,
+.digit .flap.top .face {
+  top: 0;
+}
+
+.digit .card.bottom .face,
+.digit .flap.bottom .face {
+  bottom: 0;
+}
+
+.digit .flap {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 3;
+  overflow: visible;
+}
+
+.digit .edge,
+.digit .flap-shade,
+.digit .hinge-pin,
+.digit .crease {
   display: none;
 }
 
@@ -274,14 +278,6 @@ main {
   z-index: 2;
 }
 
-.digit .flap.bottom .face {
-  bottom: 0;
-}
-
-.digit .flap.top .face {
-  top: 0;
-}
-
 .clock-row {
   display: flex;
   align-items: center;
@@ -292,18 +288,30 @@ main {
   display: none;
 }
 
+/*
+ * Staggered Solari physics (research: Tock / departure-board dual flap):
+ * 1) top flap falls with gravity to edge-on (~48%)
+ * 2) bottom flap waits, then swings in with overshoot bounce
+ */
 .digit.is-flipping .flap.top {
-  animation: flap-top var(--flip-ms, 550ms) var(--flip-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) forwards;
+  animation: flap-top-fall var(--flip-ms, 800ms) linear forwards;
 }
 
 .digit.is-flipping .flap.bottom {
-  animation: flap-bottom var(--flip-ms, 550ms) var(--flip-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) forwards;
+  animation: flap-bottom-rise var(--flip-ms, 800ms) linear forwards;
 }
 
-@keyframes flap-top {
+@keyframes flap-top-fall {
   0% {
     transform: rotateX(0deg);
-    z-index: 4;
+    z-index: 6;
+  }
+  12% {
+    transform: rotateX(-8deg);
+  }
+  48% {
+    transform: rotateX(-90deg);
+    z-index: 6;
   }
   100% {
     transform: rotateX(-90deg);
@@ -311,12 +319,23 @@ main {
   }
 }
 
-@keyframes flap-bottom {
-  0% {
+@keyframes flap-bottom-rise {
+  0%,
+  48% {
     transform: rotateX(90deg);
+    z-index: 2;
+  }
+  76% {
+    transform: rotateX(-12deg);
+    z-index: 5;
+  }
+  88% {
+    transform: rotateX(5deg);
+    z-index: 4;
   }
   100% {
     transform: rotateX(0deg);
+    z-index: 3;
   }
 }
 

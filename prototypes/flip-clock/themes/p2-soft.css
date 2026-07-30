@@ -1,28 +1,24 @@
-/* P2 — Soft Mechanical (full-frame + thick flap + meta) */
+/* P2 — Soft Mechanical: Solari stagger + orange bloom + larger frame */
 .stage-p2 {
   position: relative;
-  min-height: min(72vh, 620px);
-  padding: clamp(28px, 5vh, 56px) clamp(16px, 3vw, 40px);
+  min-height: min(78vh, 680px);
+  padding: clamp(24px, 4vh, 48px) clamp(12px, 2.5vw, 36px);
   border: none;
   border-radius: 18px;
   overflow: hidden;
-  background-color: #12151b;
+  background-color: #101318;
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1.1px, transparent 1.2px),
-    radial-gradient(900px 420px at 50% 35%, rgba(50, 58, 78, 0.55), transparent 70%),
-    linear-gradient(180deg, #171b24, #0e1016);
-  background-size:
-    7px 7px,
-    auto,
-    auto;
-  background-position: center, center, center;
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1.15px),
+    radial-gradient(900px 420px at 50% 38%, rgba(255, 110, 40, 0.07), transparent 68%),
+    linear-gradient(180deg, #161a22, #0c0e13);
+  background-size: 7px 7px, auto, auto;
 }
 
 .stage-p2::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(70% 55% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+  background: radial-gradient(70% 55% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.5) 100%);
   pointer-events: none;
 }
 
@@ -30,16 +26,16 @@
   position: relative;
   z-index: 1;
   flex-direction: column;
-  gap: clamp(14px, 2.2vh, 22px);
-  width: min(100%, 1100px);
+  gap: clamp(16px, 2.4vh, 26px);
+  width: min(100%, 1200px);
 }
 
 .stage-p2 .clock-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--clock-gap, 18px);
-  perspective: 1400px;
+  gap: var(--clock-gap, 20px);
+  perspective: 1600px;
   width: 100%;
 }
 
@@ -49,92 +45,79 @@
   justify-content: center;
   gap: 12px;
   font-family: var(--font-ui);
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(220, 228, 240, 0.72);
-  font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+  font-size: clamp(0.82rem, 1.5vw, 1.05rem);
   user-select: none;
+  color: var(--accent-orange);
+  text-shadow: var(--meta-glow);
 }
 
 .stage-p2 .ampm {
-  color: #f2f5fb;
-  font-weight: 600;
   min-width: 2.2em;
   text-align: center;
 }
 
 .stage-p2 .meta-dot {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: rgba(200, 210, 230, 0.35);
-}
-
-.stage-p2 .date {
-  letter-spacing: 0.12em;
-  font-weight: 500;
-  color: rgba(190, 200, 218, 0.7);
+  background: var(--accent-orange);
+  box-shadow: 0 0 8px rgba(255, 120, 40, 0.7);
 }
 
 [data-theme="p2"] {
-  --digit-w: clamp(72px, 11vw, 148px);
-  --digit-h: clamp(108px, 16.5vw, 220px);
-  --digit-size: clamp(64px, 10.2vw, 148px);
+  --accent-orange: #ff8a2b;
+  --accent-orange-hot: #ffb060;
+  --digit-color: var(--accent-orange);
+  --digit-glow:
+    0 0 6px rgba(255, 130, 40, 0.85),
+    0 0 14px rgba(255, 100, 20, 0.55),
+    0 0 28px rgba(255, 90, 10, 0.28);
+  --meta-glow:
+    0 0 6px rgba(255, 130, 40, 0.65),
+    0 0 16px rgba(255, 100, 20, 0.35);
+  --digit-w: clamp(88px, 13.5vw, 176px);
+  --digit-h: clamp(132px, 20.2vw, 262px);
+  --digit-size: clamp(78px, 12.4vw, 176px);
   --digit-radius: clamp(8px, 1vw, 14px);
-  --digit-color: #f8fafc;
   --hinge: #05070b;
-  --sep-color: #f0f3f8;
-  --sep-size: clamp(8px, 1.1vw, 14px);
-  --sep-glow: none;
-  --clock-gap: clamp(12px, 2vw, 28px);
-  --digit-gap: clamp(8px, 1.2vw, 16px);
-  --flip-ms: 720ms;
-  --flip-ease: cubic-bezier(0.28, 0.08, 0.12, 1);
-  --card-thickness: clamp(10px, 1.4vw, 18px);
+  --sep-color: var(--accent-orange);
+  --sep-size: clamp(9px, 1.2vw, 15px);
+  --sep-glow:
+    0 0 8px rgba(255, 120, 40, 0.75),
+    0 0 18px rgba(255, 90, 20, 0.4);
+  --clock-gap: clamp(14px, 2.2vw, 32px);
+  --digit-gap: clamp(9px, 1.35vw, 18px);
+  --flip-ms: 860ms;
+  --card-thickness: clamp(12px, 1.6vw, 22px);
 }
 
 [data-theme="p2"] .sep {
-  gap: clamp(16px, 2.4vw, 28px);
+  gap: clamp(18px, 2.6vw, 32px);
 }
 
 [data-theme="p2"] .sep span {
   border-radius: 2px;
   width: var(--sep-size);
   height: var(--sep-size);
-  background: #eef2f8;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  background: var(--accent-orange);
+  box-shadow: var(--sep-glow);
 }
 
 [data-theme="p2"] .digit {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 18px 40px rgba(0, 0, 0, 0.55);
+    0 20px 44px rgba(0, 0, 0, 0.58);
 }
 
 [data-theme="p2"] .digit .card,
 [data-theme="p2"] .digit .flap {
-  background-color: #2c313c;
+  background-color: #2a303a;
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 38%),
-    linear-gradient(180deg, #3f4656 0%, #323846 46%, #252b36 54%, #1b2029 100%);
-}
-
-[data-theme="p2"] .digit .card {
-  overflow: hidden;
-}
-
-[data-theme="p2"] .digit .flap {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-[data-theme="p2"] .digit .thickness {
-  display: block;
-}
-
-[data-theme="p2"] .digit .hinge-pin {
-  display: block;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 40%),
+    linear-gradient(180deg, #3c4454 0%, #303744 46%, #232933 54%, #181d26 100%);
 }
 
 [data-theme="p2"] .digit .card.bottom,
@@ -142,45 +125,103 @@
   filter: brightness(0.9);
 }
 
-/* Visible card edge (thickness) — key to reference mid-flip look */
-[data-theme="p2"] .digit .thickness {
+/* 3D card edge — visible mid-flip when flap is near edge-on */
+[data-theme="p2"] .digit .edge {
+  display: block;
   position: absolute;
   left: 0;
   right: 0;
   height: var(--card-thickness);
-  background:
-    linear-gradient(180deg, #5a6273 0%, #2a303c 35%, #12151c 70%, #07090d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
   pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #6a7386 0%,
+      #3a4252 28%,
+      #1a1f28 62%,
+      #07090d 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55);
 }
 
-[data-theme="p2"] .digit .flap.top .thickness {
+[data-theme="p2"] .digit .flap.top .edge {
   bottom: 0;
   transform-origin: center top;
   transform: rotateX(-90deg);
 }
 
-[data-theme="p2"] .digit .flap.bottom .thickness {
+[data-theme="p2"] .digit .flap.bottom .edge {
   top: 0;
   transform-origin: center bottom;
   transform: rotateX(90deg);
   background:
-    linear-gradient(0deg, #5a6273 0%, #2a303c 35%, #12151c 70%, #07090d 100%);
+    linear-gradient(
+      0deg,
+      #6a7386 0%,
+      #3a4252 28%,
+      #1a1f28 62%,
+      #07090d 100%
+    );
+}
+
+/* Soft contact shadow under falling flap */
+[data-theme="p2"] .digit .flap-shade {
+  display: block;
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 40%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(4px);
+}
+
+[data-theme="p2"] .digit .flap.top .flap-shade {
+  top: 100%;
+  transform-origin: top center;
+}
+
+[data-theme="p2"] .digit .flap.bottom .flap-shade {
+  bottom: 100%;
+  transform-origin: bottom center;
+}
+
+[data-theme="p2"] .digit.is-flipping .flap.top .flap-shade {
+  animation: shade-fall var(--flip-ms) linear forwards;
+}
+
+@keyframes shade-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleY(0.4);
+  }
+  35% {
+    opacity: 0.55;
+    transform: translateY(4px) scaleY(1);
+  }
+  55% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 [data-theme="p2"] .digit .hinge-pin {
+  display: block;
   position: absolute;
   top: 50%;
-  width: clamp(5px, 0.55vw, 8px);
-  height: clamp(10px, 1.1vw, 16px);
-  margin-top: calc(clamp(10px, 1.1vw, 16px) / -2);
+  width: clamp(5px, 0.55vw, 9px);
+  height: clamp(11px, 1.2vw, 17px);
+  margin-top: calc(clamp(11px, 1.2vw, 17px) / -2);
   border-radius: 2px;
-  background: linear-gradient(180deg, #8a93a5, #3a4150 45%, #1a1e26);
+  background: linear-gradient(180deg, #9aa3b5, #4a5262 45%, #1c212a);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   z-index: 8;
 }
 
@@ -192,18 +233,8 @@
   right: -3px;
 }
 
-[data-theme="p2"] .digit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  pointer-events: none;
-  z-index: 6;
-}
-
-[data-theme="p2"] .digit::after {
-  content: "";
+[data-theme="p2"] .digit .crease {
+  display: block;
   position: absolute;
   left: 3%;
   right: 3%;
@@ -216,31 +247,37 @@
   pointer-events: none;
 }
 
+[data-theme="p2"] .digit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* P2-specific stagger: slightly longer hang at edge-on so thickness reads */
 [data-theme="p2"] .digit.is-flipping .flap.top {
-  filter: none;
-  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.42);
+  animation-name: flap-top-fall-p2;
 }
 
 [data-theme="p2"] .digit.is-flipping .flap.bottom {
-  filter: brightness(1.04);
+  animation-name: flap-bottom-rise-p2;
 }
 
-/* Stronger mid-flip presence */
-[data-theme="p2"] .digit.is-flipping .flap.top {
-  animation-name: flap-top-thick;
-}
-
-[data-theme="p2"] .digit.is-flipping .flap.bottom {
-  animation-name: flap-bottom-thick;
-}
-
-@keyframes flap-top-thick {
+@keyframes flap-top-fall-p2 {
   0% {
     transform: rotateX(0deg);
-    z-index: 4;
+    z-index: 6;
   }
-  45% {
-    z-index: 5;
+  8% {
+    transform: rotateX(-4deg);
+  }
+  /* accelerate (gravity) into edge-on */
+  42% {
+    transform: rotateX(-90deg);
+    z-index: 6;
   }
   100% {
     transform: rotateX(-90deg);
@@ -248,12 +285,19 @@
   }
 }
 
-@keyframes flap-bottom-thick {
-  0% {
+@keyframes flap-bottom-rise-p2 {
+  0%,
+  42% {
     transform: rotateX(90deg);
     z-index: 2;
   }
-  55% {
+  /* catch after top is edge-on — overshoot then settle */
+  72% {
+    transform: rotateX(-14deg);
+    z-index: 5;
+  }
+  86% {
+    transform: rotateX(6deg);
     z-index: 4;
   }
   100% {

@@ -18,28 +18,40 @@
       m: PAD(d.getMinutes()),
       s: PAD(d.getSeconds()),
       ampm,
-      date: `${WEEKDAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()} ${d.getFullYear()}`,
+      date: `${WEEKDAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()} ${d.getFullYear()}`.toUpperCase(),
     };
   }
 
+  /**
+   * Four-layer split-flap cell:
+   * static top/bottom + hinged top/bottom flaps with 3D edge.
+   * Flip uses staggered gravity fall (research: Tock / Solari-style).
+   */
   function makeFlapDigit(initial) {
     const root = document.createElement("div");
     root.className = "digit";
     root.dataset.value = initial;
 
     root.innerHTML = `
-      <div class="card top"><div class="face" data-role="static-top">${initial}</div></div>
-      <div class="card bottom"><div class="face" data-role="static-bottom">${initial}</div></div>
+      <div class="card top">
+        <div class="face-clip"><span class="face" data-role="static-top">${initial}</span></div>
+      </div>
+      <div class="card bottom">
+        <div class="face-clip"><span class="face" data-role="static-bottom">${initial}</span></div>
+      </div>
       <div class="flap top">
-        <div class="face-clip"><div class="face" data-role="flap-top">${initial}</div></div>
-        <div class="thickness" aria-hidden="true"></div>
+        <div class="face-clip"><span class="face" data-role="flap-top">${initial}</span></div>
+        <div class="edge" aria-hidden="true"></div>
+        <div class="flap-shade" aria-hidden="true"></div>
       </div>
       <div class="flap bottom">
-        <div class="face-clip"><div class="face" data-role="flap-bottom">${initial}</div></div>
-        <div class="thickness" aria-hidden="true"></div>
+        <div class="face-clip"><span class="face" data-role="flap-bottom">${initial}</span></div>
+        <div class="edge" aria-hidden="true"></div>
+        <div class="flap-shade" aria-hidden="true"></div>
       </div>
       <span class="hinge-pin left" aria-hidden="true"></span>
       <span class="hinge-pin right" aria-hidden="true"></span>
+      <span class="crease" aria-hidden="true"></span>
     `;
     return root;
   }
@@ -105,16 +117,22 @@
 
     el._mode = mode;
     el._hour12 = hour12;
-    el._showMeta = showMeta;
     el._digits = [...el.querySelectorAll(".digit, .morph-digit")];
     el._ampm = el.querySelector('[data-role="ampm"]');
     el._date = el.querySelector('[data-role="date"]');
   }
 
+  function flipDurationMs(digit) {
+    const raw = getComputedStyle(digit).getPropertyValue("--flip-ms").trim();
+    const n = parseFloat(raw);
+    return Number.isFinite(n) ? n : 800;
+  }
+
   function flipDigit(digit, next) {
     const prev = digit.dataset.value;
-    if (prev === next || digit.classList.contains("is-flipping")) {
-      if (prev !== next) digit.dataset.queued = next;
+    if (prev === next) return;
+    if (digit.classList.contains("is-flipping")) {
+      digit.dataset.queued = next;
       return;
     }
 
@@ -123,6 +141,7 @@
     const flapTop = digit.querySelector('[data-role="flap-top"]');
     const flapBottom = digit.querySelector('[data-role="flap-bottom"]');
 
+    // Prepare layers: top static already shows next; bottom static holds prev until land
     flapTop.textContent = prev;
     staticTop.textContent = next;
     flapBottom.textContent = next;
@@ -132,7 +151,7 @@
     void digit.offsetWidth;
     digit.classList.add("is-flipping");
 
-    const ms = parseFloat(getComputedStyle(digit).getPropertyValue("--flip-ms")) || 550;
+    const ms = flipDurationMs(digit);
 
     window.setTimeout(() => {
       staticBottom.textContent = next;
@@ -147,7 +166,7 @@
       } else {
         delete digit.dataset.queued;
       }
-    }, ms + 20);
+    }, ms + 30);
   }
 
   function morphDigit(digit, next) {
