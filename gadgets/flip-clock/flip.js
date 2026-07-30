@@ -2,6 +2,15 @@
   const PAD = (n) => String(n).padStart(2, "0");
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const COLOR_THEMES = ["t1", "t2", "t3", "t4"];
+  const COLOR_LABELS = {
+    t1: "T1 Reference invert",
+    t2: "T2 Ember digits",
+    t3: "T3 Warm Soft Hang",
+    t4: "T4 Orange rim",
+  };
+  const STORAGE_KEY = "mys-gadgets.flip-color";
+  const DEFAULT_COLOR = "t3";
 
   function nowParts(hour12) {
     const d = new Date();
@@ -12,13 +21,53 @@
       h = h % 12;
       if (h === 0) h = 12;
     }
+    const wd = WEEKDAYS[d.getDay()].toUpperCase();
+    const mo = MONTHS[d.getMonth()].toUpperCase();
+    const day = d.getDate();
     return {
       h: PAD(h),
       m: PAD(d.getMinutes()),
       s: PAD(d.getSeconds()),
       ampm,
-      date: `${WEEKDAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()} ${d.getFullYear()}`.toUpperCase(),
+      date: `${wd} · ${mo} ${day}`,
     };
+  }
+
+  function readStoredColor() {
+    try {
+      const v = localStorage.getItem(STORAGE_KEY);
+      if (COLOR_THEMES.includes(v)) return v;
+    } catch {
+      /* ignore */
+    }
+    return DEFAULT_COLOR;
+  }
+
+  function writeStoredColor(id) {
+    try {
+      localStorage.setItem(STORAGE_KEY, id);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function applyColorTheme(id) {
+    const color = COLOR_THEMES.includes(id) ? id : DEFAULT_COLOR;
+    const stage = document.querySelector(".stage-ref");
+    const clock = document.querySelector(".clock");
+    if (stage) stage.dataset.color = color;
+    if (clock) clock.dataset.color = color;
+    const meta = document.querySelector(".clock-meta");
+    if (meta) meta.title = `Theme: ${COLOR_LABELS[color]} — click to cycle`;
+    writeStoredColor(color);
+    return color;
+  }
+
+  function cycleColorTheme() {
+    const current = document.querySelector(".clock")?.dataset.color || readStoredColor();
+    const i = COLOR_THEMES.indexOf(current);
+    const next = COLOR_THEMES[(i + 1) % COLOR_THEMES.length];
+    applyColorTheme(next);
   }
 
   function makeDigit(initial) {
@@ -49,11 +98,20 @@
 
   function makeMeta() {
     const meta = document.createElement("div");
-    meta.className = "clock-meta";
+    meta.className = "clock-meta meta-b";
     meta.innerHTML = `
       <span class="ampm" data-role="ampm">AM</span>
       <span class="date" data-role="date"></span>
     `;
+    meta.addEventListener("click", (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      cycleColorTheme();
+    });
+    meta.addEventListener("pointerdown", (e) => {
+      /* keep theme click from starting a window drag */
+      e.stopPropagation();
+    });
     return meta;
   }
 
@@ -131,6 +189,7 @@
 
   const clock = document.querySelector(".clock");
   buildClock(clock);
+  applyColorTheme(readStoredColor());
   tick();
   const delay = 1000 - (Date.now() % 1000);
   window.setTimeout(() => {

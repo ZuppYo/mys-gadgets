@@ -28,10 +28,10 @@
   inset: -10% -5%;
   border-radius: inherit;
   background:
-    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(186, 214, 255, 0.28), transparent 62%),
-    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(210, 228, 255, 0.16), transparent 58%),
-    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(150, 190, 245, 0.18), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(120, 160, 220, 0.08), transparent 70%);
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(186, 214, 255, 0.42), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(210, 228, 255, 0.26), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 74% 40%, rgba(150, 190, 245, 0.28), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(120, 160, 220, 0.14), transparent 70%);
   filter: blur(36px);
   pointer-events: none;
   z-index: 0;
@@ -43,7 +43,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(70% 55% at 50% 45%, transparent 38%, rgba(0, 0, 0, 0.42) 100%);
+  background: radial-gradient(70% 55% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.32) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -51,7 +51,7 @@
 @keyframes ambience-flow {
   0% {
     transform: translate3d(-1.5%, 0.5%, 0) scale(1);
-    opacity: 0.85;
+    opacity: 0.92;
   }
   100% {
     transform: translate3d(1.5%, -1%, 0) scale(1.04);
@@ -80,7 +80,7 @@
 }
 
 [data-theme="ref"] {
-  --digit-color: #f5f7fb;
+  --digit-color: #d0d0d0;
   --sep-color: #f0f3f8;
   --meta-color: #ff9a3c;
   --meta-glow:

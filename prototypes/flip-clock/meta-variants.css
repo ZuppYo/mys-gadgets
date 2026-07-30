@@ -1,0 +1,150 @@
+/* Preview gallery chrome — color themes live in gadgets/.../themes/colors.css */
+
+:root {
+  --page-bg: #080a0e;
+  --card-border: rgba(255, 255, 255, 0.06);
+  --label: #9aa3b5;
+  --title: #e8ecf4;
+  --accent-orange-bright: #f39c12;
+}
+
+body.meta-preview {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 20px 48px;
+  background:
+    radial-gradient(900px 480px at 50% -8%, #1a1814 0%, transparent 55%),
+    var(--page-bg);
+  color: var(--title);
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+.preview-header {
+  max-width: 1080px;
+  margin: 0 auto 24px;
+}
+
+.preview-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.preview-header p {
+  margin: 0;
+  color: var(--label);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.variant-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.variant-card {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: visible;
+  background: rgba(12, 16, 24, 0.65);
+}
+
+.variant-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.variant-label .tag {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-orange-bright);
+}
+
+.variant-label .name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.variant-label .blurb {
+  margin-left: auto;
+  color: var(--label);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.variant-card .stage-ref {
+  min-height: 420px;
+  border-radius: 0 0 16px 16px;
+  overflow-x: auto;
+  overflow-y: visible;
+  --stage-pad-x: 28px;
+  --stage-pad-y: 32px;
+  --edge-pad: 12px;
+  container-type: normal;
+}
+
+body.meta-preview .variant-card .clock {
+  width: 820px;
+  max-width: none;
+  margin-inline: auto;
+  container-type: inline-size;
+  container-name: clock-stage;
+}
+
+body.meta-preview .variant-card [data-theme="ref"] {
+  --digit-w-major: calc((100cqi - 2 * var(--edge-pad) - var(--row-gaps)) / 5);
+  --digit-h-major: calc(var(--digit-w-major) * 1.48);
+  --digit-size-major: calc(var(--digit-h-major) * 0.78);
+  --digit-w-sec: calc(var(--digit-w-major) * 0.5);
+  --digit-h-sec: calc(var(--digit-h-major) * 0.5);
+  --digit-size-sec: calc(var(--digit-h-sec) * 0.78);
+  --digit-w: var(--digit-w-major);
+  --digit-h: var(--digit-h-major);
+  --digit-size: var(--digit-size-major);
+}
+
+body.meta-preview .seconds-cluster {
+  overflow: visible;
+  width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+  min-width: calc(var(--digit-w-sec) * 2 + var(--sec-gap));
+  height: auto;
+  max-height: none;
+  min-height: var(--digit-h-major);
+  gap: 10px;
+}
+
+body.meta-preview .clock-meta {
+  overflow: visible;
+  max-height: none;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 6px 4px 2px;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+body.meta-preview .clock-meta .date {
+  overflow: visible;
+  text-overflow: unset;
+  white-space: nowrap;
+  max-width: none;
+}
+
+/* Gallery: slightly larger Hierarchy type */
+body.meta-preview .clock-meta.meta-b .ampm {
+  font-size: clamp(1.6rem, 4cqi, 2.35rem);
+}
+
+body.meta-preview .clock-meta.meta-b .date {
+  font-size: 0.95rem;
+}

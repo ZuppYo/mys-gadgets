@@ -5,7 +5,7 @@
   --muted: #8b93a7;
   --accent: #6ec8ff;
   --font-ui: "Outfit", system-ui, sans-serif;
-  --font-digit: "Sora", "Outfit", system-ui, sans-serif;
+  --font-digit: "Barlow Condensed", "Arial Black", "Helvetica Neue", sans-serif;
 }
 
 * {
@@ -125,7 +125,7 @@ main {
 }
 
 .clock-meta {
-  /* Red-box pocket: remaining height under seconds */
+  /* Pocket under seconds — Hierarchy styles in themes/colors.css */
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -165,12 +165,14 @@ main {
 
 .digit {
   --cell-h: var(--digit-h, 120px);
-  --half-h: calc((var(--cell-h) - var(--crease, 3px)) / 2);
+  /* Overlap halves into the crease so sub-pixel gaps don't flash digit color */
+  --crease-overlap: 1px;
+  --half-h: calc((var(--cell-h) - var(--crease, 3px)) / 2 + var(--crease-overlap));
   position: relative;
   width: var(--digit-w, 80px);
   height: var(--digit-h, var(--cell-h));
   font-family: var(--font-digit);
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--digit-size, 70px);
   line-height: 1;
   color: var(--digit-color, #f5f7fb);
@@ -182,7 +184,7 @@ main {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .digit .card,
@@ -251,7 +253,8 @@ main {
   height: var(--crease, 3px);
   margin-top: calc(var(--crease, 3px) / -2);
   background: #050608;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+  /* no light highlight — was reading as a white hairline across digits */
+  box-shadow: none;
   z-index: 8;
   pointer-events: none;
 }

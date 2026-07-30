@@ -26,8 +26,8 @@ status: locked
 | Animation | F4 Soft Hang keyframes (top fall → hang → bottom settle) |
 | Digits | 4-layer flap cells; HH/MM major; SS half W+H |
 | Separators | None |
-| Meta | Inside `seconds-cluster` lower pocket under SS |
-| Colors | Digits white · meta `#ff9a3c` + glow · mesh stage optional in window |
+| Meta | Hierarchy under SS (big AM/PM · short date); click meta to cycle color theme |
+| Colors | Selectable T1–T4 (`themes/colors.css`) · default T3 Warm Soft Hang · persist `localStorage` |
 
 ### Module boundary
 
