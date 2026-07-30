@@ -1,5 +1,16 @@
 # Changelog — mys-gadgets
 
+## [0.3.0] — 2026-07-30
+
+Host shell — tray, fullscreen, permanent release build.
+
+- System tray icon (Show / Hide / Quit) · hide taskbar button (`skipTaskbar`)
+- New flip-tile app icon (transparent corners)
+- Double-click toggles exclusive fullscreen (covers taskbar); again restores prior size
+- Persist position/size (`tauri-plugin-window-state`) · autostart on by default
+- Vite production fix: `base: "./"` + bundle `flip.js` via `host.js` (blank release screen)
+- Multi-monitor tray picker + 3-monitor POC — **skipped** (ZuppYo)
+
 ## [0.2.0] — 2026-07-30
 
 Improve — Braun seconds wheel + dark themes.
@@ -8,12 +19,6 @@ Improve — Braun seconds wheel + dark themes.
 - Color themes expanded: T1–T6 (added **T5 Midnight**, **T6 Obsidian**)
 - Wheel contrast / alignment polish per theme
 - Hierarchy meta + click-to-cycle themes unchanged
-
-### Host follow-up (on develop, post-tag)
-
-- Persist window position/size via `tauri-plugin-window-state`
-- Autostart enabled by default via `tauri-plugin-autostart`
-- Remote: `https://github.com/ZuppYo/mys-gadgets.git`
 
 ## [0.1.0] — 2026-07-30
 
@@ -25,8 +30,3 @@ First tagged Improve snapshot (pre–seconds-wheel).
 - Color themes T1–T4 (`themes/colors.css`), persist in localStorage
 - Crease hairline fix (overlap + opaque crease)
 - Preview gallery: `prototypes/flip-clock/meta-variants-preview.html`
-
-### Still open (post-tag)
-
-- Persist window position/size · autostart · multi-monitor tray
-- POC on 3 monitors

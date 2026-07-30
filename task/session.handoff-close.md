@@ -1,43 +1,56 @@
 ---
-updated: 2026-07-30 11:51
+updated: 2026-07-30 16:00
 project: mys-gadgets
-branch: develop
-phase: mvp-in-progress
+branch: master
+phase: released-v0.3.0
 ---
 
 # Session handoff — mys-gadgets
 
 ## Done
 
-- Locked UI: **F4 Soft Hang** · HH/MM large · SS half W+H top-aligned · no colons · AM/PM+date under seconds (amber)
-- Spec + Design+DoD locked (`docs/SPEC.md`, `docs/DESIGN-DoD.md`)
-- Promoted UI → `gadgets/flip-clock/`
-- Installed Rust stable · scaffolded **Tauri v2** · `npm run tauri:dev` builds and runs (frameless, always-on-top, transparent)
-- Visual polish: creamy blue ambient glow · frame inset padding · digit font **Sora** (ZuppYo wants another font pass next session)
+- **Released `v0.3.0`** — tray · skipTaskbar · new icon · dblclick exclusive fullscreen · persist + autostart · Vite production fix
+- Prior: F4 Soft Hang · Barlow · Hierarchy meta · T1–T6 · seconds wheel · crease fix (`v0.1.0` / `v0.2.0`)
+- Multi-monitor tray picker + 3-monitor POC — skipped by ZuppYo
 
 ## Next (resume here)
 
-1. **Font pass** — ZuppYo wants to tweak digit font further
-2. Host DoD leftovers: persist position/size · autostart · multi-monitor tray picker
-3. POC on top strip / 3 monitors
-4. Optional: push `develop` + create GitHub remote `ZuppYo/mys-gadgets` if not yet
+1. Optional: digit font pass (if ZuppYo wants another look)
+2. Optional: multi-monitor tray picker (deferred)
+3. Day-to-day: run release exe or Desktop shortcut (not `tauri:dev` unless developing)
 
 ## Reload
 
-1. `docs/SPEC.md` · `docs/DESIGN-DoD.md`
-2. `task/001-master-task-mys-gadgets.md`
-3. `gadgets/flip-clock/` (production UI)
-4. `README.md` · `docs/SETUP.md`
+1. `CHANGELOG.md` · `VERSION` (`0.3.0`)
+2. `docs/SPEC.md` · `docs/DESIGN-DoD.md`
+3. `task/001-master-task-mys-gadgets.md` (status: done)
+4. `gadgets/flip-clock/` · `src-tauri/src/lib.rs` · `gadgets/flip-clock/host.js`
 
 ## Commands
 
 ```powershell
 cd E:\SRC\ai\my\mys-gadgets
+# daily use (no Vite needed):
+& .\src-tauri\target\release\app.exe
+# or Desktop shortcut: mys-gadgets.lnk
+
+# develop:
 npm run tauri:dev
+npm run tauri:build
 ```
+
+## Artifacts
+
+| Item | Path |
+| --- | --- |
+| Release EXE | `src-tauri\target\release\app.exe` |
+| NSIS setup | `src-tauri\target\release\bundle\nsis\mys-gadgets_0.3.0_x64-setup.exe` |
+| Desktop shortcut | `%USERPROFILE%\OneDrive\Desktop\mys-gadgets.lnk` → release exe |
+| Remote | `https://github.com/ZuppYo/mys-gadgets.git` |
+| Tags | `v0.1.0` · `v0.2.0` · `v0.3.0` |
 
 ## Notes
 
-- Branch: **`develop`** (do not handoff-commit vault memory here)
-- Remote URL planned: `https://github.com/ZuppYo/mys-gadgets.git` — confirm if empty repo exists before first push
-- Vault registry: `memory/projects/mys-gadgets.md` · repos.yaml · `_index`
+- Debug `target\debug\app.exe` needs Vite — do not use for daily shortcut
+- Fullscreen is session-only (not persisted by window-state)
+- Commit prefix: `mys: … [USUF-PC-GAMES/pc-home]`
