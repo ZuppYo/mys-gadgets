@@ -91,7 +91,7 @@ main {
 
 .clock-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: var(--clock-gap, 14px);
   flex-wrap: nowrap;

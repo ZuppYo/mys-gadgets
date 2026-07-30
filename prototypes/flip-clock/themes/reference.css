@@ -1,6 +1,6 @@
 /* Same framed mesh stage as approved F4 look — only card scale increased */
 .stage-ref {
-  --stage-pad-x: clamp(10px, 1.6vw, 20px);
+  --stage-pad-x: clamp(28px, 4vw, 48px);
   --stage-pad-y: clamp(18px, 3vh, 32px);
   position: relative;
   min-height: min(72vh, 640px);
@@ -35,7 +35,8 @@
   z-index: 1;
   width: 100%;
   max-width: 100%;
-  padding-inline: 6px;
+  padding-inline: 0;
+  box-sizing: border-box;
 }
 
 [data-theme="ref"] {
@@ -50,7 +51,7 @@
     HH/MM = major. Seconds = exactly 50% width AND 50% height of major.
     Space budget ≈ 4*major + 1*major = 5*major (+ gaps).
   */
-  --digit-w-major: clamp(104px, 16.5vw, 260px);
+  --digit-w-major: clamp(100px, 15.5vw, 240px);
   --digit-h-major: calc(var(--digit-w-major) * 1.55);
   --digit-size-major: calc(var(--digit-w-major) * 0.95);
   --digit-w-sec: calc(var(--digit-w-major) * 0.5);
@@ -73,7 +74,7 @@
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    --digit-w-major: clamp(110px, 18.5cqi, 260px);
+    --digit-w-major: clamp(104px, 17.2cqi, 240px);
     --digit-radius: clamp(8px, 1.1cqi, 16px);
     --clock-gap: clamp(12px, 2.4cqi, 32px);
     --digit-gap: clamp(8px, 1.4cqi, 18px);
@@ -96,7 +97,7 @@
   --pin-h: clamp(6px, 0.55vw, 10px);
   --crease: 2px;
   --digit-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-  align-self: center;
+  align-self: flex-start;
 }
 
 @supports (width: 1cqi) {
