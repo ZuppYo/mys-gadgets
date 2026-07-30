@@ -1,7 +1,7 @@
 ---
 id: 001-master-task-mys-gadgets
 title: mys-gadgets — Windows gadget host + flip clock v1
-status: open
+status: done
 created: 2026-07-30
 updated: 2026-07-30
 owner: mys
@@ -22,8 +22,12 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 - [x] MVP scaffold: Tauri v2 + `gadgets/flip-clock` (dev window runs)
 - [x] Improve snapshot: Hierarchy meta · T1–T4 themes · crease fix → **`v0.1.0`**
 - [x] Improve: Braun seconds wheel + T5/T6 dark themes → **`v0.2.0`**
-- [ ] Persist position/size + autostart + monitor picker
-- [ ] POC on 3-monitor PC-home
+- [x] Persist position/size (`tauri-plugin-window-state`)
+- [x] Autostart enabled by default (`tauri-plugin-autostart`)
+- [x] System tray · skipTaskbar · new app icon · dblclick exclusive fullscreen
+- [x] Production Vite bundle fix · release **`v0.3.0`**
+- [~] Multi-monitor tray picker — **skipped** (ZuppYo)
+- [~] POC on 3-monitor PC-home — **skipped** (ZuppYo)
 
 ## Phase map
 
@@ -33,15 +37,12 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 | Research | done |
 | Prototype | **approved** F4 Soft Hang |
 | Design+DoD | **locked** `docs/DESIGN-DoD.md` |
-| MVP | scaffold done · host DoD leftovers open |
-| Improve | **v0.2.0 tagged** (seconds wheel + T1–T6) |
-| POC | pending (host) |
-| Release | **`v0.2.0`** on `master` |
+| MVP | host core done · monitor POC skipped |
+| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** |
+| Release | **`v0.3.0`** on `master` |
 
 ## Next
 
-1. Host DoD: persist position/size · autostart · multi-monitor tray
-2. POC on top strip / 3 monitors
-3. Optional: create/push GitHub `ZuppYo/mys-gadgets`
+Optional polish only (font pass, monitor picker) — not blocking.
 
 Handoff: `task/session.handoff-close.md`
