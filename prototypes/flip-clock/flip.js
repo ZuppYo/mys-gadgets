@@ -74,9 +74,7 @@
     row.className = "clock-row";
     row.append(
       makeGroup(t.h),
-      makeSep(),
       makeGroup(t.m),
-      makeSep(),
       makeGroup(t.s)
     );
     el.replaceChildren(row);

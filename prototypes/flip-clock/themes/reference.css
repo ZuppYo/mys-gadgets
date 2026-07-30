@@ -47,32 +47,30 @@
     0 0 16px rgba(255, 120, 30, 0.35);
 
   /*
-    Previous OK size was ~12.2cqi / max 148.
-    Bump inside same frame: less pad + ~13.8cqi / max 188.
+    No colon separators — 6 cards only.
+    Was ~13.8cqi with colons; bump toward filling the frame.
   */
-  --digit-w: clamp(64px, 11vw, 188px);
-  --digit-h: calc(var(--digit-w) * 1.5);
-  --digit-size: calc(var(--digit-w) * 0.93);
-  --digit-radius: clamp(8px, 0.9vw, 14px);
+  --digit-w: clamp(76px, 13vw, 210px);
+  --digit-h: calc(var(--digit-w) * 1.55);
+  --digit-size: calc(var(--digit-w) * 0.95);
+  --digit-radius: clamp(8px, 0.95vw, 16px);
   --digit-perspective: 560px;
   --crease: 3px;
-  --clock-gap: clamp(8px, 1.3vw, 22px);
-  --digit-gap: clamp(5px, 0.9vw, 12px);
-  --sep-size: clamp(7px, 0.95vw, 13px);
-  --sep-gap: calc(var(--digit-h) * 0.17);
+  --clock-gap: clamp(10px, 1.6vw, 28px);
+  --digit-gap: clamp(6px, 1vw, 16px);
   --meta-gap: clamp(14px, 2.2vh, 24px);
-  --pin-w: clamp(5px, 0.5vw, 8px);
-  --pin-h: clamp(10px, 1vw, 15px);
+  --pin-w: clamp(5px, 0.5vw, 9px);
+  --pin-h: clamp(10px, 1vw, 16px);
   --digit-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
 @supports (width: 1cqi) {
   [data-theme="ref"] {
-    --digit-w: clamp(68px, 13.8cqi, 188px);
-    --digit-radius: clamp(8px, 1cqi, 14px);
-    --clock-gap: clamp(8px, 1.7cqi, 22px);
-    --digit-gap: clamp(5px, 1cqi, 12px);
-    --sep-size: clamp(7px, 1.05cqi, 13px);
+    /* 6*w + 2*groupGaps + 2*pairGaps ≈ 100cqi → w ≈ 14.8–15.5cqi */
+    --digit-w: clamp(80px, 15.2cqi, 210px);
+    --digit-radius: clamp(8px, 1.1cqi, 16px);
+    --clock-gap: clamp(10px, 2.2cqi, 28px);
+    --digit-gap: clamp(6px, 1.3cqi, 16px);
   }
 }
 
