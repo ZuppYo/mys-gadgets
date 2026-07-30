@@ -37,13 +37,13 @@ status: locked
 
 ## Definition of Done (MVP)
 
-- [ ] Tauri v2 app builds and runs on pc-home (Windows)
-- [ ] Flip clock matches approved prototype: F4 Soft Hang, HH/MM large, SS half + top-aligned, meta under SS, no colons, white digits, amber meta
-- [ ] Window frameless, always-on-top, draggable
-- [ ] Position (+ size) restored after restart
-- [ ] Autostart enabled (or tray toggle with default on)
+- [x] Tauri v2 app builds and runs on pc-home (Windows)
+- [x] Flip clock matches approved Soft Hang + Hierarchy + themes T1–T6 + seconds wheel
+- [x] Window frameless, always-on-top, draggable
+- [x] Position (+ size) restored after restart (`tauri-plugin-window-state`)
+- [x] Autostart enabled by default (`tauri-plugin-autostart`)
 - [ ] Can place on a chosen monitor among ≥2 (ideally 3)
-- [ ] Docs: SPEC + this DESIGN-DoD committed; master task checkboxes updated
+- [x] Docs: SPEC + this DESIGN-DoD committed; master task checkboxes updated
 
 ## POC checks (after MVP)
 

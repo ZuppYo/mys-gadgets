@@ -1,6 +1,15 @@
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-  tauri::Builder::default()
+  let mut builder = tauri::Builder::default();
+
+  #[cfg(desktop)]
+  {
+    builder = builder
+      .plugin(tauri_plugin_window_state::Builder::default().build())
+      .plugin(tauri_plugin_autostart::Builder::new().build());
+  }
+
+  builder
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(
@@ -9,6 +18,22 @@ pub fn run() {
             .build(),
         )?;
       }
+
+      // Host DoD: autostart on by default (Windows registry / OS login item)
+      #[cfg(desktop)]
+      {
+        use tauri_plugin_autostart::ManagerExt;
+        let launcher = app.autolaunch();
+        match launcher.is_enabled() {
+          Ok(true) => {}
+          _ => {
+            if let Err(err) = launcher.enable() {
+              log::warn!("autostart enable failed: {err}");
+            }
+          }
+        }
+      }
+
       Ok(())
     })
     .run(tauri::generate_context!())

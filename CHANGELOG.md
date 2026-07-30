@@ -9,6 +9,12 @@ Improve — Braun seconds wheel + dark themes.
 - Wheel contrast / alignment polish per theme
 - Hierarchy meta + click-to-cycle themes unchanged
 
+### Host follow-up (on develop, post-tag)
+
+- Persist window position/size via `tauri-plugin-window-state`
+- Autostart enabled by default via `tauri-plugin-autostart`
+- Remote: `https://github.com/ZuppYo/mys-gadgets.git`
+
 ## [0.1.0] — 2026-07-30
 
 First tagged Improve snapshot (pre–seconds-wheel).
