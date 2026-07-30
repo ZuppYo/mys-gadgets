@@ -21,9 +21,9 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 - [x] Spec finalize + Design+DoD
 - [x] MVP scaffold: Tauri v2 + `gadgets/flip-clock` (dev window runs)
 - [x] Improve snapshot: Hierarchy meta · T1–T4 themes · crease fix → **`v0.1.0`**
+- [x] Improve: Braun seconds wheel + T5/T6 dark themes → **`v0.2.0`**
 - [ ] Persist position/size + autostart + monitor picker
 - [ ] POC on 3-monitor PC-home
-- [ ] Next Improve: seconds wheel (option A) after `go`
 
 ## Phase map
 
@@ -34,15 +34,14 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 | Prototype | **approved** F4 Soft Hang |
 | Design+DoD | **locked** `docs/DESIGN-DoD.md` |
 | MVP | scaffold done · host DoD leftovers open |
-| Improve | **v0.1.0 tagged** (UI polish + themes) |
+| Improve | **v0.2.0 tagged** (seconds wheel + T1–T6) |
 | POC | pending (host) |
-| Release | **`v0.1.0`** on `master` · next tags by ZuppYo |
+| Release | **`v0.2.0`** on `master` |
 
 ## Next
 
 1. Host DoD: persist position/size · autostart · multi-monitor tray
 2. POC on top strip / 3 monitors
-3. Feature: Braun-style seconds wheel (option A) — wait for `go` after this release
-4. Optional: create/push GitHub `ZuppYo/mys-gadgets`
+3. Optional: create/push GitHub `ZuppYo/mys-gadgets`
 
 Handoff: `task/session.handoff-close.md`
