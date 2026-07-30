@@ -1,6 +1,6 @@
 {
   "name": "mys-gadgets",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Mys-owned Windows desktop gadgets — v1 flip clock (Tauri 2)",
   "type": "module",
