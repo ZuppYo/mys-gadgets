@@ -40,14 +40,6 @@
     return root;
   }
 
-  function makeSep() {
-    const sep = document.createElement("div");
-    sep.className = "sep";
-    sep.setAttribute("aria-hidden", "true");
-    sep.innerHTML = "<span></span><span></span>";
-    return sep;
-  }
-
   function makeGroup(chars) {
     const group = document.createElement("div");
     group.className = "group";
