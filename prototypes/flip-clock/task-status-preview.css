@@ -1,0 +1,480 @@
+/* Task status + countdown — 4 layout options in bottom-left pocket */
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0e12;
+  --text: #e8ecf4;
+  --muted: #8b93a7;
+  --accent: #6ec8ff;
+  --amber: #ff9a3c;
+  --font-ui: "Outfit", system-ui, sans-serif;
+  --font-digit: "Barlow Condensed", "Arial Black", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1a2233 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+body.task-preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px 20px 40px;
+}
+
+.preview-header {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto 20px;
+}
+
+.preview-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.preview-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  max-width: 70ch;
+}
+
+.locks {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 0.75rem;
+  color: #c5d4e8;
+  background: rgba(110, 200, 255, 0.08);
+  border: 1px solid rgba(110, 200, 255, 0.22);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.gallery {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 960px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(140, 170, 210, 0.14);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.option-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.option-label .tag {
+  font-family: var(--font-digit);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.option-label .name {
+  font-weight: 600;
+}
+
+.option-label .blurb {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Soft Hang stage mock — T1 orange digits look from screenshot */
+.gadget-mock {
+  position: relative;
+  height: 340px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #0e0c0a;
+  background-image:
+    radial-gradient(circle, rgba(255, 200, 120, 0.035) 1px, transparent 1.15px),
+    linear-gradient(180deg, #16120e, #0a0908);
+  background-size: 7px 7px, auto;
+  border: 1px solid rgba(230, 126, 34, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 200, 140, 0.1);
+}
+
+.gadget-mock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 48% 48%, rgba(230, 126, 34, 0.28), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 28% 55%, rgba(243, 156, 18, 0.16), transparent 58%);
+  filter: blur(28px);
+  opacity: 0.9;
+}
+
+.clock-layout {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 24px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.clock-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.digits-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sil-digit {
+  width: 56px;
+  height: 78px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #e67e22, #c45f12);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-digit);
+  font-weight: 800;
+  font-size: 2.4rem;
+  color: #1a1a1b;
+  line-height: 1;
+}
+
+.sil-digit::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.sil-digit.ss {
+  width: 30px;
+  height: 40px;
+  font-size: 1.2rem;
+  margin-top: 2px;
+}
+
+.right-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sil-ampm {
+  font-family: var(--font-digit);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #f39c12;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+  margin-top: 42px;
+  line-height: 1;
+}
+
+.sil-date {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 180, 100, 0.8);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.sil-wheel {
+  width: 18px;
+  height: 110px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(230, 126, 34, 0.15), rgba(230, 126, 34, 0.45));
+  border: 1px solid rgba(230, 126, 34, 0.35);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.meta-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Red-box target zone — under HH/MM majors */
+.task-pocket {
+  position: relative;
+  margin-right: auto;
+  width: min(100%, calc(56px * 4 + 10px * 3 + 8px));
+  max-width: 280px;
+  flex: 0 0 auto;
+  padding: 4px 2px 2px;
+  overflow: visible;
+}
+
+.task-pocket::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1.5px dashed rgba(255, 80, 80, 0.55);
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.zone-hint {
+  position: absolute;
+  top: -16px;
+  left: 2px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 120, 120, 0.85);
+}
+
+/* Shared mock task data bits */
+.task-status-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.3;
+}
+
+.task-title {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #f2f6ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.task-count {
+  font-family: var(--font-digit);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 154, 60, 0.35);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: block;
+}
+
+.task-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ec8ff;
+  box-shadow: 0 0 8px rgba(110, 200, 255, 0.7);
+  flex-shrink: 0;
+}
+
+.task-dot.is-warn {
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(255, 154, 60, 0.7);
+}
+
+/* ── T1 Compact strip ── */
+.t1-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(12, 16, 24, 0.55);
+  border: 1px solid rgba(150, 190, 245, 0.2);
+}
+
+.t1-strip .mid {
+  min-width: 0;
+  flex: 1;
+}
+
+.t1-strip .task-count {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+/* ── T2 Stacked focus ── */
+.t2-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 4px 6px;
+  overflow: visible;
+}
+
+.t2-stack .task-status-label {
+  margin: 0;
+}
+
+.t2-stack .task-count {
+  font-size: 1.7rem;
+  line-height: 1.05;
+  padding: 2px 0;
+  /* Barlow Condensed glyphs need a little room below baseline */
+  overflow: visible;
+}
+
+.t2-stack .task-title {
+  font-size: 0.78rem;
+  color: rgba(220, 230, 245, 0.85);
+  max-width: 100%;
+}
+
+/* ── T3 Progress rail ── */
+.t3-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(12, 16, 24, 0.45);
+  border: 1px solid rgba(230, 126, 34, 0.22);
+}
+
+.t3-rail .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.t3-rail .task-count {
+  font-size: 1.15rem;
+}
+
+.t3-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.t3-bar > span {
+  display: block;
+  height: 100%;
+  width: var(--pct, 42%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e67e22, #ff9a3c);
+  box-shadow: 0 0 8px rgba(255, 154, 60, 0.45);
+}
+
+/* ── T4 Soft Hang chip ── */
+.t4-chip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 10px 12px 11px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(28, 36, 48, 0.72), rgba(14, 18, 26, 0.82));
+  border: 1px solid rgba(150, 190, 245, 0.28);
+  box-shadow: inset 0 1px 0 rgba(186, 214, 255, 0.12);
+  overflow: visible;
+}
+
+.t4-chip .task-count {
+  font-size: 1.35rem;
+  line-height: 1.1;
+  align-self: center;
+}
+
+.t4-chip .task-title {
+  margin: 0;
+}
+
+.t4-chip .sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.demo-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.demo-bar button {
+  appearance: none;
+  border: 1px solid rgba(140, 170, 210, 0.28);
+  background: rgba(18, 24, 36, 0.9);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.demo-bar button.primary {
+  background: rgba(110, 200, 255, 0.14);
+  border-color: rgba(110, 200, 255, 0.4);
+}
+
+.preview-footer {
+  max-width: 1280px;
+  width: 100%;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.preview-footer strong {
+  color: var(--text);
+}

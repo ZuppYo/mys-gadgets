@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mys-gadgets — Alarm popup styles P1–P4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="alarm-popup-preview.css" />
+</head>
+<body class="alarm-preview">
+  <header class="preview-header">
+    <h1>Alarm popup — choose one (P1–P4)</h1>
+    <p>
+      Soft Hang stage mock + sample alert
+      <em>“ดื่มน้ำ”</em> · buttons: Dismiss + Snooze (5m).
+      Click <strong>Trigger</strong> on each card to preview motion.
+      Tell Mys which tag to lock (e.g. <strong>P1</strong>).
+    </p>
+    <div class="locks" aria-label="Locked decisions">
+      <span class="chip">scheduled once / daily / weekdays</span>
+      <span class="chip">interval after Dismiss</span>
+      <span class="chip">popup only (no force-show)</span>
+      <span class="chip">tray + clock gesture</span>
+      <span class="chip">Snooze 5 / 10</span>
+      <span class="chip">Windows sound on/off</span>
+    </div>
+  </header>
+
+  <div class="gallery">
+    <!-- P1 -->
+    <section class="option-card" aria-label="P1 Soft Hang card" data-option="p1">
+      <div class="option-label">
+        <span class="tag">P1</span>
+        <span class="name">Soft Hang card</span>
+        <span class="blurb">Centered card + light scrim — matches F4 charcoal / creamy-blue</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit ss"></div>
+            <div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer>
+          <div class="p1-scrim" aria-hidden="true"></div>
+          <div class="p1-card" role="dialog" aria-label="Alarm">
+            <div class="alarm-kicker">Reminder</div>
+            <h2 class="alarm-title">ดื่มน้ำ</h2>
+            <p class="alarm-sub">Every 1 hour · Snooze keeps this round</p>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+    </section>
+
+    <!-- P2 -->
+    <section class="option-card" aria-label="P2 Banner strip" data-option="p2">
+      <div class="option-label">
+        <span class="tag">P2</span>
+        <span class="name">Banner strip</span>
+        <span class="blurb">Top bar — keeps most of the flip digits readable</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit ss"></div>
+            <div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer>
+          <div class="p2-banner" role="dialog" aria-label="Alarm">
+            <div class="text">
+              <h2 class="alarm-title">ดื่มน้ำ</h2>
+              <p class="alarm-sub">Interval · after dismiss +1h</p>
+            </div>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+    </section>
+
+    <!-- P3 -->
+    <section class="option-card" aria-label="P3 Flip flap alert" data-option="p3">
+      <div class="option-label">
+        <span class="tag">P3</span>
+        <span class="name">Flip flap alert</span>
+        <span class="blurb">Short Soft Hang flap motion, then message + actions</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit ss"></div>
+            <div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer>
+          <div class="p3-flap" role="dialog" aria-label="Alarm">
+            <div class="p3-board">
+              <div class="p3-half top"><h2 class="alarm-title">ALERT</h2></div>
+              <div class="p3-half bottom"><h2 class="alarm-title">ALERT</h2></div>
+              <div class="p3-body">
+                <h2 class="alarm-title" style="font-size: 1.4rem; margin: 0 0 4px">ดื่มน้ำ</h2>
+                <p class="alarm-sub">Flip cue · then act</p>
+                <div class="alarm-actions">
+                  <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+                  <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+    </section>
+
+    <!-- P4 -->
+    <section class="option-card" aria-label="P4 Minimal toast" data-option="p4">
+      <div class="option-label">
+        <span class="tag">P4</span>
+        <span class="name">Minimal toast</span>
+        <span class="blurb">Corner toast — least obstruction, denser UI</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit"></div>
+            <div class="sil-digit ss"></div>
+            <div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer>
+          <div class="p4-toast" role="dialog" aria-label="Alarm">
+            <h2 class="alarm-title">ดื่มน้ำ</h2>
+            <p class="alarm-sub">1h interval · sound optional</p>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="preview-footer">
+    <p>
+      Branch: <strong>feature/flip-clock-alarms</strong> ·
+      File: <code>prototypes/flip-clock/alarm-popup-preview.html</code> ·
+      Next: pick <strong>P1 / P2 / P3 / P4</strong> then Mys implements engine.
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".option-card").forEach((card) => {
+      const layer = card.querySelector("[data-layer]");
+      const retriggerFlip = () => {
+        if (card.dataset.option !== "p3") return;
+        const top = card.querySelector(".p3-half.top");
+        if (!top) return;
+        top.style.animation = "none";
+        void top.offsetWidth;
+        top.style.animation = "";
+      };
+
+      card.querySelectorAll("[data-trigger]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          layer.classList.add("is-on");
+          retriggerFlip();
+        });
+      });
+
+      card.querySelectorAll("[data-dismiss], [data-snooze]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          layer.classList.remove("is-on");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

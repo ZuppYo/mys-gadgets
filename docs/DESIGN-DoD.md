@@ -1,6 +1,6 @@
 ---
 title: DESIGN + DoD — mys-gadgets v1
-updated: 2026-07-30
+updated: 2026-07-31
 status: locked
 ---
 
@@ -32,6 +32,7 @@ status: locked
 | Seconds wheel | Braun-style vertical reel on the right (option A · additive); tracks SS |
 | Meta | Hierarchy under SS (big AM/PM · short date); click meta to cycle color theme |
 | Colors | Selectable T1–T6 (`themes/colors.css`) · default T3 · persist `localStorage` |
+| Alarms | Frontend engine + `localStorage` · P1 card + A2 motion · tray/right-click settings · Windows Media WAV via Rust |
 
 ### Module boundary
 

@@ -1,4 +1,6 @@
 import "./flip.js";
+import { mountAlarms } from "./alarm-ui.js";
+import { mountFocus } from "./focus-ui.js";
 import { getCurrentWindow, currentMonitor } from "@tauri-apps/api/window";
 import { PhysicalPosition, PhysicalSize } from "@tauri-apps/api/dpi";
 import { listen } from "@tauri-apps/api/event";
@@ -69,10 +71,13 @@ async function toggleFullscreen() {
   }
 }
 
+const INTERACTIVE =
+  "button, input, select, textarea, a, .clock-meta, .focus-rail, .focus-rail-menu, .alarm-card, .alarm-panel, .focus-panel, .alarm-item, .alarm-list, .alarm-form, .focus-form";
+
 document.addEventListener(
   "dblclick",
   (e) => {
-    if (e.target.closest(".clock-meta")) return;
+    if (e.target.closest(INTERACTIVE)) return;
     e.preventDefault();
     e.stopPropagation();
     toggleFullscreen();
@@ -83,11 +88,13 @@ document.addEventListener(
 /**
  * Drag without data-tauri-drag-region — native drag regions treat
  * double-click as maximize (work area only, taskbar still visible).
+ * Do NOT exclude full-screen .alarm-root overlays (pointer-events: none);
+ * that previously blocked dragging across the whole window.
  */
 document.addEventListener("mousedown", (e) => {
   if (e.button !== 0) return;
   if (e.detail > 1) return;
-  if (e.target.closest(".clock-meta")) return;
+  if (e.target.closest(INTERACTIVE)) return;
   const win = tauriWindow();
   if (!win) return;
   win.startDragging().catch(() => {});
@@ -112,3 +119,14 @@ document.addEventListener("mousedown", (e) => {
     /* browser preview */
   }
 })();
+
+/* Mount after drag listeners — isolate failures so drag still works */
+try {
+  const alarmsApi = mountAlarms();
+  mountFocus({
+    openAlarms: () => alarmsApi.openPanel(),
+    alarmEngine: alarmsApi.engine,
+  });
+} catch (err) {
+  console.error("gadget mount failed", err);
+}

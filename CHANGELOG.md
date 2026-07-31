@@ -1,5 +1,18 @@
 # Changelog — mys-gadgets
 
+## [0.5.0] — 2026-07-31
+
+Flip-clock alarms + T3 next-alarm rails.
+
+- Scheduled: once / daily / weekly (weekdays)
+- Interval: next round after Dismiss
+- In-window popup (P1 Soft Hang + A2) · Snooze 5/10 · optional Windows Media sound
+- Entry: tray **Alarms…** · right-click clock → **same menu as tray**
+- Popup size **S2 Comfort** (~400px)
+- T3 rails under HH/MM — up to 3 upcoming alarms; Focus timer fallback (tray **Focus…**)
+- Right-click rail menu: Snooze 5m · **Pause / Resume** · Manage alarms… (compact width)
+- HTML previews: `prototypes/flip-clock/alarm-popup-preview.html` · `alarm-attention-preview.html` · `alarm-popup-size-preview.html` · `task-status-preview.html`
+
 ## [0.4.0] — 2026-07-30
 
 Glass mode — Soft Hang translucent stage.

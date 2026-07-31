@@ -1,0 +1,221 @@
+/* P1 Soft Hang card — attention animation gallery A1–A4 */
+
+@import url("./alarm-popup-preview.css");
+
+body.attention-preview .preview-header .locks .chip.locked {
+  border-color: rgba(255, 154, 60, 0.45);
+  background: rgba(255, 154, 60, 0.1);
+  color: #ffd2a8;
+}
+
+/* Hide non-P1 popup shells from shared CSS expectations */
+.attention-card .alarm-layer:not(.is-on) .p1-card {
+  opacity: 0;
+  transform: translate(-50%, -46%) scale(0.96);
+  pointer-events: none;
+}
+
+.attention-card .alarm-layer.is-on .p1-card {
+  opacity: 1;
+}
+
+.attention-card .p1-card {
+  will-change: transform, box-shadow, opacity;
+}
+
+.attention-card .p1-scrim {
+  will-change: opacity, background;
+}
+
+.attn-note {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ═══════════════ A1 Soft pulse ring ═══════════════ */
+[data-attn="a1"].is-on .p1-card {
+  animation: a1-settle 320ms ease both;
+}
+
+[data-attn="a1"].is-on .p1-card::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  border: 2px solid rgba(186, 214, 255, 0.55);
+  pointer-events: none;
+  animation: a1-ring 1.6s ease-out 3;
+}
+
+@keyframes a1-settle {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes a1-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.96);
+    border-color: rgba(186, 214, 255, 0.65);
+  }
+  70% {
+    opacity: 0.15;
+    transform: scale(1.08);
+    border-color: rgba(150, 190, 245, 0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* ═══════════════ A2 Attention bob + glow ═══════════════ */
+[data-attn="a2"].is-on .p1-card {
+  animation: a2-bob 900ms ease-in-out infinite;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(186, 214, 255, 0.16),
+    0 0 0 1px rgba(255, 154, 60, 0.35),
+    0 0 28px rgba(255, 154, 60, 0.35);
+}
+
+[data-attn="a2"].is-on .p1-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 22px rgba(255, 154, 60, 0.45);
+  animation: a2-glow 900ms ease-in-out infinite;
+}
+
+@keyframes a2-bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  35% {
+    transform: translate(-50%, calc(-50% - 7px));
+  }
+  55% {
+    transform: translate(-50%, calc(-50% - 2px));
+  }
+}
+
+@keyframes a2-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* ═══════════════ A3 Flip-in entrance ═══════════════ */
+[data-attn="a3"] .p1-card {
+  transform-style: preserve-3d;
+}
+
+[data-attn="a3"].is-on .p1-card {
+  animation: a3-flip-in 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    a3-soft-pulse 1.2s ease-out 620ms 1 both;
+}
+
+@keyframes a3-flip-in {
+  0% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) rotateX(-95deg) scale(0.94);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotateX(8deg) scale(1);
+  }
+  78% {
+    transform: translate(-50%, -50%) rotateX(-4deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes a3-soft-pulse {
+  0% {
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(186, 214, 255, 0.16),
+      0 0 0 0 rgba(186, 214, 255, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(186, 214, 255, 0.16),
+      0 0 0 10px rgba(186, 214, 255, 0);
+  }
+}
+
+/* ═══════════════ A4 Scrim flash + icon nudge ═══════════════ */
+[data-attn="a4"].is-on .p1-scrim {
+  animation: a4-scrim-flash 700ms ease-out both;
+}
+
+[data-attn="a4"].is-on .p1-card {
+  animation: a1-settle 280ms ease both;
+}
+
+[data-attn="a4"].is-on .alarm-kicker {
+  display: inline-block;
+  animation: a4-nudge 520ms ease-in-out 180ms 2 both;
+}
+
+@keyframes a4-scrim-flash {
+  0% {
+    background: rgba(186, 214, 255, 0.28);
+    opacity: 0;
+  }
+  18% {
+    background: rgba(210, 228, 255, 0.38);
+    opacity: 1;
+  }
+  55% {
+    background: rgba(6, 10, 16, 0.42);
+    opacity: 1;
+  }
+  100% {
+    background: rgba(6, 10, 16, 0.42);
+    opacity: 1;
+  }
+}
+
+@keyframes a4-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+/* Replay helper: force reflow by toggling class in JS */
+.attn-replay .p1-card,
+.attn-replay .p1-card::after,
+.attn-replay .p1-card::before,
+.attn-replay .p1-scrim,
+.attn-replay .alarm-kicker {
+  animation: none !important;
+}
