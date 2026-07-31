@@ -29,21 +29,23 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 - [x] Soft Hang CSS glass · tray opacity menu → **`v0.4.0`**
 - [~] Multi-monitor tray picker — **skipped** (ZuppYo)
 - [~] POC on 3-monitor PC-home — **skipped** (ZuppYo)
+- [ ] Alarms Improve — P1+A2 · scheduled/interval/snooze/sound (`feature/flip-clock-alarms`)
 
 ## Phase map
 
 | Phase | Status |
 | --- | --- |
-| Spec | **locked** `docs/SPEC.md` |
+| Spec | **locked** `docs/SPEC.md` (+ alarms delta) |
 | Research | done |
-| Prototype | **approved** F4 Soft Hang |
+| Prototype | **approved** F4 Soft Hang · alarm **P1+A2** |
 | Design+DoD | **locked** `docs/DESIGN-DoD.md` |
 | MVP | host core done · monitor POC skipped |
-| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** → **v0.4.0** |
+| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** → **v0.4.0** · alarms WIP |
 | Release | **`v0.4.0`** on `master` |
 
 ## Next
 
-Optional polish only (font pass, monitor picker) — not blocking.
+1. Finish/verify alarms on `feature/flip-clock-alarms`
+2. Optional: digit font pass · monitor picker
 
 Handoff: `task/session.handoff-close.md`

@@ -1,5 +1,17 @@
 # Changelog — mys-gadgets
 
+## [Unreleased] — feature/flip-clock-alarms
+
+Flip-clock alarms (P1 Soft Hang card + A2 attention).
+
+- Scheduled: once / daily / weekly (weekdays)
+- Interval: next round after Dismiss
+- In-window popup · Snooze 5/10 · optional Windows Media sound
+- Entry: tray **Alarms…** · right-click clock → **same menu as tray**
+- Popup size **S2 Comfort** (~400px)
+- Focus countdown **T3** under HH/MM — shows **next alarm** label + ETA when enabled; Focus timer is fallback (tray Focus…)
+- HTML previews: `prototypes/flip-clock/alarm-popup-preview.html` · `alarm-attention-preview.html` · `alarm-popup-size-preview.html` · `task-status-preview.html`
+
 ## [0.4.0] — 2026-07-30
 
 Glass mode — Soft Hang translucent stage.

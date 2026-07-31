@@ -257,12 +257,18 @@
     const secNum = parseInt(t.s, 10);
     const row = document.createElement("div");
     row.className = "clock-row";
-    row.append(
-      makeGroup(t.h, "group-major"),
-      makeGroup(t.m, "group-major"),
-      makeSecondsCluster(t.s, showMeta),
-      makeSecondsWheel(secNum)
-    );
+
+    const primary = document.createElement("div");
+    primary.className = "clock-primary";
+    const majors = document.createElement("div");
+    majors.className = "clock-majors";
+    majors.append(makeGroup(t.h, "group-major"), makeGroup(t.m, "group-major"));
+    const focusSlot = document.createElement("div");
+    focusSlot.className = "focus-slot";
+    focusSlot.dataset.role = "focus-slot";
+    primary.append(majors, focusSlot);
+
+    row.append(primary, makeSecondsCluster(t.s, showMeta), makeSecondsWheel(secNum));
     el.replaceChildren(row);
     el._hour12 = hour12;
     el._digits = [...el.querySelectorAll(".digit")];
