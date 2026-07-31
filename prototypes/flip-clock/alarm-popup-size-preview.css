@@ -1,0 +1,151 @@
+/* P1 alarm popup — size scale gallery S1–S4 */
+
+@import url("./alarm-popup-preview.css");
+
+body.size-preview .preview-header .chip.locked {
+  border-color: rgba(255, 154, 60, 0.45);
+  background: rgba(255, 154, 60, 0.1);
+  color: #ffd2a8;
+}
+
+.size-card .gadget-mock {
+  height: 320px;
+}
+
+.size-card .p1-card {
+  /* size tokens overridden per data-size */
+  width: min(var(--card-w), 90%);
+  padding: var(--card-pad);
+  border-radius: var(--card-radius, 14px);
+}
+
+.size-card .p1-card .alarm-kicker {
+  font-size: var(--kicker-size);
+  margin-bottom: var(--kicker-mb, 6px);
+}
+
+.size-card .p1-card .alarm-title {
+  font-size: var(--title-size);
+  margin: 0 0 var(--title-mb, 6px);
+}
+
+.size-card .p1-card .alarm-sub {
+  font-size: var(--sub-size);
+  margin: 0 0 var(--actions-mt, 16px);
+}
+
+.size-card .p1-card .alarm-actions button {
+  font-size: var(--btn-size);
+  padding: var(--btn-pad);
+  border-radius: var(--btn-radius, 8px);
+}
+
+.size-card .alarm-layer.is-on .p1-card {
+  animation: size-a2-bob 900ms ease-in-out infinite;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(186, 214, 255, 0.16),
+    0 0 0 1px rgba(255, 154, 60, 0.35),
+    0 0 28px rgba(255, 154, 60, 0.35);
+}
+
+.size-card .alarm-layer.is-on .p1-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 22px rgba(255, 154, 60, 0.45);
+  animation: size-a2-glow 900ms ease-in-out infinite;
+}
+
+@keyframes size-a2-bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  35% {
+    transform: translate(-50%, calc(-50% - 7px));
+  }
+  55% {
+    transform: translate(-50%, calc(-50% - 2px));
+  }
+}
+
+@keyframes size-a2-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* S1 — current (too small baseline) */
+[data-size="s1"] {
+  --card-w: 320px;
+  --card-pad: 18px 18px 16px;
+  --card-radius: 14px;
+  --kicker-size: 0.68rem;
+  --title-size: 1.65rem;
+  --sub-size: 0.78rem;
+  --btn-size: 0.78rem;
+  --btn-pad: 7px 12px;
+}
+
+/* S2 — comfortable + */
+[data-size="s2"] {
+  --card-w: 400px;
+  --card-pad: 22px 22px 20px;
+  --card-radius: 16px;
+  --kicker-size: 0.75rem;
+  --title-size: 2rem;
+  --sub-size: 0.88rem;
+  --btn-size: 0.88rem;
+  --btn-pad: 9px 14px;
+  --btn-radius: 9px;
+  --actions-mt: 18px;
+}
+
+/* S3 — large */
+[data-size="s3"] {
+  --card-w: 480px;
+  --card-pad: 26px 26px 22px;
+  --card-radius: 18px;
+  --kicker-size: 0.82rem;
+  --title-size: 2.35rem;
+  --sub-size: 0.95rem;
+  --btn-size: 0.95rem;
+  --btn-pad: 11px 16px;
+  --btn-radius: 10px;
+  --kicker-mb: 8px;
+  --title-mb: 8px;
+  --actions-mt: 20px;
+}
+
+/* S4 — hero (wide gadget) */
+[data-size="s4"] {
+  --card-w: 560px;
+  --card-pad: 30px 30px 26px;
+  --card-radius: 20px;
+  --kicker-size: 0.9rem;
+  --title-size: 2.7rem;
+  --sub-size: 1.05rem;
+  --btn-size: 1.02rem;
+  --btn-pad: 12px 18px;
+  --btn-radius: 11px;
+  --kicker-mb: 10px;
+  --title-mb: 10px;
+  --actions-mt: 22px;
+}
+
+.size-meta {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.size-meta code {
+  color: #c5d4e8;
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mys-gadgets — Task status + countdown T1–T4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="task-status-preview.css" />
+</head>
+<body class="task-preview">
+  <header class="preview-header">
+    <h1>Task status + countdown — choose T1–T4</h1>
+    <p>
+      Target zone = <strong>bottom-left under HH/MM</strong> (red dashed pocket).
+      Mock task: <em>mys-gadgets alarms</em> · status <em>in progress</em> · live countdown.
+      Tell Mys which tag to lock (e.g. <strong>T3</strong>).
+    </p>
+    <div class="locks">
+      <span class="chip">zone: under major digits</span>
+      <span class="chip">shows status + countdown</span>
+      <span class="chip">data source TBD</span>
+    </div>
+  </header>
+
+  <div class="gallery">
+    <!-- T1 -->
+    <section class="option-card" data-option="t1">
+      <div class="option-label">
+        <span class="tag">T1</span>
+        <span class="name">Compact strip</span>
+        <span class="blurb">One row — status dot · title · countdown (dense, least height)</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-layout">
+          <div class="clock-top">
+            <div class="digits-block" aria-hidden="true">
+              <div class="sil-digit">1</div><div class="sil-digit">2</div>
+              <div class="sil-digit">3</div><div class="sil-digit">7</div>
+              <div class="sil-digit ss">2</div><div class="sil-digit ss">8</div>
+            </div>
+            <div class="right-meta" aria-hidden="true">
+              <div class="sil-wheel"></div>
+              <div class="meta-text">
+                <div class="sil-ampm">PM</div>
+                <div class="sil-date">Fri · Jul 31</div>
+              </div>
+            </div>
+          </div>
+          <div class="task-pocket">
+            <span class="zone-hint">target</span>
+            <div class="t1-strip">
+              <span class="task-dot" aria-hidden="true"></span>
+              <div class="mid">
+                <div class="task-status-label">In progress</div>
+                <div class="task-title" data-role="title">mys-gadgets alarms</div>
+              </div>
+              <div class="task-count" data-role="count">24:18</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-reset>Reset 25:00</button>
+      </div>
+    </section>
+
+    <!-- T2 -->
+    <section class="option-card" data-option="t2">
+      <div class="option-label">
+        <span class="tag">T2</span>
+        <span class="name">Stacked focus</span>
+        <span class="blurb">Big countdown first · task title secondary (timer-led)</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-layout">
+          <div class="clock-top">
+            <div class="digits-block" aria-hidden="true">
+              <div class="sil-digit">1</div><div class="sil-digit">2</div>
+              <div class="sil-digit">3</div><div class="sil-digit">7</div>
+              <div class="sil-digit ss">2</div><div class="sil-digit ss">8</div>
+            </div>
+            <div class="right-meta" aria-hidden="true">
+              <div class="sil-wheel"></div>
+              <div class="meta-text">
+                <div class="sil-ampm">PM</div>
+                <div class="sil-date">Fri · Jul 31</div>
+              </div>
+            </div>
+          </div>
+          <div class="task-pocket">
+            <span class="zone-hint">target</span>
+            <div class="t2-stack">
+              <div class="task-status-label">In progress</div>
+              <div class="task-count" data-role="count">24:18</div>
+              <div class="task-title" data-role="title">mys-gadgets alarms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-reset>Reset 25:00</button>
+      </div>
+    </section>
+
+    <!-- T3 -->
+    <section class="option-card" data-option="t3">
+      <div class="option-label">
+        <span class="tag">T3</span>
+        <span class="name">Progress rail</span>
+        <span class="blurb">Title + time · amber progress bar (pomodoro / focus feel)</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-layout">
+          <div class="clock-top">
+            <div class="digits-block" aria-hidden="true">
+              <div class="sil-digit">1</div><div class="sil-digit">2</div>
+              <div class="sil-digit">3</div><div class="sil-digit">7</div>
+              <div class="sil-digit ss">2</div><div class="sil-digit ss">8</div>
+            </div>
+            <div class="right-meta" aria-hidden="true">
+              <div class="sil-wheel"></div>
+              <div class="meta-text">
+                <div class="sil-ampm">PM</div>
+                <div class="sil-date">Fri · Jul 31</div>
+              </div>
+            </div>
+          </div>
+          <div class="task-pocket">
+            <span class="zone-hint">target</span>
+            <div class="t3-rail">
+              <div class="row">
+                <div class="task-title" data-role="title">mys-gadgets alarms</div>
+                <div class="task-count" data-role="count">24:18</div>
+              </div>
+              <div class="t3-bar" data-role="bar"><span></span></div>
+              <div class="task-status-label">In progress · focus block</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-reset>Reset 25:00</button>
+      </div>
+    </section>
+
+    <!-- T4 -->
+    <section class="option-card" data-option="t4">
+      <div class="option-label">
+        <span class="tag">T4</span>
+        <span class="name">Soft Hang chip</span>
+        <span class="blurb">P1-family chip — status · title · countdown (matches alarm card tone)</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-layout">
+          <div class="clock-top">
+            <div class="digits-block" aria-hidden="true">
+              <div class="sil-digit">1</div><div class="sil-digit">2</div>
+              <div class="sil-digit">3</div><div class="sil-digit">7</div>
+              <div class="sil-digit ss">2</div><div class="sil-digit ss">8</div>
+            </div>
+            <div class="right-meta" aria-hidden="true">
+              <div class="sil-wheel"></div>
+              <div class="meta-text">
+                <div class="sil-ampm">PM</div>
+                <div class="sil-date">Fri · Jul 31</div>
+              </div>
+            </div>
+          </div>
+          <div class="task-pocket">
+            <span class="zone-hint">target</span>
+            <div class="t4-chip">
+              <span class="task-dot is-warn" aria-hidden="true"></span>
+              <div>
+                <div class="task-title" data-role="title">mys-gadgets alarms</div>
+                <div class="sub task-status-label" style="letter-spacing:0.08em">In progress</div>
+              </div>
+              <div class="task-count" data-role="count">24:18</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-reset>Reset 25:00</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="preview-footer">
+    <p>
+      Branch: <strong>feature/flip-clock-alarms</strong> ·
+      <code>prototypes/flip-clock/task-status-preview.html</code> ·
+      Next: pick <strong>T1–T4</strong> + confirm task data source · then <strong>go</strong> to wire into gadget.
+    </p>
+  </footer>
+
+  <script>
+    const DURATION = 25 * 60; // seconds mock focus block
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    document.querySelectorAll(".option-card").forEach((card) => {
+      let left = Math.floor(DURATION * 0.97);
+      const countEls = () => card.querySelectorAll('[data-role="count"]');
+      const bar = card.querySelector('[data-role="bar"] > span');
+
+      function paint() {
+        countEls().forEach((el) => {
+          el.textContent = fmt(left);
+        });
+        if (bar) {
+          const pct = ((DURATION - left) / DURATION) * 100;
+          bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }
+      }
+
+      paint();
+      window.setInterval(() => {
+        left = left <= 0 ? DURATION : left - 1;
+        paint();
+      }, 1000);
+
+      card.querySelector("[data-reset]")?.addEventListener("click", () => {
+        left = DURATION;
+        paint();
+      });
+    });
+  </script>
+</body>
+</html>

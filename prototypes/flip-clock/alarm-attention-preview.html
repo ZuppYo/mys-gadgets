@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mys-gadgets — Alarm attention A1–A4 (P1 card)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="alarm-attention-preview.css" />
+</head>
+<body class="alarm-preview attention-preview">
+  <header class="preview-header">
+    <h1>P1 card — attention motion A1–A4</h1>
+    <p>
+      Popup shell locked to <strong>P1 Soft Hang card</strong>.
+      Compare attention animations — press <strong>Trigger</strong> to replay.
+      Tell Mys which to lock (e.g. <strong>A3</strong> or <strong>A3+A1</strong>).
+    </p>
+    <div class="locks" aria-label="Locked decisions">
+      <span class="chip locked">popup: P1 Soft Hang card</span>
+      <span class="chip">Snooze 5 / 10</span>
+      <span class="chip">interval after Dismiss</span>
+      <span class="chip">Windows sound optional</span>
+    </div>
+  </header>
+
+  <div class="gallery">
+    <!-- A1 -->
+    <section class="option-card attention-card" aria-label="A1 Soft pulse ring" data-option="a1">
+      <div class="option-label">
+        <span class="tag">A1</span>
+        <span class="name">Soft pulse ring</span>
+        <span class="blurb">Quiet ring around the card · 3 pulses then calm</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit ss"></div><div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer data-attn="a1">
+          <div class="p1-scrim" aria-hidden="true"></div>
+          <div class="p1-card" role="dialog" aria-label="Alarm">
+            <div class="alarm-kicker">Reminder</div>
+            <h2 class="alarm-title">ดื่มน้ำ</h2>
+            <p class="alarm-sub">Every 1 hour · Snooze keeps this round</p>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+      <p class="attn-note">Best for all-day gadgets — polite attention.</p>
+    </section>
+
+    <!-- A2 -->
+    <section class="option-card attention-card" aria-label="A2 Attention bob + glow" data-option="a2">
+      <div class="option-label">
+        <span class="tag">A2</span>
+        <span class="name">Attention bob + glow</span>
+        <span class="blurb">Small vertical bob + amber edge glow</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit ss"></div><div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer data-attn="a2">
+          <div class="p1-scrim" aria-hidden="true"></div>
+          <div class="p1-card" role="dialog" aria-label="Alarm">
+            <div class="alarm-kicker">Reminder</div>
+            <h2 class="alarm-title">ดื่มน้ำ</h2>
+            <p class="alarm-sub">Every 1 hour · Snooze keeps this round</p>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+      <p class="attn-note">Stronger pull when focus is elsewhere.</p>
+    </section>
+
+    <!-- A3 -->
+    <section class="option-card attention-card" aria-label="A3 Flip-in entrance" data-option="a3">
+      <div class="option-label">
+        <span class="tag">A3</span>
+        <span class="name">Flip-in entrance</span>
+        <span class="blurb">Soft Hang rotateX enter · one soft pulse after settle</span>
+      </div>
+      <div class="gadget-mock" style="perspective: 900px">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit ss"></div><div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer data-attn="a3">
+          <div class="p1-scrim" aria-hidden="true"></div>
+          <div class="p1-card" role="dialog" aria-label="Alarm">
+            <div class="alarm-kicker">Reminder</div>
+            <h2 class="alarm-title">ดื่มน้ำ</h2>
+            <p class="alarm-sub">Every 1 hour · Snooze keeps this round</p>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+      <p class="attn-note">Closest to F4 Soft Hang language (Mys lean).</p>
+    </section>
+
+    <!-- A4 -->
+    <section class="option-card attention-card" aria-label="A4 Scrim flash + icon nudge" data-option="a4">
+      <div class="option-label">
+        <span class="tag">A4</span>
+        <span class="name">Scrim flash + kicker nudge</span>
+        <span class="blurb">Brief scrim brighten · “Reminder” nudges · card mostly still</span>
+      </div>
+      <div class="gadget-mock">
+        <div class="clock-silhouette" aria-hidden="true">
+          <div class="clock-row">
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit"></div><div class="sil-digit"></div>
+            <div class="sil-digit ss"></div><div class="sil-digit ss"></div>
+          </div>
+          <div class="sil-meta">AM<small>Jul 31</small></div>
+        </div>
+        <div class="alarm-layer is-on" data-layer data-attn="a4">
+          <div class="p1-scrim" aria-hidden="true"></div>
+          <div class="p1-card" role="dialog" aria-label="Alarm">
+            <div class="alarm-kicker">Reminder</div>
+            <h2 class="alarm-title">ดื่มน้ำ</h2>
+            <p class="alarm-sub">Every 1 hour · Snooze keeps this round</p>
+            <div class="alarm-actions">
+              <button type="button" class="btn-dismiss" data-dismiss>Dismiss</button>
+              <button type="button" class="btn-snooze" data-snooze>Snooze 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <button type="button" class="primary" data-trigger>Trigger</button>
+        <button type="button" data-dismiss>Dismiss</button>
+      </div>
+      <p class="attn-note">Snappy first glance · calm after intro.</p>
+    </section>
+  </div>
+
+  <footer class="preview-footer">
+    <p>
+      Branch: <strong>feature/flip-clock-alarms</strong> ·
+      <code>prototypes/flip-clock/alarm-attention-preview.html</code> ·
+      Shell: <a href="alarm-popup-preview.html">P1–P4 gallery</a> (P1 locked).
+      Next: pick <strong>A1–A4</strong> (or mix).
+    </p>
+  </footer>
+
+  <script>
+    function replayAttention(layer) {
+      layer.classList.add("attn-replay");
+      layer.classList.remove("is-on");
+      void layer.offsetWidth;
+      layer.classList.remove("attn-replay");
+      layer.classList.add("is-on");
+    }
+
+    document.querySelectorAll(".attention-card").forEach((card) => {
+      const layer = card.querySelector("[data-layer]");
+
+      card.querySelectorAll("[data-trigger]").forEach((btn) => {
+        btn.addEventListener("click", () => replayAttention(layer));
+      });
+
+      card.querySelectorAll("[data-dismiss], [data-snooze]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          layer.classList.remove("is-on");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

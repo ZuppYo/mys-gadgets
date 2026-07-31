@@ -3,7 +3,7 @@ id: 001-master-task-mys-gadgets
 title: mys-gadgets — Windows gadget host + flip clock v1
 status: done
 created: 2026-07-30
-updated: 2026-07-30
+updated: 2026-07-31
 owner: mys
 ---
 
@@ -29,21 +29,23 @@ Ship a Tauri v2 Windows gadget host with first module **digital flip clock** (ov
 - [x] Soft Hang CSS glass · tray opacity menu → **`v0.4.0`**
 - [~] Multi-monitor tray picker — **skipped** (ZuppYo)
 - [~] POC on 3-monitor PC-home — **skipped** (ZuppYo)
+- [x] Alarms Improve — P1+A2 · scheduled/interval/snooze/sound · T3 rails → **`v0.5.0`**
 
 ## Phase map
 
 | Phase | Status |
 | --- | --- |
-| Spec | **locked** `docs/SPEC.md` |
+| Spec | **locked** `docs/SPEC.md` (+ alarms delta) |
 | Research | done |
-| Prototype | **approved** F4 Soft Hang |
+| Prototype | **approved** F4 Soft Hang · alarm **P1+A2** |
 | Design+DoD | **locked** `docs/DESIGN-DoD.md` |
 | MVP | host core done · monitor POC skipped |
-| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** → **v0.4.0** |
-| Release | **`v0.4.0`** on `master` |
+| Improve | **v0.1.0** → **v0.2.0** → **v0.3.0** → **v0.4.0** → **v0.5.0** |
+| Release | **`v0.5.0`** on `master` |
 
 ## Next
 
-Optional polish only (font pass, monitor picker) — not blocking.
+1. Optional: digit font pass · monitor picker
+2. Day-to-day: Desktop shortcut / release `app.exe`
 
 Handoff: `task/session.handoff-close.md`

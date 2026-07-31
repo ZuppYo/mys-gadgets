@@ -1,8 +1,8 @@
 ---
 title: mys-gadgets SPEC
-updated: 2026-07-30
+updated: 2026-07-31
 status: locked
-phase: mvp
+phase: improve
 ---
 
 # SPEC — mys-gadgets (v1)
@@ -34,9 +34,23 @@ Windows desktop **gadget host** with first module **digital flip clock**, sittin
 ## Non-goals (v1)
 
 - Multi-gadget layout / dock editor
-- Alarm / timers / world clocks
+- World clocks / full calendar
 - Full click-through desktop
 - Classic Vista sidebar / Rainmeter / Electron
+
+## Improve — Alarms (feature/flip-clock-alarms)
+
+| Topic | Decision |
+| --- | --- |
+| Popup shell | **P1** Soft Hang card |
+| Attention | **A2** bob + amber glow |
+| Scheduled | once · daily · weekly (pick weekdays) |
+| Interval | next fire = after **Dismiss** (+N min) |
+| Snooze | 5 / 10 min (default 5) |
+| Sound | optional · WAV from `C:\Windows\Media` |
+| Entry | tray **Alarms…** + right-click → **same menu as tray** (Show/Hide/Alarms/Glass/Quit) |
+| Popup size | **S2 Comfort** (~400px card) |
+| Hidden window | alarm popup only (no force-show); settings tray/menu may show window |
 
 ## Architecture
 

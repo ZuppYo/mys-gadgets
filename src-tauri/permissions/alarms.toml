@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-alarm-sounds"
+description = "List and play WAV files from the Windows Media folder"
+commands.allow = ["list_windows_sounds", "play_windows_sound"]
+
+[[permission]]
+identifier = "allow-popup-app-menu"
+description = "Show the shared app/tray menu as a window context menu"
+commands.allow = ["popup_app_menu"]
