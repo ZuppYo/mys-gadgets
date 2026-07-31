@@ -1,7 +1,7 @@
 ---
-updated: 2026-07-31 14:35
+updated: 2026-07-31 15:01
 project: mys-gadgets
-branch: master
+branch: develop
 phase: released-v0.5.0
 ---
 
