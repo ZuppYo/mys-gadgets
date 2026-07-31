@@ -72,7 +72,7 @@ async function toggleFullscreen() {
 }
 
 const INTERACTIVE =
-  "button, input, select, textarea, a, .clock-meta, .focus-rail, .alarm-card, .alarm-panel, .focus-panel, .alarm-item, .alarm-list, .alarm-form, .focus-form";
+  "button, input, select, textarea, a, .clock-meta, .focus-rail, .focus-rail-menu, .alarm-card, .alarm-panel, .focus-panel, .alarm-item, .alarm-list, .alarm-form, .focus-form";
 
 document.addEventListener(
   "dblclick",
@@ -123,7 +123,10 @@ document.addEventListener("mousedown", (e) => {
 /* Mount after drag listeners — isolate failures so drag still works */
 try {
   const alarmsApi = mountAlarms();
-  mountFocus({ openAlarms: () => alarmsApi.openPanel() });
+  mountFocus({
+    openAlarms: () => alarmsApi.openPanel(),
+    alarmEngine: alarmsApi.engine,
+  });
 } catch (err) {
   console.error("gadget mount failed", err);
 }

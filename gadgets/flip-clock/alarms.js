@@ -26,6 +26,8 @@ const DEFAULT_SOUND = "C:\\Windows\\Media\\Alarm01.wav";
  * @property {number|null} snoozeUntil
  * @property {number|null} lastFiredAt
  * @property {string|null} lastFiredKey  minute key to avoid double-fire
+ * @property {boolean} [paused]
+ * @property {number|null} [pausedLeftMs] remaining ms frozen while paused
  */
 
 function uid() {
@@ -84,6 +86,8 @@ function normalizeAlarm(a) {
     lastFiredAt: coerceMs(a.lastFiredAt),
     lastFiredKey: a.lastFiredKey ?? null,
     nextFireAt: coerceMs(a.nextFireAt),
+    paused: a.paused === true || a.paused === "true",
+    pausedLeftMs: coerceMs(a.pausedLeftMs),
   };
   if (kind === "interval") {
     base.everyMinutes = Math.max(1, Number(a.everyMinutes) || 60);
@@ -134,6 +138,12 @@ function matchesScheduleDay(alarm, now) {
 export function getAlarmDueAt(alarm, now = new Date()) {
   if (!alarm?.enabled) return null;
   const t = now.getTime();
+
+  if (alarm.paused) {
+    const left = coerceMs(alarm.pausedLeftMs);
+    if (left == null) return t;
+    return t + left; // synthetic due for display while frozen
+  }
 
   const snoozeUntil = coerceMs(alarm.snoozeUntil);
   if (snoozeUntil != null && snoozeUntil > t) {
@@ -213,7 +223,7 @@ export function alarmProgressPct(alarm, dueAt, now = new Date()) {
  * @param {Date} now
  */
 function shouldFire(alarm, now) {
-  if (!alarm.enabled) return false;
+  if (!alarm.enabled || alarm.paused) return false;
   const t = now.getTime();
 
   const snoozeUntil = coerceMs(alarm.snoozeUntil);
@@ -277,7 +287,43 @@ export function applySnooze(alarm, now = new Date()) {
   const mins = alarm.snoozeMinutes === 10 ? 10 : 5;
   return {
     ...alarm,
+    paused: false,
+    pausedLeftMs: null,
     snoozeUntil: now.getTime() + mins * 60_000,
+  };
+}
+
+/**
+ * Freeze countdown until resume.
+ * @param {Alarm} alarm
+ * @param {Date} [now]
+ */
+export function applyPause(alarm, now = new Date()) {
+  if (alarm.paused) return { ...alarm };
+  const due = getAlarmDueAt({ ...alarm, paused: false }, now);
+  const left = due != null ? Math.max(0, due - now.getTime()) : 0;
+  return {
+    ...alarm,
+    paused: true,
+    pausedLeftMs: left,
+    snoozeUntil: null,
+  };
+}
+
+/**
+ * Continue from frozen remaining time.
+ * @param {Alarm} alarm
+ * @param {Date} [now]
+ */
+export function applyResume(alarm, now = new Date()) {
+  if (!alarm.paused) return { ...alarm };
+  const left = coerceMs(alarm.pausedLeftMs) ?? 0;
+  return {
+    ...alarm,
+    paused: false,
+    pausedLeftMs: null,
+    nextFireAt: now.getTime() + left,
+    snoozeUntil: null,
   };
 }
 

@@ -406,6 +406,7 @@ export function mountAlarms() {
   document.addEventListener(
     "contextmenu",
     (e) => {
+      if (e.target.closest(".focus-rail, .focus-slot, .focus-rail-menu")) return;
       if (e.target.closest(".alarm-panel-layer.is-on")) return;
       if (e.target.closest("input, textarea, select, button")) {
         if (e.target.closest(".alarm-root")) return;

@@ -47,14 +47,20 @@
   border-radius: 8px;
   background: rgba(12, 16, 24, 0.45);
   border: 1px solid rgba(230, 126, 34, 0.22);
-  cursor: pointer;
+  cursor: default;
   user-select: none;
   font-family: "Outfit", system-ui, sans-serif;
   color: #e8ecf4;
   transition: border-color 160ms ease, background 160ms ease;
+  position: relative;
 }
 
-.focus-rail:hover {
+.focus-rail-main {
+  cursor: pointer;
+}
+
+.focus-rail:hover,
+.focus-rail.is-menu-open {
   border-color: rgba(255, 154, 60, 0.45);
   background: rgba(12, 16, 24, 0.58);
 }
@@ -139,6 +145,59 @@
   background: linear-gradient(90deg, #6ec8ff, #9ad0ff);
   box-shadow: 0 0 8px rgba(110, 200, 255, 0.4);
   width: 100%;
+}
+
+/* Right-click context menu (hidden until .is-menu-open) */
+.focus-rail-menu {
+  display: none;
+  position: absolute;
+  left: 8px;
+  top: calc(100% - 4px);
+  z-index: 5;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  width: max-content;
+  min-width: 148px;
+  max-width: 200px;
+  border-radius: 8px;
+  border: 1px solid rgba(140, 170, 210, 0.28);
+  background: rgba(14, 18, 26, 0.97);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.focus-rail.is-menu-open .focus-rail-menu {
+  display: flex;
+}
+
+.focus-rail-menu-meta {
+  font-size: 0.68rem;
+  color: #8b93a7;
+  letter-spacing: 0.04em;
+  padding: 2px 4px 4px;
+  white-space: nowrap;
+}
+
+.focus-rail-menu button {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(140, 170, 210, 0.22);
+  background: rgba(18, 24, 36, 0.92);
+  color: #e8ecf4;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.focus-rail-menu button:hover {
+  border-color: rgba(110, 200, 255, 0.4);
+  background: rgba(110, 200, 255, 0.12);
 }
 
 /* Focus settings panel — reuse alarm panel chrome tokens */
