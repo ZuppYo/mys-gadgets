@@ -1,5 +1,14 @@
 # Changelog — mys-gadgets
 
+## [0.5.1] — 2026-08-04
+
+Alarms / T3 Improve polish.
+
+- T3 / Focus countdown: adaptive remain — `<1h` MM:SS · `<24h` H:MM:SS · `≥24h` Nd HH:MM
+- T3 rail context menu opens **upward** (auto flip down if clipped)
+- Alarms panel: **Edit** next to Delete — Save / Cancel
+- Alarms form: **Play** next to Sound to preview the selected WAV
+
 ## [0.5.0] — 2026-07-31
 
 Flip-clock alarms + T3 next-alarm rails.

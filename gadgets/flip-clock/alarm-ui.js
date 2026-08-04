@@ -109,7 +109,8 @@ export function mountAlarms() {
         </div>
         <div class="alarm-list" data-role="list"></div>
         <form class="alarm-form" data-role="form">
-          <h3>Add alarm</h3>
+          <h3 data-role="form-title">Add alarm</h3>
+          <input type="hidden" name="editId" value="" data-role="edit-id" />
           <div class="alarm-form-row">
             <label class="grow">Label
               <input type="text" name="label" maxlength="80" placeholder="ดื่มน้ำ" required />
@@ -154,7 +155,10 @@ export function mountAlarms() {
               </select>
             </label>
             <label class="grow">Sound
-              <select name="soundPath" data-role="sound-select"></select>
+              <span class="sound-pick">
+                <select name="soundPath" data-role="sound-select"></select>
+                <button type="button" data-role="sound-preview" title="Play selected sound">Play</button>
+              </span>
             </label>
           </div>
           <div class="alarm-form-row">
@@ -164,7 +168,8 @@ export function mountAlarms() {
           </div>
           <p class="alarm-hint">Interval next fire starts after you add it; after Dismiss it waits another interval.</p>
           <div class="alarm-form-actions">
-            <button type="submit" class="primary">Add</button>
+            <button type="button" data-role="form-cancel" hidden>Cancel</button>
+            <button type="submit" class="primary" data-role="form-submit">Add</button>
           </div>
         </form>
       </div>
@@ -176,7 +181,12 @@ export function mountAlarms() {
   const panel = root.querySelector('[data-role="panel"]');
   const listEl = root.querySelector('[data-role="list"]');
   const form = root.querySelector('[data-role="form"]');
+  const formTitle = root.querySelector('[data-role="form-title"]');
+  const formSubmit = root.querySelector('[data-role="form-submit"]');
+  const formCancel = root.querySelector('[data-role="form-cancel"]');
+  const editIdInput = root.querySelector('[data-role="edit-id"]');
   const soundSelect = root.querySelector('[data-role="sound-select"]');
+  const soundPreview = root.querySelector('[data-role="sound-preview"]');
   const scheduledFields = root.querySelector('[data-role="scheduled-fields"]');
   const intervalFields = root.querySelector('[data-role="interval-fields"]');
   const weekdaysEl = root.querySelector('[data-role="weekdays"]');
@@ -188,6 +198,8 @@ export function mountAlarms() {
   let queue = [];
   /** @type {import("./alarms.js").Alarm | null} */
   let active = null;
+  /** @type {string | null} */
+  let editingId = null;
 
   const engine = createAlarmEngine({
     getQueueBusy: () => active != null,
@@ -262,6 +274,7 @@ export function mountAlarms() {
   function openPanel() {
     panel.hidden = false;
     panel.classList.add("is-on");
+    resetFormMode();
     renderList();
     loadSoundOptions(soundSelect, defaultSoundPath());
   }
@@ -269,6 +282,105 @@ export function mountAlarms() {
   function closePanel() {
     panel.classList.remove("is-on");
     panel.hidden = true;
+    resetFormMode();
+  }
+
+  function syncFormKind() {
+    const kind = form.kind.value;
+    const repeat = form.repeat.value;
+    scheduledFields.hidden = kind !== "scheduled";
+    intervalFields.hidden = kind !== "interval";
+    weekdaysEl.hidden = !(kind === "scheduled" && repeat === "weekly");
+  }
+
+  function resetFormMode() {
+    editingId = null;
+    editIdInput.value = "";
+    formTitle.textContent = "Add alarm";
+    formSubmit.textContent = "Add";
+    formCancel.hidden = true;
+    form.label.value = "";
+    form.kind.value = "scheduled";
+    form.time.value = "09:00";
+    form.repeat.value = "once";
+    form.everyMinutes.value = "60";
+    form.snoozeMinutes.value = "5";
+    form.soundEnabled.checked = true;
+    form.querySelectorAll('input[name="wd"]').forEach((el) => {
+      const d = Number(el.value);
+      el.checked = d >= 1 && d <= 5;
+    });
+    if (soundSelect.options.length) {
+      soundSelect.value = defaultSoundPath();
+    }
+    syncFormKind();
+  }
+
+  /**
+   * @param {import("./alarms.js").Alarm} a
+   */
+  function fillFormFromAlarm(a) {
+    form.label.value = a.label || "";
+    form.kind.value = a.kind === "interval" ? "interval" : "scheduled";
+    form.time.value = a.time || "09:00";
+    form.repeat.value = a.repeat === "daily" || a.repeat === "weekly" ? a.repeat : "once";
+    form.everyMinutes.value = String(a.everyMinutes || 60);
+    form.snoozeMinutes.value = a.snoozeMinutes === 10 ? "10" : "5";
+    form.soundEnabled.checked = a.soundEnabled !== false;
+    const wds = new Set(a.weekdays || [1, 2, 3, 4, 5]);
+    form.querySelectorAll('input[name="wd"]').forEach((el) => {
+      el.checked = wds.has(Number(el.value));
+    });
+    loadSoundOptions(soundSelect, a.soundPath || defaultSoundPath());
+    syncFormKind();
+  }
+
+  /**
+   * @param {import("./alarms.js").Alarm} a
+   */
+  function beginEdit(a) {
+    editingId = a.id;
+    editIdInput.value = a.id;
+    formTitle.textContent = "Edit alarm";
+    formSubmit.textContent = "Save";
+    formCancel.hidden = false;
+    fillFormFromAlarm(a);
+    renderList();
+    form.label.focus();
+    form.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function collectFormFields() {
+    const label = form.label.value.trim();
+    if (!label) return null;
+    const kind = form.kind.value;
+    const soundEnabled = form.soundEnabled.checked;
+    const soundPath = form.soundPath.value || defaultSoundPath();
+    const snoozeMinutes = form.snoozeMinutes.value === "10" ? 10 : 5;
+    if (kind === "interval") {
+      const everyMinutes = Math.max(1, Number(form.everyMinutes.value) || 60);
+      return {
+        label,
+        kind: "interval",
+        everyMinutes,
+        soundEnabled,
+        soundPath,
+        snoozeMinutes,
+      };
+    }
+    const weekdays = [...form.querySelectorAll('input[name="wd"]:checked')].map((el) =>
+      Number(el.value)
+    );
+    return {
+      label,
+      kind: "scheduled",
+      time: form.time.value || "09:00",
+      repeat: form.repeat.value,
+      weekdays: weekdays.length ? weekdays : [1, 2, 3, 4, 5],
+      soundEnabled,
+      soundPath,
+      snoozeMinutes,
+    };
   }
 
   function renderList() {
@@ -280,7 +392,9 @@ export function mountAlarms() {
     listEl.innerHTML = alarms
       .map(
         (a) => `
-      <div class="alarm-item ${a.enabled ? "" : "is-disabled"}" data-id="${escapeHtml(a.id)}">
+      <div class="alarm-item ${a.enabled ? "" : "is-disabled"}${
+        editingId === a.id ? " is-editing" : ""
+      }" data-id="${escapeHtml(a.id)}">
         <label title="Enabled">
           <input type="checkbox" data-act="toggle" ${a.enabled ? "checked" : ""} />
         </label>
@@ -289,6 +403,7 @@ export function mountAlarms() {
           <p class="alarm-item-meta">${escapeHtml(formatAlarmMeta(a))}</p>
         </div>
         <div class="alarm-item-actions">
+          <button type="button" data-act="edit">Edit</button>
           <button type="button" data-act="delete">Delete</button>
         </div>
       </div>`
@@ -304,7 +419,13 @@ export function mountAlarms() {
     const act = btn?.dataset.act || (e.target.matches('input[data-act="toggle"]') ? "toggle" : null);
     if (!act) return;
     e.stopPropagation();
+    if (act === "edit") {
+      const a = engine.list().find((x) => x.id === id);
+      if (a) beginEdit(a);
+      return;
+    }
     if (act === "delete") {
+      if (editingId === id) resetFormMode();
       engine.remove(id);
       renderList();
       return;
@@ -313,9 +434,6 @@ export function mountAlarms() {
       const checked = e.target.checked;
       engine.update(id, {
         enabled: checked,
-        ...(checked
-          ? {}
-          : {}),
       });
       const a = engine.list().find((x) => x.id === id);
       if (checked && a?.kind === "interval") {
@@ -327,52 +445,66 @@ export function mountAlarms() {
     }
   });
 
-  function syncFormKind() {
-    const kind = form.kind.value;
-    const repeat = form.repeat.value;
-    scheduledFields.hidden = kind !== "scheduled";
-    intervalFields.hidden = kind !== "interval";
-    weekdaysEl.hidden = !(kind === "scheduled" && repeat === "weekly");
-  }
-
   form.kind.addEventListener("change", syncFormKind);
   form.repeat.addEventListener("change", syncFormKind);
   syncFormKind();
 
+  formCancel.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    resetFormMode();
+    renderList();
+  });
+
+  soundPreview.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const path = soundSelect.value || defaultSoundPath();
+    playSound(path, true);
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const label = form.label.value.trim();
-    if (!label) return;
-    const kind = form.kind.value;
-    const soundEnabled = form.soundEnabled.checked;
-    const soundPath = form.soundPath.value || defaultSoundPath();
-    const snoozeMinutes = form.snoozeMinutes.value === "10" ? 10 : 5;
+    const fields = collectFormFields();
+    if (!fields) return;
 
-    if (kind === "interval") {
-      const everyMinutes = Math.max(1, Number(form.everyMinutes.value) || 60);
+    if (editingId) {
+      const prev = engine.list().find((x) => x.id === editingId);
+      const patch = {
+        ...fields,
+        snoozeUntil: null,
+        paused: false,
+        pausedLeftMs: null,
+        enabled: prev?.enabled !== false,
+      };
+      if (fields.kind === "interval") {
+        patch.nextFireAt = Date.now() + fields.everyMinutes * 60_000;
+        patch.time = undefined;
+        patch.repeat = undefined;
+        patch.weekdays = undefined;
+      } else {
+        patch.nextFireAt = null;
+        patch.everyMinutes = undefined;
+        if (fields.repeat === "once") {
+          patch.lastFiredAt = null;
+          patch.lastFiredKey = null;
+        }
+      }
+      engine.update(editingId, patch);
+      resetFormMode();
+      renderList();
+      return;
+    }
+
+    if (fields.kind === "interval") {
       engine.add({
-        label,
-        kind: "interval",
-        everyMinutes,
-        nextFireAt: Date.now() + everyMinutes * 60_000,
-        soundEnabled,
-        soundPath,
-        snoozeMinutes,
+        ...fields,
+        nextFireAt: Date.now() + fields.everyMinutes * 60_000,
         enabled: true,
       });
     } else {
-      const weekdays = [...form.querySelectorAll('input[name="wd"]:checked')].map((el) =>
-        Number(el.value)
-      );
       engine.add({
-        label,
-        kind: "scheduled",
-        time: form.time.value || "09:00",
-        repeat: form.repeat.value,
-        weekdays: weekdays.length ? weekdays : [1, 2, 3, 4, 5],
-        soundEnabled,
-        soundPath,
-        snoozeMinutes,
+        ...fields,
         enabled: true,
       });
     }
