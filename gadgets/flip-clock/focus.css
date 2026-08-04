@@ -148,13 +148,16 @@
   width: 100%;
 }
 
-/* Right-click context menu (hidden until .is-menu-open) */
+/* Right-click context menu (hidden until .is-menu-open)
+ * Default opens upward — rails sit near the window bottom and overflow:hidden
+ * on the glass stage clips downward menus. */
 .focus-rail-menu {
   display: none;
   position: absolute;
   left: 8px;
-  top: calc(100% - 4px);
-  z-index: 5;
+  top: auto;
+  bottom: calc(100% + 2px);
+  z-index: 40;
   flex-direction: column;
   gap: 4px;
   margin: 0;
@@ -170,6 +173,11 @@
 
 .focus-rail.is-menu-open .focus-rail-menu {
   display: flex;
+}
+
+.focus-rail.is-menu-down .focus-rail-menu {
+  bottom: auto;
+  top: calc(100% - 4px);
 }
 
 .focus-rail-menu-meta {

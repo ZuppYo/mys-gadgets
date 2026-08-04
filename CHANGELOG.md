@@ -3,6 +3,7 @@
 ## [Unreleased] — feature/remain-time-format
 
 - T3 / Focus countdown: adaptive remain — `<1h` MM:SS · `<24h` H:MM:SS · `≥24h` Nd HH:MM (fixes Scheduled `492:18`-style)
+- T3 rail context menu opens **upward** (auto flip down if clipped) so Manage… is not cut by window bottom
 
 ## [0.5.0] — 2026-07-31
 

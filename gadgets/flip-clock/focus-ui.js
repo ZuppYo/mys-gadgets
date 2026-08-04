@@ -97,13 +97,30 @@ export function mountFocus(opts = {}) {
       hideMenuTimer = 0;
     }
     stack.querySelectorAll(".focus-rail.is-menu-open").forEach((el) => {
-      el.classList.remove("is-menu-open");
+      el.classList.remove("is-menu-open", "is-menu-down");
+    });
+  }
+
+  /** Prefer upward; flip down only if clipped by stage/window top. */
+  function placeMenu(rail) {
+    rail.classList.remove("is-menu-down");
+    const menu = rail.querySelector(".focus-rail-menu");
+    if (!menu) return;
+    requestAnimationFrame(() => {
+      if (!rail.classList.contains("is-menu-open")) return;
+      const rect = menu.getBoundingClientRect();
+      const stage = document.querySelector(".stage-ref") || document.documentElement;
+      const bounds = stage.getBoundingClientRect();
+      if (rect.top < bounds.top + 4) {
+        rail.classList.add("is-menu-down");
+      }
     });
   }
 
   function openMenu(rail) {
     closeAllMenus();
     rail.classList.add("is-menu-open");
+    placeMenu(rail);
   }
 
   function remainingSecFor(item, now) {
@@ -247,7 +264,10 @@ export function mountFocus(opts = {}) {
           stack.innerHTML = upcoming.map((item, i) => alarmRowHtml(item, i, now)).join("");
           if (openId) {
             const row = stack.querySelector(`[data-alarm-id="${CSS.escape(openId)}"]`);
-            if (row) row.classList.add("is-menu-open");
+            if (row) {
+              row.classList.add("is-menu-open");
+              placeMenu(row);
+            }
           }
         } else {
           upcoming.forEach((item, i) => {
@@ -266,7 +286,13 @@ export function mountFocus(opts = {}) {
           stack.dataset.mode = "focus";
           stack.dataset.ids = "focus";
           stack.innerHTML = focusRowHtml(state);
-          if (wasOpen) stack.querySelector(".focus-rail")?.classList.add("is-menu-open");
+          if (wasOpen) {
+            const row = stack.querySelector(".focus-rail");
+            if (row) {
+              row.classList.add("is-menu-open");
+              placeMenu(row);
+            }
+          }
         } else {
           const row = stack.querySelector(".focus-rail");
           if (row) patchFocusRow(row, state);
