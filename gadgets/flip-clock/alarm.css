@@ -266,6 +266,11 @@
   opacity: 0.55;
 }
 
+.alarm-item.is-editing {
+  border-color: rgba(110, 200, 255, 0.45);
+  background: rgba(110, 200, 255, 0.08);
+}
+
 .alarm-item-title {
   font-weight: 600;
   font-size: 0.92rem;
@@ -331,6 +336,37 @@
   flex: 1 1 140px;
 }
 
+.sound-pick {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sound-pick select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sound-pick button {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid rgba(140, 170, 210, 0.28);
+  background: rgba(18, 24, 36, 0.92);
+  color: #e8ecf4;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sound-pick button:hover {
+  border-color: rgba(110, 200, 255, 0.4);
+  background: rgba(110, 200, 255, 0.12);
+}
+
 .alarm-form input[type="text"],
 .alarm-form input[type="time"],
 .alarm-form input[type="number"],
@@ -368,18 +404,25 @@
   display: flex;
   gap: 8px;
   margin-top: 4px;
+  justify-content: flex-end;
 }
 
-.alarm-form-actions .primary {
+.alarm-form-actions button {
   appearance: none;
-  border: 1px solid rgba(110, 200, 255, 0.4);
-  background: rgba(110, 200, 255, 0.14);
-  color: #e8f0ff;
-  font-weight: 600;
+  border: 1px solid rgba(140, 170, 210, 0.28);
+  background: rgba(18, 24, 36, 0.92);
+  color: #e8ecf4;
   font-size: 0.82rem;
   padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
+}
+
+.alarm-form-actions .primary {
+  border: 1px solid rgba(110, 200, 255, 0.4);
+  background: rgba(110, 200, 255, 0.14);
+  color: #e8f0ff;
+  font-weight: 600;
 }
 
 .alarm-hint {
