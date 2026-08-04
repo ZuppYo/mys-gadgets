@@ -155,7 +155,10 @@ export function mountAlarms() {
               </select>
             </label>
             <label class="grow">Sound
-              <select name="soundPath" data-role="sound-select"></select>
+              <span class="sound-pick">
+                <select name="soundPath" data-role="sound-select"></select>
+                <button type="button" data-role="sound-preview" title="Play selected sound">Play</button>
+              </span>
             </label>
           </div>
           <div class="alarm-form-row">
@@ -183,6 +186,7 @@ export function mountAlarms() {
   const formCancel = root.querySelector('[data-role="form-cancel"]');
   const editIdInput = root.querySelector('[data-role="edit-id"]');
   const soundSelect = root.querySelector('[data-role="sound-select"]');
+  const soundPreview = root.querySelector('[data-role="sound-preview"]');
   const scheduledFields = root.querySelector('[data-role="scheduled-fields"]');
   const intervalFields = root.querySelector('[data-role="interval-fields"]');
   const weekdaysEl = root.querySelector('[data-role="weekdays"]');
@@ -450,6 +454,13 @@ export function mountAlarms() {
     e.stopPropagation();
     resetFormMode();
     renderList();
+  });
+
+  soundPreview.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const path = soundSelect.value || defaultSoundPath();
+    playSound(path, true);
   });
 
   form.addEventListener("submit", (e) => {
