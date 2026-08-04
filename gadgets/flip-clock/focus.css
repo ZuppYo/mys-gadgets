@@ -97,13 +97,14 @@
 .focus-rail .focus-count {
   font-family: "Barlow Condensed", "Arial Black", sans-serif;
   font-weight: 800;
-  font-size: clamp(1rem, 2.2cqi, 1.25rem);
+  font-size: clamp(0.92rem, 2cqi, 1.25rem);
   letter-spacing: 0.04em;
   color: #ff9a3c;
   text-shadow: 0 0 10px rgba(255, 154, 60, 0.35);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .focus-bar {

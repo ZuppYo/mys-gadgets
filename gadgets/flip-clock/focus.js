@@ -72,10 +72,22 @@ function normalize(raw) {
   };
 }
 
+/**
+ * Adaptive countdown for T3 rails / Focus.
+ * under 1h → MM:SS · under 24h → H:MM:SS · 24h+ → Nd HH:MM
+ */
 export function formatRemain(sec) {
   const s = Math.max(0, Math.floor(sec));
-  const m = Math.floor(s / 60);
+  const days = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
   const r = s % 60;
+  if (days >= 1) {
+    return `${days}d ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  }
+  if (h >= 1) {
+    return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
   return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
 

@@ -1,5 +1,9 @@
 # Changelog — mys-gadgets
 
+## [Unreleased] — feature/remain-time-format
+
+- T3 / Focus countdown: adaptive remain — `<1h` MM:SS · `<24h` H:MM:SS · `≥24h` Nd HH:MM (fixes Scheduled `492:18`-style)
+
 ## [0.5.0] — 2026-07-31
 
 Flip-clock alarms + T3 next-alarm rails.
